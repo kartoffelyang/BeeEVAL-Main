@@ -1,5 +1,5 @@
 let identitySignature;
-const signature=user=>JSON.stringify(user?[user.id,user.username,user.display_name,user.membership_tier,user.capabilities]:null);
+const signature=user=>JSON.stringify(user?[user.id,user.username,user.display_name,user.role,user.membership_tier,user.capabilities]:null);
 // Keep the return URL and scroll position within this tab, including hash anchors.
 document.addEventListener('click',event=>{
  const link=event.target.closest('a[href]');if(!link)return;
@@ -22,9 +22,25 @@ async function refreshIdentity(){
  syncing=true;try{const response=await fetch('/api/session',{credentials:'same-origin',cache:'no-store'});if(response.ok&&signature((await response.json()).user)!==identitySignature)location.reload()}catch{}finally{syncing=false}
 }
 window.addEventListener('focus',refreshIdentity);document.addEventListener('visibilitychange',refreshIdentity);
+function mountChipWorkbench(user) {
+ for (const target of document.querySelectorAll('#rankings-preview .rankings-teaser-heading, .rankings-hero .rankings-actions')) {
+  const existing = target.querySelector('[data-chip-workbench]');
+  if (user?.role !== 'admin') { existing?.remove(); continue; }
+  if (existing) continue;
+  const link = document.createElement('a');
+  link.href = '/chip-eval/';
+  link.dataset.chipWorkbench = '';
+  link.className = target.closest('#rankings-preview') ? 'text-link rankings-teaser-link' : 'button solid';
+  link.dataset.zh = '进入芯片评测 →';
+  link.dataset.en = 'Open chip workbench →';
+  link.textContent = document.documentElement.lang === 'en' ? link.dataset.en : link.dataset.zh;
+  target.append(link);
+ }
+}
 // Shared header account control for every company page.
 export function mountAccountMenu(user){
  identitySignature=signature(user);
+ mountChipWorkbench(user);
  if(!user)return;
  document.querySelectorAll('.member-entry,.mobile-member').forEach(entry=>{
   if(entry.matches('.mobile-member')){entry.textContent='会员中心';entry.href='/account.html';return}

@@ -18,11 +18,13 @@ tar -xzf "$archive" -C "$release"
 printf '%s\n' "$revision" > "$release/REVISION"
 find "$release/dist" -type d -exec chmod 755 {} +
 find "$release/dist" -type f -exec chmod 644 {} +
+services=(beeeval-main-auth)
+if [[ -f /etc/systemd/system/beeeval-chip.service ]]; then services+=(beeeval-chip); fi
 rollback(){
  code=$?;trap - ERR;set +e
  ln -sfn "$old" /opt/beeeval-main/current
  ln -sfn "$old_public" /var/www/beeeval-main
- systemctl restart beeeval-main-auth
+ systemctl restart "${services[@]}"
  echo 'Previous website release restored.' >&2
  exit "$code"
 }
@@ -30,7 +32,7 @@ trap rollback ERR
 nginx -t
 ln -sfn "$release" /opt/beeeval-main/current
 ln -sfn "$release/dist" /var/www/beeeval-main
-systemctl restart beeeval-main-auth
+systemctl restart "${services[@]}"
 for attempt in $(seq 1 20); do
  if curl -fsS http://127.0.0.1:5190/api/session -o /dev/null;then break;fi
  sleep 1

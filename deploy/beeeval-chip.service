@@ -1,0 +1,21 @@
+[Unit]
+Description=BeeEVAL administrator chip workbench
+After=network.target
+[Service]
+DynamicUser=yes
+User=beeeval-chip
+StateDirectory=beeeval-chip
+StateDirectoryMode=0700
+UMask=0077
+Environment=HOST=127.0.0.1
+Environment=PORT=8788
+Environment=BEEEVAL_DB_PATH=/var/lib/beeeval-chip/workbench.sqlite
+Environment=BEEEVAL_CHIP_SITE_ORIGINS=https://www.beeeval.com,https://beeeval.com
+ExecStart=/opt/beescene/runtime/bin/node --no-warnings /opt/beeeval-main/current/chip-platform/server/index.mjs
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

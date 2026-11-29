@@ -33,3 +33,10 @@ Self-service registration/profile routes require the paired original account bac
 ## Checks
 
 `node tests/unified-auth.mjs`; `node --test tests/contact.mjs`; `python3 tests/free-membership.py`; `npm --prefix data-platform run test:case-search`.
+
+
+### 芯片评测工作台
+
+主站在首页榜单区和芯片榜单页向管理员提供 `/chip-eval/` 入口。该路径下的页面、静态资源和 API 共用主站服务端的管理员校验。
+
+有私有仓库读取权限的开发者可用 `git submodule update --init chip-platform` 获取主项目锁定的工作台版本。发布包需在站点文档根目录外包含该版本的 `chip-platform/`。线上用 `deploy/beeeval-chip.service` 在回环地址运行，Nginx 路由见 `deploy/unified-site.conf`。工作台的 SQLite 文件位于 `/var/lib/beeeval-chip/workbench.sqlite`，独立于代码发布。首次迁移使用 SQLite Backup API 生成一致的数据库副本。

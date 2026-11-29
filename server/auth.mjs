@@ -74,7 +74,7 @@ http.createServer(async(req,res)=>{
   const value=token(req);let user=null;
   if(value){const response=await remote('me',{headers:{Authorization:'Bearer '+value}});if(response.ok)user=await response.json();else if(response.status>=500)return send(503,{error:'账号服务暂时不可用'})}
   if(route==='/api/session')return send(200,{user:user?{...user,capabilities:capabilities(user)}:null});
-  if(route==='/auth'){const kind=url.searchParams.get('kind'),path=url.searchParams.get('path')||'',id=path.match(/^\/reports\/([a-z0-9-]+)\//)?.[1];const allowed=!!user&&(kind==='report'?reportAccess(user,id,loadCatalog()):kind==='scene'?capabilities(user).scenarios:kind==='data'?capabilities(user).benchmark:false);res.writeHead(!user?401:allowed?204:403,{'Cache-Control':'no-store'});return res.end()}
+  if(route==='/auth'){const kind=url.searchParams.get('kind'),path=url.searchParams.get('path')||'',id=path.match(/^\/reports\/([a-z0-9-]+)\//)?.[1];const allowed=!!user&&(kind==='report'?reportAccess(user,id,loadCatalog()):kind==='scene'?capabilities(user).scenarios:kind==='data'?capabilities(user).benchmark:kind==='chip'&&user.role==='admin');res.writeHead(!user?401:allowed?204:403,{'Cache-Control':'no-store'});return res.end()}
   send(404,{error:'接口不存在'});
  }catch{send(503,{error:'账号服务暂时不可用，请稍后重试'})}
 }).listen(Number(process.env.PORT||5190),'127.0.0.1');
