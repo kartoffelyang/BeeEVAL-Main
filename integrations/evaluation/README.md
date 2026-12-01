@@ -155,3 +155,7 @@ Checks: `node tests/homepage-live.mjs`; `tests/website-preview.py` in the API
 environment; `node preview/tests/media-language-runtime.cjs` and
 `node preview/tests/vehicle-photos.cjs` in `data-platform`, plus its existing
 benchmark-loading, Trial evidence/comparison checks and TypeScript build.
+
+## Website evidence detail queries
+
+After applying the website-version integration, apply `website_evidence_queries.patch` at the Evaluation API source root with `git apply`. The filtered PostgreSQL view exposes the same result columns as the underlying table. Its primary-key dependency is unavailable to the query planner. Each evidence query therefore collects metric scores by result ID in a correlated subquery. Run `tests/website-evidence-live.py` in the candidate API image to exercise both benchmark drawers against the website view.

@@ -1,0 +1,157 @@
+--- a/api/routers/video.py
++++ b/api/routers/video.py
+@@ -749,6 +749,6 @@
+         results_sql = f"""
+             SELECT vr.*,
+-                   COALESCE(
+-                       json_agg(
++                   COALESCE((
++                       SELECT json_agg(
+                            json_build_object(
+                                'id', es.id, 'result_id', es.result_id,
+@@ -760,11 +760,10 @@
+                                'selection_reason_en', es.selection_reason_en
+                            )
+-                       ) FILTER (WHERE es.id IS NOT NULL),
+-                       '[]'::json
+-                   ) AS evaluation_scores
++                       )
++                       FROM evaluation_scores es
++                       WHERE es.result_id = vr.id
++                   ), '[]'::json) AS evaluation_scores
+             FROM video_results vr
+-            LEFT JOIN evaluation_scores es ON es.result_id = vr.id
+             WHERE vr.task_id = %s{status_filter}
+-            GROUP BY vr.id
+             ORDER BY vr.created_at ASC
+             LIMIT %s OFFSET %s
+@@ -1585,16 +1584,15 @@
+         SELECT vr.brand_model, vr.system_version, vr.function_domain, vr.task_id,
+                vr.metadata, vr.case_id,
+-               COALESCE(
+-                   json_agg(
++               COALESCE((
++                   SELECT json_agg(
+                        json_build_object(
+                            'criteria', es.criteria, 'score', es.score, 'feedback', es.feedback
+                        )
+-                   ) FILTER (WHERE es.id IS NOT NULL),
+-                   '[]'::json
+-               ) AS evaluation_scores
++                   )
++                   FROM evaluation_scores es
++                   WHERE es.result_id = vr.id
++               ), '[]'::json) AS evaluation_scores
+         FROM video_results vr
+-        LEFT JOIN evaluation_scores es ON es.result_id = vr.id
+         {where_clause}
+-        GROUP BY vr.id
+         ORDER BY vr.{sort_by} {direction}
+         LIMIT %s
+@@ -2338,6 +2336,6 @@
+             SELECT vr.id, vr.video_name, vr.case_id, vr.brand_model, vr.system_version,
+                    vr.function_domain, vr.metadata, vr.created_at,
+-                   COALESCE(
+-                       json_agg(
++                   COALESCE((
++                       SELECT json_agg(
+                            json_build_object(
+                                'criteria', es.criteria, 'score', es.score,
+@@ -2346,10 +2344,10 @@
+                                'selection_reason', es.selection_reason
+                            )
+-                       ) FILTER (WHERE es.id IS NOT NULL), '[]'::json
+-                   ) AS evaluation_scores
++                       )
++                       FROM evaluation_scores es
++                       WHERE es.result_id = vr.id
++                   ), '[]'::json) AS evaluation_scores
+             FROM video_results vr
+-            LEFT JOIN evaluation_scores es ON es.result_id = vr.id
+             {where_sql}
+-            GROUP BY vr.id
+             """,
+             params,
+@@ -3348,6 +3346,6 @@
+             sql = f"""
+                 SELECT vr.*,
+-                       COALESCE(
+-                           json_agg(
++                       COALESCE((
++                           SELECT json_agg(
+                                json_build_object(
+                                    'id', es.id, 'criteria', es.criteria, 'score', es.score,
+@@ -3355,11 +3353,10 @@
+                                    'metric_code', es.metric_code, 'category', es.category
+                                )
+-                           ) FILTER (WHERE es.id IS NOT NULL),
+-                           '[]'::json
+-                       ) AS evaluation_scores
++                           )
++                           FROM evaluation_scores es
++                           WHERE es.result_id = vr.id
++                       ), '[]'::json) AS evaluation_scores
+                 FROM video_results vr
+-                LEFT JOIN evaluation_scores es ON es.result_id = vr.id
+                 {where_clause}
+-                GROUP BY vr.id
+                 ORDER BY vr.created_at DESC, vr.id DESC
+                 LIMIT 1
+--- a/api/routers/aggregation.py
++++ b/api/routers/aggregation.py
+@@ -1320,6 +1320,6 @@
+             f"""
+             SELECT vr.*,
+-                   COALESCE(
+-                       json_agg(
++                   COALESCE((
++                       SELECT json_agg(
+                            json_build_object(
+                                'id', es.id, 'result_id', es.result_id,
+@@ -1331,9 +1331,9 @@
+                                'selection_reason_en', es.selection_reason_en
+                            )
+-                       ) FILTER (WHERE es.id IS NOT NULL),
+-                       '[]'::json
+-                   ) AS evaluation_scores
++                       )
++                       FROM evaluation_scores es
++                       WHERE es.result_id = vr.id
++                   ), '[]'::json) AS evaluation_scores
+             FROM video_results vr
+-            LEFT JOIN evaluation_scores es ON es.result_id = vr.id
+             WHERE vr.brand_model = %s
+               {ver_clause}
+@@ -1342,5 +1342,4 @@
+               AND vr.metadata->>'analysis_source' IN ('mimo-v2.5','mimo-split-v1')
+               {TEST_CASE_LIBRARY_FILTER}
+-            GROUP BY vr.id
+             ORDER BY vr.case_id
+             """,
+--- a/api/routers/open_api.py
++++ b/api/routers/open_api.py
+@@ -315,6 +315,6 @@
+         data_sql = f"""
+             SELECT {_PUBLIC_VIDEO_RESULT_COLUMNS},
+-                   COALESCE(
+-                       json_agg(
++                   COALESCE((
++                       SELECT json_agg(
+                            json_build_object(
+                                'criteria', es.criteria, 'score', es.score,
+@@ -323,11 +323,10 @@
+                                'selection_reason', es.selection_reason
+                            )
+-                       ) FILTER (WHERE es.id IS NOT NULL),
+-                       '[]'::json
+-                   ) AS evaluation_scores
++                       )
++                       FROM evaluation_scores es
++                       WHERE es.result_id = vr.id
++                   ), '[]'::json) AS evaluation_scores
+             FROM video_results vr
+-            LEFT JOIN evaluation_scores es ON es.result_id = vr.id
+             {where_clause}
+-            GROUP BY vr.id
+             ORDER BY vr.{sort_by} {direction}
+             LIMIT %s OFFSET %s
