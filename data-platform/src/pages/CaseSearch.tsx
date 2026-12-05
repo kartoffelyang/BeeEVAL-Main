@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import {useTrialAccess, TRIAL_DOMAIN, TRIAL_DOMAINS} from "../contexts/TrialContext";
 import { SCORE_RANGES, scoreBounds } from "../utils/scoreRanges";
 import LightSelect from "../components/LightSelect";
@@ -44,7 +45,7 @@ export default function CaseSearch() {
   const {trial,guardDomain}=useTrialAccess();
   const { language } = useLanguage();
   const { tv, td, tt } = useMetricsTranslation();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const [params, setParams] = useSearchParams();
   const { vehicles, setVehicles } = useComparison();
   const [draft, setDraft] = useState(
@@ -171,7 +172,7 @@ export default function CaseSearch() {
           if (cancelled) return;
           if (r.status === "indexing") {
             setSearchProgress(
-              c(
+              language === "ja" ? `ケースの全文を検索中 ${r.scanned || 0} / ${r.total || "…"}` : c(
                 `正在检索完整用例内容 ${r.scanned || 0} / ${r.total || "…"}`,
                 `Searching full case content ${r.scanned || 0} / ${r.total || "…"}`,
               ),
@@ -473,7 +474,7 @@ export default function CaseSearch() {
             <option value="">{c("全部得分", "All scores")}</option>
             {SCORE_RANGES.map((r) => (
               <option key={r.value} value={r.value}>
-                {c(r.zh, r.en)}
+                {r[language]}
               </option>
             ))}
           </LightSelect>
@@ -527,7 +528,7 @@ export default function CaseSearch() {
                     : key === "acceptance_tag" ? gradeLabel(params.get(key)!)
                     : key === "score"
                       ? SCORE_RANGES.find((r) => r.value === params.get(key))?.[
-                          language === "zh" ? "zh" : "en"
+                          language
                         ] || params.get(key)
                       : params.get(key)}{" "}
                 <span aria-hidden="true">×</span>
@@ -554,6 +555,7 @@ export default function CaseSearch() {
         <span aria-live="polite">
           {loading
             ? searchProgress || c("正在查找…", "Loading…")
+            : language === "ja" ? `ケース ${totalCases}件 · テスト記録 ${total}件`
             : c(`${totalCases} 个用例 · ${total} 条测试记录`, `${totalCases} ${totalCases === 1 ? "case" : "cases"} · ${total} ${total === 1 ? "test record" : "test records"}`)}
         </span>
       </div>
@@ -595,6 +597,7 @@ export default function CaseSearch() {
         <div className="case-results">
           {groups.map(([id, records]) => {
             const first = records[0];
+            const usesDefinition = first.case_definition && first.case_definition !== first.metadata?.user_question;
             const isOpen = expanded === id;
             const panelId = `case-vehicles-${encodeURIComponent(id)}`;
             const modelCount = new Set(records.map(record => record.brand_model)).size;
@@ -608,10 +611,12 @@ export default function CaseSearch() {
                     </span>
                     <span className="case-question">
                       <TranslatedText text={first.case_definition || first.metadata?.user_question ||
-                        first.user_question || first.video_name || c("用例详情", "Case details")} />
+                        first.user_question || first.video_name || c("用例详情", "Case details")}
+                        preTranslated={usesDefinition ? first.case_definition_en : first.metadata?.user_question_en}
+                        preTranslatedJa={usesDefinition ? first.case_definition_ja : first.metadata?.user_question_ja} />
                     </span>
                     {first.function_domain && <span className="case-domain">{td(first.function_domain)}</span>}
-                    <span className="case-model-count">{c(`${modelCount} 款车型`, `${modelCount} ${modelCount === 1 ? "model" : "models"}`)}</span>
+                    <span className="case-model-count">{language === "ja" ? `${modelCount}車種` : c(`${modelCount} 款车型`, `${modelCount} ${modelCount === 1 ? "model" : "models"}`)}</span>
                     <ChevronDown size={16} aria-hidden="true" />
                   </button>
                 </h3>

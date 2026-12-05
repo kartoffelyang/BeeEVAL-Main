@@ -2,102 +2,65 @@ import { useState, useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translateText } from '../api';
 
-const isChinese = (text: string): boolean =>
-  /[一-鿿]/.test(text);
-
+const hasHan = (text: string) => /[一-鿿]/.test(text);
 const memoryCache = new Map<string, string>();
 const pendingRequests = new Map<string, Promise<string>>();
-
-// 全局并发闸：绝大多数文本命中 preTranslated(_en)/缓存不走这里；只有缺预翻译的
-// 少量记录才发实时请求。限制在途请求数，避免切英文时几十张卡同时打满后端 worker。
 const MAX_CONCURRENT = 3;
-let inFlight = 0;
+let active = 0;
 const queue: Array<() => void> = [];
 
-function acquireSlot(): Promise<void> {
-  if (inFlight < MAX_CONCURRENT) {
-    inFlight++;
-    return Promise.resolve();
-  }
-  return new Promise(resolve => {
-    queue.push(() => {
-      inFlight++;
-      resolve();
-    });
-  });
-}
-
-function releaseSlot(): void {
-  inFlight--;
-  const next = queue.shift();
-  if (next) next();
-}
-
-function getTranslation(text: string, targetLang: string): Promise<string> {
-  const cacheKey = `${targetLang}:${text}`;
-  const cached = memoryCache.get(cacheKey);
-  if (cached) return Promise.resolve(cached);
-
-  const pending = pendingRequests.get(cacheKey);
+async function getTranslation(text: string, language: string, english?: string | null) {
+  const key = JSON.stringify([language, text]);
+  const cached = memoryCache.get(key);
+  if (cached) return cached;
+  const pending = pendingRequests.get(key);
   if (pending) return pending;
 
-  const promise = acquireSlot()
-    .then(() => translateText(text, targetLang))
-    .then(res => {
-      if (!res.translated?.trim() || (isChinese(text) && res.translated.trim() === text.trim())) {
+  const request = (async () => {
+    if (active >= MAX_CONCURRENT) await new Promise<void>(resolve => queue.push(resolve));
+    else active++;
+    try {
+      const result = await translateText(text, language, english);
+      const value = result.translated?.trim();
+      if (!value || (language === 'en' && hasHan(text) && value === text.trim())) {
         throw new Error('Translation unavailable');
       }
-      memoryCache.set(cacheKey, res.translated);
-      return res.translated;
-    })
-    .finally(() => {
-      pendingRequests.delete(cacheKey);
-      releaseSlot();
-    });
-
-  pendingRequests.set(cacheKey, promise);
-  return promise;
+      memoryCache.set(key, value);
+      return value;
+    } finally {
+      const next = queue.shift();
+      if (next) next();
+      else active--;
+    }
+  })().finally(() => pendingRequests.delete(key));
+  pendingRequests.set(key, request);
+  return request;
 }
 
-export function useTranslatedContent(text: string | undefined | null, preTranslated?: string | undefined | null): { content: string; loading: boolean } {
+export function useTranslatedContent(text?: string | null, english?: string | null, japanese?: string | null) {
   const { language, t } = useLanguage();
-  const [result, setResult] = useState<{source: string; value: string | null; failed: boolean}>({source:'',value:null,failed:false});
-
   const original = text || '';
-  const hasPreTranslation = language === 'en' && !!preTranslated?.trim() && !isChinese(preTranslated);
-  const needsTranslation = language === 'en' && !!original && isChinese(original) && !hasPreTranslation;
+  const saved = language === 'ja' ? japanese?.trim()
+    : language === 'en' && english && !hasHan(english) ? english.trim() : '';
+  const needsTranslation = !saved && (language === 'en' ? hasHan(original)
+    : language === 'ja' && original !== 'N/A' && /\p{L}/u.test(original));
+  const key = JSON.stringify([language, original]);
+  const [result, setResult] = useState<{ key: string; value?: string }>();
 
   useEffect(() => {
-    let cancelled = false;
-    if (!needsTranslation) {
-      return;
-    }
-
-    const cacheKey = `en:${original}`;
-    const cached = memoryCache.get(cacheKey);
-    if (cached) {
-      setResult({source:original,value:cached,failed:false});
-      return;
-    }
-
-    getTranslation(original, 'en').then(result => {
-      if (!cancelled) setResult({source:original,value:result,failed:false});
-    }).catch(() => {
-      if (!cancelled) setResult({source:original,value:null,failed:true});
+    if (!needsTranslation) return;
+    let current = true;
+    getTranslation(original, language, english).then(value => {
+      if (current) setResult({ key, value });
+    }, () => {
+      if (current) setResult({ key });
     });
-    return () => { cancelled = true; };
-  }, [original, needsTranslation]);
+    return () => { current = false; };
+  }, [original, english, language, key, needsTranslation]);
 
-  if (hasPreTranslation) {
-    return { content: preTranslated!, loading: false };
-  }
-
-  if (!needsTranslation) {
-    return { content: original, loading: false };
-  }
-
-  const current = result.source === original ? result : null;
-  if (current?.value) return {content:current.value,loading:false};
-  if (current?.failed) return {content:t('english_translation_unavailable'),loading:false};
-  return {content:t('english_translation_pending'),loading:true};
+  if (!needsTranslation) return { content: saved || original, loading: false };
+  const cached = memoryCache.get(key);
+  if (cached) return { content: cached, loading: false };
+  if (result?.key === key) return { content: result.value ?? t('english_translation_unavailable'), loading: false };
+  return { content: t('english_translation_pending'), loading: true };
 }

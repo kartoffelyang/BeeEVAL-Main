@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -42,9 +43,9 @@ const Sidebar = () => {
     // 主导航：对外开放的核心板块
     const mainLinks = useMemo<NavLinkDef[]>(() => {
         const all: NavLinkDef[] = [
-            { path: '/', label: language === 'zh' ? '查用例' : 'Find cases', icon: Library, roles: ['admin', 'analyst', 'viewer', 'tester'] },
-            { path: '/benchmark', label: language === 'zh' ? '标杆分析' : 'Benchmark', icon: Award, roles: ['admin', 'analyst', 'viewer', 'tester'] },
-            { path: '/acceptance-testing', label: language === 'zh' ? '验收分析' : 'Acceptance', icon: ClipboardCheck, roles: ['admin', 'analyst', 'viewer', 'tester'] },
+            { path: '/', label: language === 'zh' ? '查用例' : localizeEnglish('Find cases', language), icon: Library, roles: ['admin', 'analyst', 'viewer', 'tester'] },
+            { path: '/benchmark', label: language === 'zh' ? '标杆分析' : localizeEnglish('Benchmark', language), icon: Award, roles: ['admin', 'analyst', 'viewer', 'tester'] },
+            { path: '/acceptance-testing', label: language === 'zh' ? '验收分析' : localizeEnglish('Acceptance', language), icon: ClipboardCheck, roles: ['admin', 'analyst', 'viewer', 'tester'] },
         ];
         if (!user) return [];
         return all.filter(filterByRole);
@@ -104,7 +105,7 @@ const Sidebar = () => {
             {/* 折叠切换 */}
             <button
                 onClick={() => setCollapsed((v) => !v)}
-                aria-label={collapsed ? (language === 'zh' ? '展开导航' : 'Expand navigation') : (language === 'zh' ? '收起导航' : 'Collapse navigation')}
+                aria-label={collapsed ? (language === 'zh' ? '展开导航' : localizeEnglish('Expand navigation', language)) : (language === 'zh' ? '收起导航' : localizeEnglish('Collapse navigation', language))}
                 aria-expanded={!collapsed}
                 className="sidebar-toggle absolute -right-3 top-8 bg-surface-raised border border-ink/[0.12] rounded-full p-1 text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition-colors z-20"
             >
@@ -177,11 +178,11 @@ const Sidebar = () => {
 
 // ── 语言切换按钮 ─────────────────────────────────────────────
 const LanguageButton: React.FC<{ collapsed: boolean; language: string; onToggle: () => void }> = ({ collapsed, language, onToggle }) => {
-    const next = language === 'zh' ? 'En' : '中文';
+    const next = language === 'zh' ? 'English' : language === 'en' ? '日本語' : '中文';
     return (
         <button
             onClick={onToggle}
-            aria-label={language === 'zh' ? 'Switch to English' : '切换中文'}
+            aria-label={next}
             className={clsx(
                 'group relative w-full flex items-center gap-3 rounded-lg text-text-secondary hover:bg-ink/[0.05] hover:text-text-primary transition-colors',
                 collapsed ? 'justify-center py-2.5' : 'px-3 py-2.5',

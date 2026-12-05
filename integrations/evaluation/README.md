@@ -159,3 +159,7 @@ benchmark-loading, Trial evidence/comparison checks and TypeScript build.
 ## Website evidence detail queries
 
 After applying the website-version integration, apply `website_evidence_queries.patch` at the Evaluation API source root with `git apply`. The filtered PostgreSQL view exposes the same result columns as the underlying table. Its primary-key dependency is unavailable to the query planner. Each evidence query therefore collects metric scores by result ID in a correlated subquery. Run `tests/website-evidence-live.py` in the candidate API image to exercise both benchmark drawers against the website view.
+
+## Japanese evaluation translations
+
+The paired evaluation backend revision is `9320b44` in the private evaluation repository. Apply its additive `supabase/migrations/20261205_japanese_evaluation.sql` migration before updating the API and evaluation workers. Keep the active website-specific query and membership integrations when incorporating the backend change. Update the installed `paged_case_search.py` from this release. New evaluations store English and Japanese text by field. Existing records can translate a missing field through the authenticated translation endpoint. The admin backfill also accepts `target_lang=ja`.

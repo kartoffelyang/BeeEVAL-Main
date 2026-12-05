@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 /**
  * @deprecated 已废弃，请勿修改或在此基础上开发。
  *
@@ -57,7 +58,7 @@ const AskBeeEval = () => {
     const stepLabel = (id: string) => {
         const labels = STEP_LABELS[id];
         if (!labels) return id;
-        return language === 'zh' ? labels.zh : labels.en;
+        return language === 'zh' ? labels.zh : localizeEnglish(labels.en,language);
     };
 
     const handlePlayVideo = (path: string, title: string) => {
@@ -622,10 +623,15 @@ const AskBeeEval = () => {
                         metadata: {
                             path: selectedSource.video_path,
                             user_question: selectedSource.user_question,
+                            user_question_en: selectedSource.user_question_en,
+                            user_question_ja: selectedSource.user_question_ja,
+                            dialogue: selectedSource.dialogue,
                             system_response: selectedSource.system_response,
                             system_response_en: selectedSource.system_response_en,
+                            system_response_ja: selectedSource.system_response_ja,
                             summary: selectedSource.summary,
                             summary_en: selectedSource.summary_en,
+                            summary_ja: selectedSource.summary_ja,
                             response_quality_score: (() => {
                                 const evals = selectedSource.evaluations || [];
                                 const scores = evals.map((e: any) => e.score).filter((s: any) => typeof s === 'number');
@@ -638,6 +644,11 @@ const AskBeeEval = () => {
                             score: ev.score,
                             feedback: ev.feedback,
                             feedback_en: ev.feedback_en,
+                            feedback_ja: ev.feedback_ja,
+                            metric_code: ev.metric_code,
+                            selection_reason: ev.selection_reason,
+                            selection_reason_en: ev.selection_reason_en,
+                            selection_reason_ja: ev.selection_reason_ja,
                         })),
                     }}
                     onClose={() => setSelectedSource(null)}

@@ -1,7 +1,6 @@
+import {localize as tr} from './locale.js';
 const form=document.querySelector('#contact-form'),dialog=document.querySelector('#contact-dialog');let opener=null,lastPrefill='';
 if(dialog){dialog.querySelector('[data-contact-close]').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>opener?.focus({preventScroll:true}));dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close()})}
-const english=()=>document.documentElement.lang==='en';
-const tr=(zh,en)=>english()?en:zh;
 function begin(subject){if(!form||!dialog){location.href='/?inquiry='+encodeURIComponent(subject||'')+'#contact';return}const field=form.elements.message;if(subject&&(!field.value.trim()||field.value===lastPrefill)){lastPrefill=tr('咨询方向：','Inquiry: ')+subject+'\n';field.value=lastPrefill;}if(!dialog.open){opener=document.activeElement;dialog.showModal()}form.elements.name.focus({preventScroll:true})}
 window.addEventListener('beeeval:contact',event=>begin(event.detail?.subject));
 if(form){const subject=new URLSearchParams(location.search).get('inquiry');if(subject||location.hash==='#contact')begin(subject?.slice(0,150));

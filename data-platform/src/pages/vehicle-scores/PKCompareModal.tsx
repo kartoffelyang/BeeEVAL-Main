@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../../locales/ja';
 import { useEffect, useState } from "react";
 import { getPKDetail } from "../../api";
 import { parseVehicleKey } from "./ComparisonContext";
@@ -25,7 +26,7 @@ export default function PKCompareModal({
   onClose,
 }: Props) {
   const { language } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<{ a: any; b: any } | null>(null);
   const [error, setError] = useState(false);

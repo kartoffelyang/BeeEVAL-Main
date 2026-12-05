@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../../locales/ja';
 import LightSelect from '../../components/LightSelect';
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -50,7 +51,7 @@ export default function CustomReportBuilder({
   onGenerate,
 }: Props) {
   const { language } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const [pages, setPages] = useState<BuilderPage[]>([]);
   const [templates, setTemplates] = useState<ReportTemplate[]>([]);
   const [selected, setSelected] = useState<number[]>([]);

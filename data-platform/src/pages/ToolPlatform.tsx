@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -142,8 +143,8 @@ const tools: Tool[] = [
 ];
 export default function ToolPlatform() {
   const { language } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
-  const text = (x: [string, string]) => x[language === "zh" ? 0 : 1];
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
+  const text = (x: [string, string]) => c(...x);
   const { user } = useAuth();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");

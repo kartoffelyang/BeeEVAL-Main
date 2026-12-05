@@ -73,7 +73,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             try { await migrateUnifiedSession(); } catch { /* Check the canonical session below. */ }
             finally { clearAuthToken(); }
         }
-        if (!usesUnifiedSession() && !token) {
+        if (import.meta.env.MODE !== 'live-preview' && !usesUnifiedSession() && !token) {
             setUser(null);
             return;
         }
@@ -129,7 +129,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const login = useCallback(async (username: string, password: string) => {
         const resp = await apiLogin(username, password);
-        if (!usesUnifiedSession()) setAuthToken(resp.access_token);
+        if (import.meta.env.MODE !== 'live-preview' && !usesUnifiedSession()) setAuthToken(resp.access_token);
         setUser(resp.user);
         return resp.user;
     }, []);

@@ -53,7 +53,7 @@ const TopBar: React.FC = () => {
                 onClick={toggleLanguage}
                 className="px-2.5 py-1 text-xs font-medium rounded-md border border-ink/[0.1] text-text-secondary hover:text-text-primary hover:bg-ink/[0.05] transition-colors"
             >
-                {language === 'zh' ? 'En' : '中文'}
+                {language === 'zh' ? 'English' : language === 'en' ? '日本語' : '中文'}
             </button>
 
             <div className="relative" ref={popRef}>

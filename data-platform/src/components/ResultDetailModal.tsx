@@ -117,7 +117,7 @@ export const ResultDetailContent: React.FC<{
                             )}
                         </div>
                         <h2 className="evidence-title text-base font-semibold text-text-primary" title={getTestCaseName(result.video_name)}>
-                            <TranslatedText text={result.metadata?.user_question || result.user_question || getTestCaseName(result.video_name) || `CASE ${meta.id}`} preTranslated={result.metadata?.user_question_en} />
+                            <TranslatedText text={result.metadata?.user_question || result.user_question || getTestCaseName(result.video_name) || `CASE ${meta.id}`} preTranslated={result.metadata?.user_question_en} preTranslatedJa={result.metadata?.user_question_ja} />
                         </h2>
                     </div>
                     {onClose && (
@@ -234,7 +234,7 @@ export const ResultDetailContent: React.FC<{
                                                     <div className="flex gap-3 justify-end">
                                                         <div className="bg-secondary text-text-inverse p-3 rounded-2xl rounded-tr-none text-sm max-w-[80%] shadow-sm">
                                                             <div className="text-[10px] opacity-70 mb-1 uppercase tracking-wide font-semibold">{t('user_label')}</div>
-                                                            <TranslatedText text={turn.user} preTranslated={turn.user_en} />
+                                                            <TranslatedText text={turn.user} preTranslated={turn.user_en} preTranslatedJa={turn.user_ja} />
                                                         </div>
                                                     </div>
                                                 )}
@@ -242,7 +242,7 @@ export const ResultDetailContent: React.FC<{
                                                     <div className="flex gap-3">
                                                         <div className="bg-surface-overlay text-text-secondary p-3 rounded-2xl rounded-tl-none text-sm max-w-[80%] border border-ink/[0.08]">
                                                             <div className="text-[10px] text-text-muted mb-1 uppercase tracking-wide font-semibold">{t('system_label')}</div>
-                                                            <TranslatedText text={turn.system} preTranslated={turn.system_en} />
+                                                            <TranslatedText text={turn.system} preTranslated={turn.system_en} preTranslatedJa={turn.system_ja} />
                                                         </div>
                                                     </div>
                                                 )}
@@ -254,13 +254,13 @@ export const ResultDetailContent: React.FC<{
                                             <div className="flex gap-3 justify-end">
                                                 <div className="bg-secondary text-text-inverse p-3 rounded-2xl rounded-tr-none text-sm max-w-[80%] shadow-sm">
                                                     <div className="text-[10px] opacity-70 mb-1 uppercase tracking-wide font-semibold">{t('user_label')}</div>
-                                                    <TranslatedText text={result.metadata?.user_question || 'N/A'} />
+                                                    <TranslatedText text={result.metadata?.user_question || 'N/A'} preTranslated={result.metadata?.user_question_en} preTranslatedJa={result.metadata?.user_question_ja} />
                                                 </div>
                                             </div>
                                             <div className="flex gap-3">
                                                 <div className="bg-surface-overlay text-text-secondary p-3 rounded-2xl rounded-tl-none text-sm max-w-[80%] border border-ink/[0.08]">
                                                     <div className="text-[10px] text-text-muted mb-1 uppercase tracking-wide font-semibold">{t('system_label')}</div>
-                                                    <TranslatedText text={result.metadata?.system_response || 'N/A'} preTranslated={result.metadata?.system_response_en} />
+                                                    <TranslatedText text={result.metadata?.system_response || 'N/A'} preTranslated={result.metadata?.system_response_en} preTranslatedJa={result.metadata?.system_response_ja} />
                                                 </div>
                                             </div>
                                         </>
@@ -274,7 +274,7 @@ export const ResultDetailContent: React.FC<{
                                     {t('summary')}
                                 </h3>
                                 <div className="bg-secondary/5 p-3 rounded-lg text-text-secondary leading-relaxed border border-ink/[0.08] text-sm">
-                                    <TranslatedText text={result.metadata?.summary || 'N/A'} preTranslated={result.metadata?.summary_en} />
+                                    <TranslatedText text={result.metadata?.summary || 'N/A'} preTranslated={result.metadata?.summary_en} preTranslatedJa={result.metadata?.summary_ja} />
                                 </div>
                             </section>
 
@@ -285,7 +285,7 @@ export const ResultDetailContent: React.FC<{
                                         {result.evaluation_scores.filter((score: any) => (score.metric_code || '') !== 'C11').map((score: any) => (
                                             <div key={score.id || score.criteria} className="evidence-dimension bg-surface-overlay border border-ink/[0.08] rounded-lg p-3">
                                                 <div className="flex justify-between items-center gap-3">
-                                                    <span className="font-bold text-text-secondary">{tm(score.criteria)}</span>
+                                                    <span className="font-bold text-text-secondary">{tm(score.criteria, score.metric_code)}</span>
                                                     <span className={clsx(
                                                         "px-2 py-0.5 rounded text-xs font-bold",
                                                         score.score >= 4 ? "bg-emerald-100 text-emerald-700" :
@@ -295,8 +295,13 @@ export const ResultDetailContent: React.FC<{
                                                     </span>
                                                 </div>
                                                 <p className="text-sm text-text-secondary mt-2 leading-relaxed">
-                                                    <TranslatedText text={score.feedback} preTranslated={score.feedback_en} />
+                                                    <TranslatedText text={score.feedback} preTranslated={score.feedback_en} preTranslatedJa={score.feedback_ja} />
                                                 </p>
+                                                {score.selection_reason && (
+                                                    <p className="text-sm text-text-secondary mt-2 leading-relaxed">
+                                                        {t('selection_reason')} <TranslatedText text={score.selection_reason} preTranslated={score.selection_reason_en} preTranslatedJa={score.selection_reason_ja} />
+                                                    </p>
+                                                )}
                                             </div>
                                         ))}
                                     </div>
@@ -338,7 +343,7 @@ export const ResultDetailContent: React.FC<{
 
 const ResultDetailModal: React.FC<ResultDetailModalProps> = ({ result, onClose, onPlayVideo, allowTrial = false }) => {
     const { i18n } = useTranslation();
-    const label = i18n.language?.startsWith('zh') ? '用例' : 'Case';
+    const label = i18n.language === 'ja' ? 'ケース' : i18n.language?.startsWith('zh') ? '用例' : 'Case';
     return (
     <PlatformDrawer centered title={`${label} ${result.case_id || '—'}`} onClose={onClose}>
         <ResultDetailContent result={result} flow onPlayVideo={(path,title) => { onClose(); onPlayVideo(path,title); }} allowTrial={allowTrial} />

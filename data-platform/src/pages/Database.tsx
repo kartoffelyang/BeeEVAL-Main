@@ -784,7 +784,7 @@ const EditModal = ({
                                         <div className="flex items-start gap-2">
                                             <div className="min-w-0 flex-1">
                                                 <div className="flex items-center gap-2 flex-wrap">
-                                                    <span className="text-sm font-medium text-text-primary">{tm(m.criteria || m.metric_code)}</span>
+                                                    <span className="text-sm font-medium text-text-primary">{tm(m.criteria || m.metric_code, m.metric_code)}</span>
                                                     {m.metric_code && <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-ink/[0.06] text-text-muted">{m.metric_code}</span>}
                                                     {hasWeight && <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 border border-blue-200" title={`权重 ${weightMap[m.metric_code]}`}>{t('weighted_tag')}</span>}
                                                 </div>
@@ -2568,7 +2568,7 @@ const Database = () => {
                                             </td>
                                             <td className="px-3 py-3 align-top text-text-secondary">
                                                 <div className="line-clamp-2 cursor-pointer hover:text-text-primary transition-colors" title={row.metadata?.system_response || ''} onClick={() => setEditingResult(row)}>
-                                                    <TranslatedText text={row.metadata?.system_response || 'N/A'} preTranslated={row.metadata?.system_response_en} />
+                                                    <TranslatedText text={row.metadata?.system_response || 'N/A'} preTranslated={row.metadata?.system_response_en} preTranslatedJa={row.metadata?.system_response_ja} />
                                                 </div>
                                             </td>
                                             <td className="px-3 py-3 align-top font-bold text-text-secondary">
@@ -2585,7 +2585,7 @@ const Database = () => {
                                             </td>
                                             <td className="px-3 py-3 align-top text-text-secondary text-xs">
                                                 <div className="line-clamp-2 cursor-pointer hover:text-text-primary transition-colors" title={row.metadata?.summary || ''} onClick={() => setEditingResult(row)}>
-                                                    <TranslatedText text={row.metadata?.summary || 'N/A'} preTranslated={row.metadata?.summary_en} />
+                                                    <TranslatedText text={row.metadata?.summary || 'N/A'} preTranslated={row.metadata?.summary_en} preTranslatedJa={row.metadata?.summary_ja} />
                                                 </div>
                                             </td>
                                             <td className="px-3 py-3 align-top">

@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import {useTrialAccess, TRIAL_DOMAIN, TRIAL_DOMAINS} from "../contexts/TrialContext";
 import React, {
   Children,
@@ -86,7 +87,7 @@ export default function LightSelect({
     options.find((o) => o.value === selected)?.label ||
     selected ||
     props["aria-label"] ||
-    (zh ? "请选择" : "Select");
+    (zh ? "请选择" : localizeEnglish("Select",language));
   const filtered = options.filter((o) =>
     o.label.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
   );
@@ -268,8 +269,8 @@ export default function LightSelect({
                   aria-activedescendant={
                     filtered[active] ? `${id}-option-${active}` : undefined
                   }
-                  aria-label={zh ? "搜索选项" : "Search options"}
-                  placeholder={zh ? "搜索选项…" : "Search options…"}
+                  aria-label={zh ? "搜索选项" : localizeEnglish("Search options",language)}
+                  placeholder={zh ? "搜索选项…" : localizeEnglish("Search options…",language)}
                   value={query}
                   onChange={(e) => {
                     const q = e.target.value;
@@ -328,7 +329,7 @@ export default function LightSelect({
                 ))
               ) : (
                 <div className="be-select-empty">
-                  {zh ? "没有匹配选项" : "No matching options"}
+                  {zh ? "没有匹配选项" : localizeEnglish("No matching options",language)}
                 </div>
               )}
             </div>

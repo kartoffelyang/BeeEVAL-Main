@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../../locales/ja';
 import {
   ExternalLink,
   FileText,
@@ -30,7 +31,7 @@ export default function ReportCard({
   onUnpublish,
 }: Props) {
   const { language } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const { tv } = useMetricsTranslation();
   const ready = r.status === "completed" && r.has_html;
   const shared = (r.visibility || "private") === "shared";

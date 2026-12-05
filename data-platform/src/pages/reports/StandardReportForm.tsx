@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../../locales/ja';
 import LightSelect from '../../components/LightSelect';
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronLeft, ArrowRight } from "lucide-react";
@@ -24,7 +25,7 @@ export default function StandardReportForm({
   onGenerate,
 }: Props) {
   const { language } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const { tv } = useMetricsTranslation();
   const formRef = useRef<HTMLElement>(null);
   const previousStep = useRef(0);

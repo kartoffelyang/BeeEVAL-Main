@@ -4,11 +4,12 @@ import { useTranslatedContent } from '../hooks/useTranslatedContent';
 interface Props {
   text: string | undefined | null;
   preTranslated?: string | undefined | null;
+  preTranslatedJa?: string | null;
   className?: string;
 }
 
-const TranslatedText: React.FC<Props> = ({ text, preTranslated, className }) => {
-  const { content, loading } = useTranslatedContent(text, preTranslated);
+const TranslatedText: React.FC<Props> = ({ text, preTranslated, preTranslatedJa, className }) => {
+  const { content, loading } = useTranslatedContent(text, preTranslated, preTranslatedJa);
 
   if (loading) {
     return (

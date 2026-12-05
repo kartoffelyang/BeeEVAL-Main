@@ -1,3 +1,4 @@
+import {siteLanguage, reportPath} from './locale.js';
 import {loadBenchmarkData,updateBenchmarkLabels} from '/benchmark-data.js';
 import {mountAccountMenu} from '/account-menu.js';
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -13,12 +14,12 @@ const reportBadge=r=>r.badge||(r.access==='free'?'Free':'');
 $$('a[data-preview]').filter(a=>a.matches('.report-cover,.small-cover')).forEach(a=>{const label=reportBadge(reports[a.dataset.preview]);if(!label)return;let badge=a.querySelector('.report-free-badge');if(!badge){badge=document.createElement('b');badge.className='report-free-badge';a.prepend(badge)}badge.textContent=label});
 let currentReport;
 const canReadReport=r=>!!memberUser&&(r.access!=='admin'||memberUser.role==='admin')&&(r.access==='free'||memberUser.report_entitlements?.some(id=>reports[id]===r)||memberUser.capabilities?.reports||memberUser.role==='admin');
-function reportDestination(id){const r=reports[id];return canReadReport(r)?'/'+(localStorage.getItem('beeeval-site-language')==='en'?r.englishPath:r.path):'/preview.html?report='+encodeURIComponent(id)}
+function reportDestination(id){const r=reports[id];return canReadReport(r)?'/'+reportPath(r):'/preview.html?report='+encodeURIComponent(id)}
 function openReport(id){if(reports[id])location.href=reportDestination(id)}
 $$('button[data-preview]').forEach(b=>{if(canReadReport(reports[b.dataset.preview]))b.innerHTML='阅读全文 <span>↗</span>'});
 $$('[data-preview]').forEach(b=>{if(b.tagName==='A')b.href=reportDestination(b.dataset.preview);b.addEventListener('click',e=>{e.preventDefault();openReport(b.dataset.preview)})});$$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-$('#purchase-report').addEventListener('click',()=>{location.href='/login.html?return='+encodeURIComponent('/reports/'+currentReport+'/'+(localStorage.getItem('beeeval-site-language')==='en'?'en.html':'index.html'))});
-function renderCatalog(){if(!$('#catalog-grid'))return;const en=localStorage.getItem('beeeval-site-language')==='en';$('#catalog-count').textContent=(en?'All reports ':'全部报告　')+Object.keys(reports).length;$('#catalog-grid').replaceChildren();Object.entries(reports).forEach(([id,raw],i)=>{const r={...raw,...(en?raw.en:{})};let article=document.createElement('article');article.className='catalog-item';article.id='report-'+id;article.innerHTML=`<a href="${reportDestination(id)}" class="catalog-cover tone-${i%3}"><small>BEEEVAL / RESEARCH ${reportBadge(raw)?'<b class="report-free-badge">'+(en?({'待上线':'Coming soon','限时免费':'Limited-time free'})[reportBadge(raw)]||reportBadge(raw):reportBadge(raw))+'</b>':''}</small><h3>${r.title}</h3><span>${en?'2026 / Research':'2026 / 精选报告'}</span></a><span class="tag">${r.category||'Research'}</span><h3>${r.title}</h3><p class="catalog-summary">${r.summary}</p><button class="text-link">${canReadReport(raw)?(en?'Read the report ↗':'阅读全文 ↗'):(en?'Read the overview ↗':'阅读简介 ↗')}</button>`;article.querySelector('.catalog-cover').addEventListener('click',event=>{event.preventDefault();openReport(id)});article.querySelector('button').addEventListener('click',()=>openReport(id));$('#catalog-grid').append(article)})}
+$('#purchase-report').addEventListener('click',()=>{location.href='/login.html?return='+encodeURIComponent('/reports/'+currentReport+'/'+(siteLanguage()==='zh'?'index.html':siteLanguage()+'.html'))});
+function renderCatalog(){if(!$('#catalog-grid'))return;const en=siteLanguage()!=='zh';$('#catalog-count').textContent=(en?'All reports ':'全部报告　')+Object.keys(reports).length;$('#catalog-grid').replaceChildren();Object.entries(reports).forEach(([id,raw],i)=>{const r={...raw,...(en?raw.en:{})};let article=document.createElement('article');article.className='catalog-item';article.id='report-'+id;article.innerHTML=`<a href="${reportDestination(id)}" class="catalog-cover tone-${i%3}"><small>BEEEVAL / RESEARCH ${reportBadge(raw)?'<b class="report-free-badge">'+(en?({'待上线':'Coming soon','限时免费':'Limited-time free'})[reportBadge(raw)]||reportBadge(raw):reportBadge(raw))+'</b>':''}</small><h3>${r.title}</h3><span>${en?'2026 / Research':'2026 / 精选报告'}</span></a><span class="tag">${r.category||'Research'}</span><h3>${r.title}</h3><p class="catalog-summary">${r.summary}</p><button class="text-link">${canReadReport(raw)?(en?'Read the report ↗':'阅读全文 ↗'):(en?'Read the overview ↗':'阅读简介 ↗')}</button>`;article.querySelector('.catalog-cover').addEventListener('click',event=>{event.preventDefault();openReport(id)});article.querySelector('button').addEventListener('click',()=>openReport(id));$('#catalog-grid').append(article)})}
 renderCatalog();window.addEventListener('beeeval:language-change',()=>{renderCatalog();$$('a[data-preview]').forEach(a=>a.href=reportDestination(a.dataset.preview))});
 $('.menu').addEventListener('click',()=>{const open=$('nav').classList.toggle('open');$('.menu').setAttribute('aria-expanded',String(open))});$$('nav a').forEach(a=>a.addEventListener('click',()=>{$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false')}));
 $$('[data-view]').forEach(b=>b.addEventListener('click',()=>{$$('[data-view]').forEach(t=>t.setAttribute('aria-selected',String(t===b)));$$('.data-panel').forEach(p=>p.hidden=p.id!==`${b.dataset.view}-view`)}));
@@ -45,7 +46,7 @@ if(!memberUser){$$('button[data-preview]').forEach(b=>b.textContent='阅读摘�
 
 // Keep report cards synchronized with the current catalog in both languages.
 function syncCurrentReportSummaries(){
- const en=localStorage.getItem('beeeval-site-language')==='en';
+ const en=siteLanguage()!=='zh';
  document.querySelectorAll('.featured-report,.compact-report').forEach(article=>{
   const id=article.querySelector('[data-preview]')?.dataset.preview;
   const item=reports[id];if(!item)return;

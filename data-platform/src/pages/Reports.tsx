@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import LightSelect from '../components/LightSelect';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -36,7 +37,7 @@ type Tab = "shared" | "mine" | "gen_standard" | "gen_custom";
 export default function Reports() {
   const navigate = useNavigate();
   const { language, t } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const { user } = useAuth();
   const canManage = user?.role === "admin" || user?.role === "analyst";
   const isAdmin = user?.role === "admin";
@@ -90,8 +91,7 @@ export default function Reports() {
     if (results.some((r) => r.status === "rejected"))
       setError(
         language === "zh"
-          ? "部分报告服务暂时无法连接，请重试。"
-          : "Some report services are unavailable. Please retry.",
+          ? "部分报告服务暂时无法连接，请重试。" : localizeEnglish("Some report services are unavailable. Please retry.",language),
       );
     setLoading(false);
   }, [fetchReports, language]);
@@ -121,8 +121,7 @@ export default function Reports() {
         if (controller.signal.aborted) return;
         setError(
           language === "zh"
-            ? "进度连接中断，请刷新报告列表。"
-            : "Progress connection interrupted. Refresh the report list.",
+            ? "进度连接中断，请刷新报告列表。" : localizeEnglish("Progress connection interrupted. Refresh the report list.",language),
         );
       });
     },

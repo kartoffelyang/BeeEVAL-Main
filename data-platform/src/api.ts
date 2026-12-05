@@ -602,8 +602,18 @@ export const chatQuery = async (query: string, language: string = "zh"): Promise
     return response.data;
 };
 
-export const translateText = async (text: string, targetLang: string): Promise<{ original: string, translated: string }> => {
+export const translateText = async (text: string, targetLang: string, savedEnglish?: string | null): Promise<{ original: string, translated: string }> => {
+    // The local review build can translate legacy English fields before the API upgrade.
+    if (import.meta.env.MODE === 'live-preview' && targetLang === 'ja') {
+        const { previewJapanese } = await import('../preview/japanese/translate');
+        return previewJapanese(text, savedEnglish, async (source: string) => {
+            const response = await api.post(API_ENDPOINTS.TRANSLATE, { text: source, target_lang: 'en' });
+            return response.data.translated;
+        });
+    }
     const response = await api.post(API_ENDPOINTS.TRANSLATE, { text, target_lang: targetLang });
+    // Older servers treated every target other than en as Chinese.
+    if (targetLang === 'ja' && response.data.target_lang !== 'ja') throw new Error('Japanese translation unavailable');
     return response.data;
 };
 

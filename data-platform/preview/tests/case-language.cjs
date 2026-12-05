@@ -62,7 +62,7 @@ const result = (id, text) => ({
           b.onLoad({ filter: /\/api\.ts$/ }, () => ({
             loader: "ts",
             contents:
-              `export const getAllResults=(p,o)=>globalThis.__caseAPI(p,o);export const translateText=async()=>({translated:'Open the sunroof'});export const getCaseContentSearch=getAllResults;export const getCaseSearchFacets=()=>Promise.resolve({});export const getFilterOptions=()=>Promise.resolve({function_domains:[]});export const listVehiclesForAggregation=()=>Promise.resolve([]);export const getMetricsMap=()=>Promise.resolve({});export const getDomainsMap=()=>Promise.resolve({车控域:"Vehicle Control"});export const getTaskDetailMap=()=>Promise.resolve({});export const getBrandMap=()=>Promise.resolve({大众:"Volkswagen",小米:"Xiaomi",问界:"AITO",理想:"Li Auto",蔚来:"NIO",极氪:"Zeekr",萤火虫:"firefly"});`,
+              `export const getAllResults=(p,o)=>globalThis.__caseAPI(p,o);export const translateText=async(text,lang)=>({translated: lang==='ja'?'サンルーフを開けて':'Open the sunroof'});export const getCaseContentSearch=getAllResults;export const getCaseSearchFacets=()=>Promise.resolve({});export const getFilterOptions=()=>Promise.resolve({function_domains:[]});export const listVehiclesForAggregation=()=>Promise.resolve([]);export const getMetricsMap=()=>Promise.resolve({});export const getDomainsMap=()=>Promise.resolve({车控域:"Vehicle Control"});export const getTaskDetailMap=()=>Promise.resolve({});export const getBrandMap=()=>Promise.resolve({大众:"Volkswagen",小米:"Xiaomi",问界:"AITO",理想:"Li Auto",蔚来:"NIO",极氪:"Zeekr",萤火虫:"firefly"});`,
           }));
           b.onLoad({ filter: /LanguageContext\.tsx$/ }, () => ({
             loader: "ts",
@@ -97,6 +97,11 @@ const result = (id, text) => ({
   await act(async()=>requests.at(-1).resolve(result("2","打开天窗")));
   assert.ok(document.querySelector(".case-active-filters").textContent.includes("Volkswagen ID. ERA 9X"));
   await act(async()=>document.querySelector(".case-group-title").click());
+  global.__language="ja";await act(async()=>render());
+  assert.equal(document.querySelector(".case-question").textContent,"サンルーフを開けて");
+  assert.match(document.querySelector(".case-group").textContent,/車両制御/);
+  assert.match(document.querySelector(".case-model-count").textContent,/1車種/);
+  assert.equal(requests.at(-1).params.brand_model,"大众ID.ERA 9X");
   global.__language="zh";await act(async()=>render());
   assert.equal(document.querySelector(".case-record strong").textContent,"大众ID.ERA 9X");
   assert.equal([...document.querySelectorAll("option")].find(o=>o.value==="大众ID.ERA 9X").textContent,"大众ID.ERA 9X");

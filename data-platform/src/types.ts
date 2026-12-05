@@ -39,7 +39,9 @@ export interface EvaluationScore {
     selection_reason?: string;
     // Bilingual pre-translated fields
     feedback_en?: string;
+    feedback_ja?: string;
     selection_reason_en?: string;
+    selection_reason_ja?: string;
 }
 
 export interface MatchedMetric {

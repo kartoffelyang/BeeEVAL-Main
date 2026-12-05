@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useComparison } from "./vehicle-scores/ComparisonContext";
@@ -14,7 +15,7 @@ import {
 } from "../components/platform/PlatformUI";
 export default function AcceptanceTesting() {
   const { language } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const { setVehicles } = useComparison();
   const [params, setParams] = useSearchParams();
   const tab = params.get("tab") === "improvement" ? "improvement" : "baseline";

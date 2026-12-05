@@ -216,7 +216,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
     let displayTitle = title || videoPath;
     try { displayTitle = decodeURIComponent(displayTitle); } catch { /* Keep readable filename. */ }
     displayTitle = displayTitle.replace(/\\/g, '/').split('/').pop()?.split(/[?#]/)[0] || t('video_evidence');
-    if (i18n.language.startsWith('en') && /[一-鿿]/.test(displayTitle)) {
+    if (!i18n.language.startsWith('zh') && /[一-鿿]/.test(displayTitle)) {
         const caseId = displayTitle.match(/^\d+/)?.[0];
         displayTitle = t('video_evidence') + (caseId ? ` · ${caseId}` : '');
     }

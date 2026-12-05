@@ -86,8 +86,10 @@ function buildNameIndex(): Map<string, { metric: MetricItem; subCategory: string
         for (const sub of domain.subCategories) {
             for (const metric of sub.metrics) {
                 _nameToMetric.set(metric.name, { metric, subCategory: sub.key, domain });
-                if (metric.code) {
-                    _nameToMetric.set(metric.code, { metric, subCategory: sub.key, domain });
+                // Some official feedback metrics store the code in the name, e.g. F11-可学习性.
+                const code = metric.code?.trim() || metric.name.match(/^([A-Z]\d+)-/)?.[1];
+                if (code) {
+                    _nameToMetric.set(code, { metric, subCategory: sub.key, domain });
                 }
             }
         }

@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../../locales/ja';
 import {useTrialAccess} from "../../contexts/TrialContext";
 import { useEffect, useState } from "react";
 import { getTaskDetailCases } from "../../api";
@@ -36,7 +37,7 @@ export default function TaskDetailCasesModal({
 }: Props) {
   const {guardEvidence}=useTrialAccess();
   const { language } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);

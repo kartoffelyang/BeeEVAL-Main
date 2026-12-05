@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import LightSelect from "./LightSelect";
 import clsx from "clsx";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -41,13 +42,13 @@ export default function FancySelect({
         aria-label={
           ariaLabel ||
           placeholder ||
-          (language === "zh" ? "选择选项" : "Select an option")
+          (language === "zh" ? "选择选项" : localizeEnglish("Select an option",language))
         }
         className="w-full min-w-0 appearance-none rounded-lg border border-ink/15 bg-surface-raised py-2 pl-3 pr-9 text-sm text-text-secondary hover:border-ink/25 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {!options.some((o) => o.value === value) && (
           <option value="" disabled>
-            {placeholder || (language === "zh" ? "请选择" : "Select")}
+            {placeholder || (language === "zh" ? "请选择" : localizeEnglish("Select",language))}
           </option>
         )}
         {options.map((o) => (

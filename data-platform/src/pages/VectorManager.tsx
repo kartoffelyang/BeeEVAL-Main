@@ -238,7 +238,7 @@ const VectorManager = () => {
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-        return date.toLocaleString(language === 'zh' ? 'zh-CN' : 'en-US', {
+        return date.toLocaleString(language === 'zh' ? 'zh-CN' : language === 'ja' ? 'ja-JP' : 'en-US', {
             year: 'numeric',
             month: '2-digit',
             day: '2-digit',
@@ -1168,13 +1168,13 @@ const VectorEditModal = ({ language, point, onClose, onSaved }: {
                                 {point.evaluations.map((ev: any, i: number) => (
                                     <div key={i} className="bg-surface p-3 rounded-lg border border-ink/[0.08] text-sm">
                                         <div className="flex justify-between items-center mb-1">
-                                            <span className="font-medium text-text-secondary">{tm(ev.metric_name || ev.criteria || `Metric ${i + 1}`)}</span>
+                                            <span className="font-medium text-text-secondary">{tm(ev.metric_name || ev.criteria || `Metric ${i + 1}`, ev.metric_code)}</span>
                                             <span className={clsx("px-2 py-0.5 rounded text-xs font-bold",
                                                 (ev.score || 0) >= 4 ? "bg-emerald-100 text-emerald-700" :
                                                 (ev.score || 0) >= 3 ? "bg-amber-100 text-amber-700" : "bg-rose-100 text-rose-700"
                                             )}>{ev.score ?? 'N/A'}</span>
                                         </div>
-                                        {ev.feedback && <p className="text-xs text-text-secondary"><TranslatedText text={ev.feedback} preTranslated={ev.feedback_en} /></p>}
+                                        {ev.feedback && <p className="text-xs text-text-secondary"><TranslatedText text={ev.feedback} preTranslated={ev.feedback_en} preTranslatedJa={ev.feedback_ja} /></p>}
                                     </div>
                                 ))}
                             </div>

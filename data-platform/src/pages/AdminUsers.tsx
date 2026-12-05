@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import LightSelect from '../components/LightSelect';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -1301,7 +1302,7 @@ const BulkProvisionModal: React.FC<{
 
     const renderUploadStage = () => (
         <div className="space-y-4">
-            <div className="text-sm text-text-secondary">{language==='zh'?'上传 Excel / CSV 名单，分别设置角色、会员等级和场景库授权。提交后自动生成初始密码，并通过邮件告知账号、实际权限与有效期，用户可直接登录。':'Upload an Excel / CSV roster with role, membership and independent scenario access. Users receive credentials, permissions and validity by email and can sign in directly.'}</div>
+            <div className="text-sm text-text-secondary">{language==='zh'?'上传 Excel / CSV 名单，分别设置角色、会员等级和场景库授权。提交后自动生成初始密码，并通过邮件告知账号、实际权限与有效期，用户可直接登录。' : localizeEnglish('Upload an Excel / CSV roster with role, membership and independent scenario access. Users receive credentials, permissions and validity by email and can sign in directly.',language)}</div>
 
             <div className="flex flex-wrap items-center gap-2">
                 <button

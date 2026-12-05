@@ -124,7 +124,8 @@ def case_search(
     clause = ' WHERE ' + ' AND '.join(where)
     field = 'created_at' if sort_by == 'created_at' else 'case_id'
     direction = 'DESC' if sort_order == 'desc' else 'ASC'
-    columns = ','.join("'" + key + "',vr.metadata->'" + key + "'" for key in FIELDS + ('task_success', 'response_quality_score'))
+    localized = tuple(f"{key}_{lang}" for key in ("user_question", "system_response", "summary") for lang in ("en", "ja"))
+    columns = ','.join("'" + key + "',vr.metadata->'" + key + "'" for key in FIELDS + localized + ('task_success', 'response_quality_score'))
     # One SQL statement gives count and rows the same MVCC snapshot while evaluation
     # jobs are publishing/updating records. No fragile 70-page index rebuild.
     sql = f"""WITH filtered AS NOT MATERIALIZED (SELECT vr.id, vr.case_id, vr.video_name,
@@ -151,6 +152,8 @@ def case_search(
             SELECT f.unassigned, f.group_key, vr.id, vr.case_id, vr.brand_model, vr.system_version,
                    vr.function_domain, vr.video_name, jsonb_strip_nulls(jsonb_build_object(
                        'user_question', vr.metadata->'user_question',
+                       'user_question_en', vr.metadata->'user_question_en',
+                       'user_question_ja', vr.metadata->'user_question_ja',
                        'task_success', vr.metadata->'task_success',
                        'response_quality_score', vr.metadata->'response_quality_score')) AS metadata
             FROM page JOIN filtered f USING (unassigned, group_key) JOIN video_results vr ON vr.id=f.id

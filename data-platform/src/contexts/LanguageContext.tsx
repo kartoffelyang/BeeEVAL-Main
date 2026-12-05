@@ -1,7 +1,7 @@
 import React, { createContext, useContext, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-type Language = 'zh' | 'en';
+type Language = 'zh' | 'en' | 'ja';
 
 interface LanguageContextType {
     language: Language;
@@ -15,7 +15,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const { t, i18n } = useTranslation();
 
     const toggleLanguage = () => {
-        const newLang = i18n.language === 'zh' ? 'en' : 'zh';
+        const newLang = i18n.language === 'zh' ? 'en' : i18n.language === 'en' ? 'ja' : 'zh';
         i18n.changeLanguage(newLang);
     };
 

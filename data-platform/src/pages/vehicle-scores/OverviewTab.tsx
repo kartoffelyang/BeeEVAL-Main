@@ -569,17 +569,18 @@ const MetricRow: React.FC<{ name: string; primary: number; comp?: number | null;
 const SpecialDelta: React.FC<{ primary: number | null; other: number | null; lowerBetter?: boolean }> = ({ primary, other, lowerBetter }) => {
     const { i18n } = useTranslation();
     const english = i18n.language.startsWith('en');
+    const japanese = i18n.language === 'ja';
     if (primary == null || other == null || other === 0) return null;
     const diff = primary - other;
     const rel = Math.abs(diff) / Math.abs(other); // 相对差
-    if (rel < 0.03) return <span className="text-text-muted text-sm" title={english ? 'Comparable' : '持平'}>≈</span>;
+    if (rel < 0.03) return <span className="text-text-muted text-sm" title={japanese ? '同等' : english ? 'Comparable' : '持平'}>≈</span>;
     const primaryBetter = lowerBetter ? diff < 0 : diff > 0;
     const big = rel >= 0.2;
     const color = primaryBetter ? (big ? '#36715a' : '#52795f') : (big ? '#b34840' : '#a17b35');
     // 箭头方向按数值大小（不按好坏）：本品数值更大 = ▲
     const up = diff > 0;
     return (
-        <span className="text-base font-bold" style={{ color }} title={english
+        <span className="text-base font-bold" style={{ color }} title={japanese ? `比較車種より${(rel * 100).toFixed(0)}%${up ? '高い' : '低い'}` : english
             ? `Primary is ${(rel * 100).toFixed(0)}% ${up ? 'higher' : 'lower'} than the comparison model`
             : `本品 ${up ? '高于' : '低于'} 竞品 ${(rel * 100).toFixed(0)}%`}>
             {up ? '▲' : '▼'}

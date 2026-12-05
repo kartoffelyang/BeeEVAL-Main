@@ -551,7 +551,7 @@ const Results = () => {
                                                                 {video.metadata.summary && (
                                                                     <div className="text-xs text-text-secondary bg-amber-100 p-2 rounded border border-amber-200 leading-relaxed">
                                                                         <span className="font-semibold text-amber-700 block mb-1">Summary:</span>
-                                                                        <TranslatedText text={video.metadata.summary} preTranslated={video.metadata.summary_en} />
+                                                                        <TranslatedText text={video.metadata.summary} preTranslated={video.metadata.summary_en} preTranslatedJa={video.metadata.summary_ja} />
                                                                     </div>
                                                                 )}
                                                              </div>
@@ -562,7 +562,7 @@ const Results = () => {
                                                                     <div key={score.id || idx} className="bg-surface p-2.5 rounded border border-ink/[0.08]">
                                                                         <div className="flex justify-between items-center mb-1">
                                                                             <div className="flex flex-col">
-                                                                                <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">{tm(score.criteria)}</span>
+                                                                                <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">{tm(score.criteria, score.metric_code)}</span>
                                                                                 {score.metric_code && (
                                                                                     <span className="text-[9px] text-text-muted font-mono">{score.metric_code}</span>
                                                                                 )}
@@ -579,10 +579,10 @@ const Results = () => {
                                                                                 {(Number(score.score) || 0).toFixed(1)}
                                                                             </span>
                                                                         </div>
-                                                                        <p className="text-xs text-text-secondary leading-relaxed"><TranslatedText text={score.feedback} preTranslated={score.feedback_en} /></p>
+                                                                        <p className="text-xs text-text-secondary leading-relaxed"><TranslatedText text={score.feedback} preTranslated={score.feedback_en} preTranslatedJa={score.feedback_ja} /></p>
                                                                         {score.selection_reason && (
                                                                             <p className="text-[10px] text-text-muted mt-1.5 italic border-t border-ink/[0.08] pt-1.5">
-                                                                                {t('selection_reason')}<TranslatedText text={score.selection_reason} preTranslated={score.selection_reason_en} />
+                                                                                {t('selection_reason')}<TranslatedText text={score.selection_reason} preTranslated={score.selection_reason_en} preTranslatedJa={score.selection_reason_ja} />
                                                                             </p>
                                                                         )}
                                                                     </div>

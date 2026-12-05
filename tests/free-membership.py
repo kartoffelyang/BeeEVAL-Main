@@ -29,6 +29,9 @@ try:
  assert data['user']['membership_tier']=='free' and data['user']['role']=='viewer'
  assert request('/reports/l9livis/',redirect=False)[0]==200
  assert request('/reports/l9livis/en.html',redirect=False)[0]==200
+ status,report,_=request('/reports/l9livis/ja.html',redirect=False)
+ assert status==200 and b'<html lang="ja">' in report
+ assert request('/reports/whitepaper/ja.html',redirect=False)[0]==302
  assert request('/reports/whitepaper/',redirect=False)[0]==302
  assert request('/scenes/',redirect=False)[0]==302
  assert request('/scenes/api/scenes',redirect=False)[0]==403
@@ -43,7 +46,7 @@ try:
  assert request('/api/session')[1]['user']is None
  assert request('/api/login',{'username':'member_updated','password':password})[0]==401
  assert request('/api/login',{'username':'member_updated','password':'NewPassword1234'})[0]==200
- print('PASS: verified signup, OTP secrecy/replay, privilege spoof blocked, free reports in both languages, paid reports/scenes denied, profile edit, password rotation and session invalidation.')
+ print('PASS: verified signup, OTP secrecy/replay, privilege spoof blocked, free reports in all three languages, paid reports/scenes denied, profile edit, password rotation and session invalidation.')
 finally:
  app.terminate();app.wait(timeout=5)
  import shutil;shutil.rmtree(state)

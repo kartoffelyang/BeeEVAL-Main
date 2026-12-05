@@ -160,8 +160,8 @@ const authenticationPaths = new Set([
   "/api/auth/logout",
   "/api/auth/change-password",
 ]);
-// Signing authorizes an existing video read; it does not edit evaluation records.
-const videoReadPaths = new Set(["/api/video/stream/sign"]);
+// Playback signing and on-demand translation support reading existing evidence.
+const readOnlyPostPaths = new Set(["/api/video/stream/sign", "/api/translate"]);
 const caseSearch = createCaseSearch(upstream, (result) => {
   checks[
     result.validation ? "case-content-validation" : result.enrichment ? "case-content-enrichment" : "case-content-search"
@@ -184,7 +184,7 @@ const readonly: Plugin = {
       if (
         !["GET", "HEAD", "OPTIONS"].includes(req.method || "GET") &&
         !authenticationPaths.has(path) &&
-        !(req.method === "POST" && videoReadPaths.has(path))
+        !(req.method === "POST" && readOnlyPostPaths.has(path))
       ) {
         res.statusCode = 403;
         res.setHeader("Content-Type", "application/json");

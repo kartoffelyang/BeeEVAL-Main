@@ -15,7 +15,7 @@ Object.defineProperty(HTMLMediaElement.prototype,'paused',{get(){return this._pa
 global.__lang='en';
 global.__mediaApi={signVideo:async()=>({url:'/signed-video?attempt='+(++signs),quality:'proxy',proxy_ready:true}),
   getMetricsMap:async()=>({}),getDomainsMap:async()=>({}),getTaskDetailMap:async()=>({}),getBrandMap:async()=>({}),
-  translateText:text=>new Promise(resolve=>translations.push({text,resolve}))};
+  translateText:(text,language,english)=>new Promise(resolve=>translations.push({text,language,english,resolve}))};
 (async()=>{
  const output=path.resolve('node_modules/.tmp/media-language.cjs');
  await require('esbuild').build({stdin:{resolveDir:process.cwd(),loader:'tsx',contents:`
@@ -24,8 +24,9 @@ global.__mediaApi={signVideo:async()=>({url:'/signed-video?attempt='+(++signs),q
  export {default as Video} from './src/components/VideoPlayerModal';
  export {default as Content} from './src/components/TranslatedText';
  export {videoBuffer} from './src/hooks/useBufferedPlayback';
+ export {lookupMetric,getDomains} from './src/pages/vehicle-scores/metricsHierarchy';
  export {default as en} from './src/locales/en';
- export const Labels=()=>{const {tm,tv,td}=useMetricsTranslation();return <div>{tv('小鹏GX')} / {tv('小米澎程N90')} / {tv('魏牌二代蓝山')} / {tv('大众与众08')} / {tv('红旗EH7')} / {tv('领克900')} / {tm('C2-知识推理')} / {tm('A1-执行质量')} / {td('出行域')} / {formatMetricValue('speed',24.6,'en')}</div>};`},
+ export const Labels=()=>{const {tm,tv,td}=useMetricsTranslation();return <div>{tv('小鹏GX')} / {tv('小米澎程N90')} / {tv('魏牌二代蓝山')} / {tv('大众与众08')} / {tv('红旗EH7')} / {tv('领克900')} / {tm('C2-知识推理')} / {tm('A1-执行质量')} / {td('出行域')} / {formatMetricValue('speed',24.6,globalThis.__lang)}</div>};`},
   outfile:output,bundle:true,platform:'node',format:'cjs',external:['react','react-dom','react-dom/client'],plugins:[{name:'fixtures',setup(b){
    b.onLoad({filter:/\/api\.ts$/},()=>({loader:'ts',contents:Object.keys(global.__mediaApi).map(k=>`export const ${k}=(...a)=>globalThis.__mediaApi.${k}(...a);`).join('\n')}));
    b.onLoad({filter:/AuthContext\.tsx$/},()=>({loader:'ts',contents:`export const useAuth=()=>({user:{role:'viewer',membership_tier:'trial'}});`}));
@@ -34,7 +35,14 @@ global.__mediaApi={signVideo:async()=>({url:'/signed-video?attempt='+(++signs),q
    b.onResolve({filter:/^react-i18next$/},()=>({path:'i18n',namespace:'fixture'}));
    b.onLoad({filter:/.*/,namespace:'fixture'},()=>({loader:'ts',contents:`export const useTranslation=()=>({t:globalThis.__mediaT,i18n:{language:globalThis.__lang}});`}));
   }}]});
- const {Video,Labels,Content,videoBuffer,en}=require(output);
+ const {Video,Labels,Content,videoBuffer,en,lookupMetric,getDomains}=require(output);
+ const official=getDomains().flatMap(d=>d.subCategories.flatMap(c=>c.metrics));
+ const japaneseMetrics=require('../../src/locales/ja/evaluationLabels.json').metrics;
+ assert.equal(official.length,52);
+ for(const metric of official){
+   const code=metric.code || metric.name.split('-')[0];
+   assert.ok(japaneseMetrics[lookupMetric(code).metric.name],code);
+ }
  global.__mediaT=(key,args={})=>String(en[key]||key).replace(/{{(\w+)}}/g,(_,k)=>args[k]??'');
  const root=createRoot(document.getElementById('root'));
  const render=async element=>act(async()=>root.render(element));
@@ -93,7 +101,34 @@ global.__mediaApi={signVideo:async()=>({url:'/signed-video?attempt='+(++signs),q
  assert.ok(!document.body.textContent.includes('halfway'),'Late translation cannot overwrite a new case');
  await act(async()=>translations.find(t=>t.text==='请导航到上海南站').resolve({translated:'Navigate to Shanghai South Railway Station.'}));
  assert.match(document.body.textContent,/Shanghai South/);
+ global.__lang='ja';
+ global.__mediaT=key=>require('../../src/locales/ja/messages.json')[key] || key;
+ await render(React.createElement(Labels));
+ assert.match(document.body.textContent,/知識・推論/);
+ assert.match(document.body.textContent,/24.6 文字\/秒/);
+ const requestCount=translations.length;
+ const record={text:'打开车窗',preTranslated:'Open the window.',preTranslatedJa:'窓を開けて'};
+ await render(React.createElement(Content,record));
+ assert.equal(document.body.textContent,'窓を開けて');
+ assert.equal(translations.length,requestCount,'Saved Japanese never sends a request');
+ await render(React.createElement('div',null, ...[0,1].map(i=>React.createElement(Content,{key:i,text:'请停车',preTranslated:'Please park.'}))));
+ assert.equal(translations.length,requestCount+1,'Identical rows share an in-flight translation');
+ const old=translations.at(-1);
+ assert.equal(old.language,'ja');
+ assert.equal(old.english,'Please park.');
+ global.__lang='en';
+ await render(React.createElement(Content,{text:'请停车',preTranslated:'Please park.'}));
+ await act(async()=>old.resolve({translated:'駐車してください'}));
+ assert.equal(document.body.textContent,'Please park.');
+ global.__lang='ja';
+ await render(React.createElement(Content,{text:'请停车',preTranslated:'Please park.'}));
+ assert.equal(document.body.textContent,'駐車してください');
+ await render(React.createElement(Content,{text:'交通'}));
+ await act(async()=>translations.at(-1).resolve({translated:'交通'}));
+ assert.equal(document.body.textContent,'交通','Shared kanji can be a valid Japanese translation');
+ await render(React.createElement(Content,{text:'N/A'}));
+ assert.equal(document.body.textContent,'N/A');
  await act(async()=>root.unmount());
  Date.now=systemNow;
- console.log('PASS: no autoplay or visible NAS path; zero-buffer startup never paused; bounded stall hold; one fresh-URL retry, explicit retry after timeout; manual pause/close; English labels and translation races');
+ console.log('PASS: no autoplay or visible NAS path; zero-buffer startup never paused; bounded stall hold; one fresh-URL retry, explicit retry after timeout; manual pause/close; English and Japanese labels, saved translations and locale races');
 })().catch(e=>{console.error(e);process.exit(1)});

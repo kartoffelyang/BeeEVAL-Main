@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -60,7 +61,7 @@ const Landing: React.FC = () => {
     const stepLabel = (id: string) => {
         const labels = STEP_LABELS[id];
         if (!labels) return id;
-        return language === 'zh' ? labels.zh : labels.en;
+        return language === 'zh' ? labels.zh : localizeEnglish(labels.en,language);
     };
 
     // 点击案例链接：优先按 video_name 精确查完整记录 → 用例详情卡片；查不到再退回用 source 数据
@@ -248,10 +249,15 @@ const Landing: React.FC = () => {
                         metadata: {
                             path: selectedSource.video_path,
                             user_question: selectedSource.user_question,
+                            user_question_en: selectedSource.user_question_en,
+                            user_question_ja: selectedSource.user_question_ja,
+                            dialogue: selectedSource.dialogue,
                             system_response: selectedSource.system_response,
                             system_response_en: selectedSource.system_response_en,
+                            system_response_ja: selectedSource.system_response_ja,
                             summary: selectedSource.summary,
                             summary_en: selectedSource.summary_en,
+                            summary_ja: selectedSource.summary_ja,
                         },
                         evaluation_scores: (selectedSource.evaluations || []).map((ev: any, i: number) => ({
                             id: i,
@@ -259,6 +265,11 @@ const Landing: React.FC = () => {
                             score: ev.score,
                             feedback: ev.feedback,
                             feedback_en: ev.feedback_en,
+                            feedback_ja: ev.feedback_ja,
+                            metric_code: ev.metric_code,
+                            selection_reason: ev.selection_reason,
+                            selection_reason_en: ev.selection_reason_en,
+                            selection_reason_ja: ev.selection_reason_ja,
                         })),
                     }}
                     onClose={() => setSelectedSource(null)}
@@ -284,7 +295,7 @@ const Landing: React.FC = () => {
                 <div className="landing-eyebrow">BEEEVAL / COCKPIT INTELLIGENCE</div>
                 <div className="landing-intro">
                     <div>
-                        <h1>{zh ? <>从评测表现，<br />看见座舱 AI 的<em>下一步。</em></> : <>Evidence for decisions.<br /><em>Insight for what’s next.</em></>}</h1>
+                        <h1>{zh ? <>从评测表现，<br />看见座舱 AI 的<em>下一步。</em></> : language === 'ja' ? <>実測データで、<br /><em>次の製品判断へ。</em></> : <>Evidence for decisions.<br /><em>Insight for what’s next.</em></>}</h1>
                         <p>{t('landing_hero_sub')}</p>
                     </div>
                     <div className="landing-art" aria-hidden="true">
@@ -301,7 +312,7 @@ const Landing: React.FC = () => {
                     </div>
                 </div>
                 <div className="landing-composer">
-                    <div className="landing-composer-label"><b>{zh ? '向 Dr. Bee 提问' : 'Ask Dr. Bee'}</b><p>{zh ? '从一个问题开始，找到数据与证据。' : 'Start with a question. Find the evidence.'}</p></div>
+                    <div className="landing-composer-label"><b>{zh ? '向 Dr. Bee 提问' : localizeEnglish('Ask Dr. Bee',language)}</b><p>{zh ? '从一个问题开始，找到数据与证据。' : localizeEnglish('Start with a question. Find the evidence.',language)}</p></div>
                     <div className="min-w-0">
                         <LockedForViewer locked={!canAsk} variant="dim" hint={t('landing_ask_trial_locked')}>
                             {renderComposer()}
@@ -320,7 +331,7 @@ const Landing: React.FC = () => {
                         </button>;
                     })}
                 </div>
-                <div className="landing-footnote"><span>BEEEVAL · {zh ? '座舱智能化评测平台' : 'COCKPIT INTELLIGENCE'}</span><span>EVIDENCE FOR DECISIONS.</span></div>
+                <div className="landing-footnote"><span>BEEEVAL · {zh ? '座舱智能化评测平台' : localizeEnglish('COCKPIT INTELLIGENCE',language)}</span><span>EVIDENCE FOR DECISIONS.</span></div>
             </div>
         );
     }
@@ -432,7 +443,7 @@ const Landing: React.FC = () => {
                 <div className="composer-surface rounded-2xl bg-surface-raised border border-ink/[0.1] focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all shadow-sm px-3 pt-2 pb-2.5">
                     <textarea
                         ref={composerRef}
-                        aria-label={language === 'zh' ? '向 Dr. Bee 提问' : 'Ask Dr. Bee'}
+                        aria-label={language === 'zh' ? '向 Dr. Bee 提问' : localizeEnglish('Ask Dr. Bee',language)}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         onKeyDown={(e) => {

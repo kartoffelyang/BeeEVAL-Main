@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../../locales/ja';
 import {useTrialAccess, TRIAL_DOMAIN} from "../../contexts/TrialContext";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -29,7 +30,7 @@ const DOMAINS = ["车控域", "出行域", "车书域", "娱乐域", "闲聊域"
 export default function IndustryBaselineTab() {
   const {restricted:trial}=useTrialAccess();
   const { language } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const { td, tt } = useMetricsTranslation();
   const { vehicles, primaryKey, getVehicleLabel } = useComparison();
   const available = useMemo(

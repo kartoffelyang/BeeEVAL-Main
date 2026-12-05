@@ -46,17 +46,18 @@ const coverFor = (domain?: string) => (domain && DOMAIN_COVER[domain]) || DEFAUL
 
 // 批次下拉标签：分析时间 + 重分析标注 + 条数
 // 条数用 test_case_count（本页实际显示数：已排除 failed/invalid 与待审核），与列表 total 一致。
-const fmtBatchLabel = (b: AnalysisBatch, english: boolean) => {
+const fmtBatchLabel = (b: AnalysisBatch, lang: string) => {
     let timeStr = b.created_at;
     try { timeStr = format(new Date(b.created_at), 'MM-dd HH:mm'); } catch { /* 保底原值 */ }
-    const reAnalyzed = b.folder_path === 'mimo-reanalyze' ? (english ? 'Reanalysis · ' : '重分析 · ') : '';
-    return `${reAnalyzed}${timeStr} · ${b.test_case_count}${english ? ' records' : '条'}`;
+    const reAnalyzed = b.folder_path === 'mimo-reanalyze' ? (lang === 'ja' ? '再分析 · ' : lang === 'en' ? 'Reanalysis · ' : '重分析 · ') : '';
+    return `${reAnalyzed}${timeStr} · ${b.test_case_count}${lang === 'ja' ? '件' : lang === 'en' ? ' records' : '条'}`;
 };
 
 const TestCases: React.FC<TestCasesProps> = ({ embedded = false, lockedModel, lockedVersion, hideBatchFilter = false, modelVersionOptions, selectedModelVersion, onModelVersionChange }) => {
     const {trial,guardEvidence}=useTrialAccess();
     const { t, i18n } = useTranslation();
     const english = i18n.language.startsWith('en');
+    const japanese = i18n.language === 'ja';
     const { tv, td } = useMetricsTranslation();
     const { user } = useAuth();
     // 删除入口只对 admin / analyst 开放；viewer 永远看不到 trash 按钮，避免误操作。
@@ -267,7 +268,7 @@ const TestCases: React.FC<TestCasesProps> = ({ embedded = false, lockedModel, lo
 
     const modelOptions = [{ value: 'all', label: t('all_models') }, ...models.map(m => ({ value: m, label: tv(m) }))];
     const domainOptions = [{ value: 'all', label: t('all_domains') }, ...domains.map(d => ({ value: d, label: td(d) }))];
-    const batchOptions = [{ value: '', label: t('batch_all') }, ...batches.map(b => ({ value: b.id, label: fmtBatchLabel(b, english) }))];
+    const batchOptions = [{ value: '', label: t('batch_all') }, ...batches.map(b => ({ value: b.id, label: fmtBatchLabel(b, i18n.language) }))];
 
     return (
         <div className={clsx(
@@ -448,7 +449,7 @@ const TestCases: React.FC<TestCasesProps> = ({ embedded = false, lockedModel, lo
                                     >
                                         {/* 模糊的封面区 */}
                                         <div className="relative aspect-video overflow-hidden blur-sm opacity-50" style={{ background: cover.grad }} aria-hidden>
-                                            <span className="absolute -right-3 -bottom-4 text-[88px] opacity-[0.12] leading-none">{english ? cover.iconEn : cover.icon}</span>
+                                            <span className="absolute -right-3 -bottom-4 text-[88px] opacity-[0.12] leading-none">{japanese ? td(result.function_domain || '评测') : english ? cover.iconEn : cover.icon}</span>
                                         </div>
                                         {/* 模糊的信息区骨架 */}
                                         <div className="p-4 flex flex-col gap-2.5 flex-1 blur-sm opacity-50" aria-hidden>
@@ -483,7 +484,7 @@ const TestCases: React.FC<TestCasesProps> = ({ embedded = false, lockedModel, lo
                                     <div className="relative aspect-video overflow-hidden" style={{ background: cover.grad }}>
                                         {/* 装饰性功能域文字水印（首帧未出/失败时可见，作为兜底底纹） */}
                                         <span aria-hidden="true" className={`absolute -right-3 -bottom-4 ${english ? 'text-[52px]' : 'text-[88px]'} opacity-[0.12] select-none pointer-events-none leading-none`}>
-                                            {english ? cover.iconEn : cover.icon}
+                                            {japanese ? td(result.function_domain || '评测') : english ? cover.iconEn : cover.icon}
                                         </span>
                                         {/* 视频首帧：懒加载，进视口才向后端请求（后端 ffmpeg 抽帧 + 缓存）。
                                             加载失败（非 mp4 / NAS 不可达）则隐藏，露出下层渐变兜底。 */}
@@ -529,7 +530,7 @@ const TestCases: React.FC<TestCasesProps> = ({ embedded = false, lockedModel, lo
                                                 {result.brand_model ? tv(result.brand_model) : getTestCaseName(result.video_name)}
                                             </h3>
                                             {result.case_id && (
-                                                <span className="shrink-0 px-1.5 py-0.5 rounded-md text-[11px] font-mono bg-primary/[0.12] text-primary border border-primary/20" title={`${english ? 'Case ID' : '用例 ID'}: ${result.case_id}`}>
+                                                <span className="shrink-0 px-1.5 py-0.5 rounded-md text-[11px] font-mono bg-primary/[0.12] text-primary border border-primary/20" title={`${japanese ? 'ケース ID' : english ? 'Case ID' : '用例 ID'}: ${result.case_id}`}>
                                                     #{result.case_id}
                                                 </span>
                                             )}
@@ -540,8 +541,8 @@ const TestCases: React.FC<TestCasesProps> = ({ embedded = false, lockedModel, lo
                                             )}
                                         </div>
                                         {/* 用例问题预览 */}
-                                        <p className="text-xs text-text-muted leading-relaxed line-clamp-2 min-h-[2rem]" title={english ? result.metadata?.user_question_en : result.metadata?.user_question}>
-                                            <TranslatedText text={result.metadata?.user_question || 'N/A'} preTranslated={result.metadata?.user_question_en} />
+                                        <p className="text-xs text-text-muted leading-relaxed line-clamp-2 min-h-[2rem]" title={japanese ? result.metadata?.user_question_ja : english ? result.metadata?.user_question_en : result.metadata?.user_question}>
+                                            <TranslatedText text={result.metadata?.user_question || 'N/A'} preTranslated={result.metadata?.user_question_en} preTranslatedJa={result.metadata?.user_question_ja} />
                                         </p>
                                         {/* 查同组 */}
                                         <button
@@ -623,7 +624,7 @@ const TestCases: React.FC<TestCasesProps> = ({ embedded = false, lockedModel, lo
                                             User Question
                                         </div>
                                         <p className="text-sm text-text-secondary font-medium leading-relaxed line-clamp-3" title={result.metadata?.user_question}>
-                                            <TranslatedText text={result.metadata?.user_question || 'N/A'} preTranslated={result.metadata?.user_question_en} />
+                                            <TranslatedText text={result.metadata?.user_question || 'N/A'} preTranslated={result.metadata?.user_question_en} preTranslatedJa={result.metadata?.user_question_ja} />
                                         </p>
                                     </div>
 
@@ -638,7 +639,7 @@ const TestCases: React.FC<TestCasesProps> = ({ embedded = false, lockedModel, lo
                                         <div className="bg-surface p-2 rounded border border-ink/[0.08]">
                                             <span className="text-text-muted block mb-0.5">{t('response')}</span>
                                             <span className="font-medium text-text-secondary truncate block" title={result.metadata?.system_response}>
-                                                <TranslatedText text={result.metadata?.system_response || 'N/A'} preTranslated={result.metadata?.system_response_en} />
+                                                <TranslatedText text={result.metadata?.system_response || 'N/A'} preTranslated={result.metadata?.system_response_en} preTranslatedJa={result.metadata?.system_response_ja} />
                                             </span>
                                         </div>
                                     </div>

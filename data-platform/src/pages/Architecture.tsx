@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import React, { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import clsx from 'clsx';
@@ -8,8 +9,8 @@ import {
 } from 'lucide-react';
 
 /** 双语取值助手 */
-type Lang = 'zh' | 'en';
-const pick = (lang: Lang, zh: string, en: string) => (lang === 'zh' ? zh : en);
+type Lang = 'zh' | 'en' | 'ja';
+const pick = (lang: Lang, zh: string, en: string) => (lang === 'zh' ? zh : localizeEnglish(en,lang));
 
 /** Agent 节点的数据结构 —— 全部内容双语内联,改文案即改这里 */
 interface AgentField {
@@ -250,8 +251,8 @@ const AgentCard: React.FC<{
 }> = ({ agent, lang, t, open, onToggle }) => {
     const c = ACCENT[agent.accent];
     const Icon = agent.icon;
-    const workflow = lang === 'zh' ? agent.workflow_zh : agent.workflow_en;
-    const submodules = lang === 'zh' ? agent.submodules_zh : agent.submodules_en;
+    const workflow = lang === 'zh' ? agent.workflow_zh : agent.workflow_en.map(item => localizeEnglish(item,lang));
+    const submodules = lang === 'zh' ? agent.submodules_zh : agent.submodules_en?.map(item => localizeEnglish(item,lang));
 
     return (
         <div className={clsx('rounded-xl border bg-surface-raised transition-all', c.border, c.ring, open && 'ring-1 ring-ink/10')}>
@@ -470,7 +471,7 @@ type TabKey = 'overview' | 'agents' | 'infra';
 
 const Architecture: React.FC = () => {
     const { t, language } = useLanguage();
-    const lang = (language === 'en' ? 'en' : 'zh') as Lang;
+    const lang = language;
     const [tab, setTab] = useState<TabKey>('overview');
     const [openId, setOpenId] = useState<string | null>('drbee');
 

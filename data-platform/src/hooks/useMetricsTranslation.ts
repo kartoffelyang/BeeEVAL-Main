@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getMetricsMap, getDomainsMap, getTaskDetailMap, getBrandMap } from '../api';
+import japanese from '../locales/ja/evaluationLabels.json';
 import bundled from '../locales/en/evaluationLabels.json';
-import { getSubCategoryEnName } from '../pages/vehicle-scores/metricsHierarchy';
+import { getSubCategoryEnName, lookupMetric } from '../pages/vehicle-scores/metricsHierarchy';
 
 const modelNames: Record<string, string> = {
   '蔚来': 'NIO', '理想': 'Li Auto', '极氪': 'ZEEKR',
@@ -72,20 +73,27 @@ export function useMetricsTranslation() {
   }, [ready]);
 
   // 指标名 中→英
-  const tm = useCallback((name: string): string => {
+  const tm = useCallback((name: string, code?: string): string => {
     if (language === 'zh' || !metricsCache) return name;
+    if (language === 'ja') {
+      const labels: Record<string, string> = japanese.metrics;
+      const canonical = lookupMetric(code || name)?.metric.name;
+      return labels[name] || (canonical && labels[canonical]) || name;
+    }
     return metricsCache[name] || (name === '其它' ? 'Other metrics' : getSubCategoryEnName(name));
   }, [language, ready]);
 
   // 功能域 中→英
   const td = useCallback((name: string): string => {
     if (language === 'zh' || !domainsCache) return name;
+    if (language === 'ja' && Object.prototype.hasOwnProperty.call(japanese.domains,name)) return (japanese.domains as Record<string,string>)[name];
     return domainsCache[name] || name;
   }, [language, ready]);
 
   // 任务类型(task_detail) 中→英
   const tt = useCallback((name: string): string => {
     if (language === 'zh' || !tasksCache) return name;
+    if (language === 'ja' && Object.prototype.hasOwnProperty.call(japanese.tasks,name)) return (japanese.tasks as Record<string,string>)[name];
     return tasksCache[name] || name;
   }, [language, ready]);
 

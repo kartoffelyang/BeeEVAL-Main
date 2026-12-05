@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../../locales/ja';
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, X, Search, AlertCircle } from "lucide-react";
@@ -42,7 +43,7 @@ export function PlatformTabs({
   return (
     <nav
       className="pf-tabs"
-      aria-label={language === "zh" ? "页面视图" : "Page views"}
+      aria-label={language === "zh" ? "页面视图" : localizeEnglish("Page views",language)}
     >
       {items.map((i) => (
         <button
@@ -79,7 +80,7 @@ export function PlatformSearch({
       />
       {value && (
         <button
-          aria-label={language === "zh" ? "清除搜索" : "Clear search"}
+          aria-label={language === "zh" ? "清除搜索" : localizeEnglish("Clear search",language)}
           onClick={() => onChange("")}
         >
           <X size={14} />
@@ -119,7 +120,7 @@ export function PlatformSkeleton() {
     <div
       className="pf-skeleton"
       aria-busy="true"
-      aria-label={language === "zh" ? "正在加载" : "Loading"}
+      aria-label={language === "zh" ? "正在加载" : localizeEnglish("Loading",language)}
     >
       <div />
       <div />
@@ -170,7 +171,7 @@ export function PlatformDrawer({
           </div>
           <button
             className="pf-icon-button"
-            aria-label={language === "zh" ? "关闭详情" : "Close details"}
+            aria-label={language === "zh" ? "关闭详情" : localizeEnglish("Close details",language)}
             onClick={onClose}
           >
             <X size={20} />

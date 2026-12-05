@@ -20,6 +20,7 @@ const SmartText: React.FC<SmartTextProps> = ({ text, className, as: Component = 
     // Simple logic: If we want EN and text is ZH, translate.
     // If we want ZH and text is EN (and long enough), translate.
     const shouldTranslate =
+        (language === 'ja' && !/[ぁ-ゟ゠-ヿ]/.test(text)) ||
         (language === 'en' && isChinese(text)) ||
         (language === 'zh' && !isChinese(text) && text.length > 20);
 

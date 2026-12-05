@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import LightSelect from "../components/LightSelect";
 import { useSearchParams } from "react-router-dom";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -51,7 +52,7 @@ function ModelImage({ name }: { name: string }) {
 }
 function BenchmarkInner() {
   const { language } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const { tv } = useMetricsTranslation();
   const ctx = useComparison();
   const {

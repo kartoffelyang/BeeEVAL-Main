@@ -19,7 +19,7 @@
     "access": "完整平台包括车型对比、指标与场景详情、测试视频及对应评分记录。",
     "sampleLabel": "指标得分（示例）",
     "note": "匿名样本 A · 既有报告快照 · 满分 5 分",
-    "full": "https://www.beeeval.com/data",
+    "full": "/data/",
     "samples": [
       {
         "name": "复杂指令识别",

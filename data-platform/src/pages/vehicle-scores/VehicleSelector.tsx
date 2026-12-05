@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../../locales/ja';
 import React from "react";
 import { X, Star } from "lucide-react";
 import { useComparison, vehicleKey } from "./ComparisonContext";
@@ -59,7 +60,7 @@ const VehicleSelector: React.FC<{ maxCompetitors?: number }> = ({
             </span>
           )}
           <button
-            aria-label={`${language === "zh" ? "移除" : "Remove"} ${getVehicleLabel(primaryKey)}`}
+            aria-label={`${language === "zh" ? "移除" : localizeEnglish("Remove",language)} ${getVehicleLabel(primaryKey)}`}
             onClick={() => handleRemove(primaryKey)}
             className="ml-1 hover:opacity-70"
           >
@@ -82,7 +83,7 @@ const VehicleSelector: React.FC<{ maxCompetitors?: number }> = ({
             </span>
           )}
           <button
-            aria-label={`${language === "zh" ? "移除" : "Remove"} ${getVehicleLabel(key)}`}
+            aria-label={`${language === "zh" ? "移除" : localizeEnglish("Remove",language)} ${getVehicleLabel(key)}`}
             onClick={() => handleRemove(key)}
             className="ml-1 hover:opacity-70"
           >
@@ -101,16 +102,14 @@ const VehicleSelector: React.FC<{ maxCompetitors?: number }> = ({
               primaryKey
                 ? t("add_competitor")
                 : language === "zh"
-                  ? "选择本品车型与版本"
-                  : "Choose your model / version"
+                  ? "选择本品车型与版本" : localizeEnglish("Choose your model / version",language)
             }
           >
             <option value="" disabled>
               {primaryKey
                 ? t("add_competitor")
                 : language === "zh"
-                  ? "选择本品车型与版本"
-                  : "Choose your model / version"}
+                  ? "选择本品车型与版本" : localizeEnglish("Choose your model / version",language)}
             </option>
             {available.map((v) => (
               <option key={vehicleKey(v)} value={vehicleKey(v)}>

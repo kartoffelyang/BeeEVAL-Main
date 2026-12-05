@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, KeyRound, Loader2, LogIn, User, Mail, X, CheckCircle2 } from 'lucide-react';
@@ -75,7 +76,12 @@ const Login: React.FC = () => {
             }
         } catch (err: any) {
             const detail = err?.response?.data?.detail;
-            if (detail === 'invalid_credentials') {
+            const siteReason = err?.response?.data?.error;
+            if (import.meta.env.MODE === 'live-preview' && siteReason === '账号已到期') {
+                setError(t('login_account_expired'));
+            } else if (import.meta.env.MODE === 'live-preview' && siteReason === '账号已停用') {
+                setError(t('login_user_inactive'));
+            } else if (detail === 'invalid_credentials' || (import.meta.env.MODE === 'live-preview' && err?.response?.status === 401)) {
                 setError(t('login_invalid_credentials'));
             } else if (detail === 'user_inactive') {
                 setError(t('login_user_inactive'));
@@ -97,19 +103,19 @@ const Login: React.FC = () => {
                 onClick={toggleLanguage}
                 className="absolute top-4 right-4 px-2.5 py-1 text-xs font-medium rounded-md border border-ink/[0.1] text-text-secondary hover:text-text-primary hover:bg-ink/[0.05] transition-colors"
             >
-                {language === 'zh' ? 'En' : '中文'}
+                {language === 'zh' ? 'English' : language === 'en' ? '日本語' : '中文'}
             </button>
             <div className="login-story">
                 <img src={`${import.meta.env.BASE_URL}beeeval-logo.png`} alt="BeeEVAL 蜜蜂智评" />
                 <div className="landing-eyebrow">BEEEVAL / INTELLIGENCE WORKSPACE</div>
-                <h1>{language === 'zh' ? <>以证据，<br />理解座舱智能。</> : <>Understand intelligence.<br />Start with evidence.</>}</h1>
-                <p>{language === 'zh' ? '连接评测数据、任务表现与测试过程，为产品定义和持续迭代提供依据。' : 'Connect evaluation data, task outcomes and test evidence to support product decisions.'}</p>
-                <div className="login-evidence"><span>{language === 'zh' ? '竞品对标' : 'Benchmark'}</span><span>{language === 'zh' ? '测试验收' : 'Validation'}</span><span>{language === 'zh' ? '研究报告' : 'Research'}</span></div>
+                <h1>{language === 'zh' ? <>以证据，<br />理解座舱智能。</> : language === 'ja' ? <>実測データで、<br />コックピットAIを理解する。</> : <>Understand intelligence.<br />Start with evidence.</>}</h1>
+                <p>{language === 'zh' ? '连接评测数据、任务表现与测试过程，为产品定义和持续迭代提供依据。' : localizeEnglish('Connect evaluation data, task outcomes and test evidence to support product decisions.', language)}</p>
+                <div className="login-evidence"><span>{language === 'zh' ? '竞品对标' : localizeEnglish('Benchmark', language)}</span><span>{language === 'zh' ? '测试验收' : localizeEnglish('Validation', language)}</span><span>{language === 'zh' ? '研究报告' : localizeEnglish('Research', language)}</span></div>
             </div>
             <div className="login-panel overflow-hidden">
                 {/* Header */}
                 <div className="px-8 py-8 flex flex-col items-center gap-3 border-b border-ink/[0.08]">
-                    <h2 className="text-xl font-medium text-text-primary">{language === 'zh' ? '登录工作台' : 'Sign in to your workspace'}</h2>
+                    <h2 className="text-xl font-medium text-text-primary">{language === 'zh' ? '登录工作台' : localizeEnglish('Sign in to your workspace', language)}</h2>
                     <p className="text-sm text-text-muted">
                         {t('login_subtitle')}
                     </p>
@@ -156,7 +162,7 @@ const Login: React.FC = () => {
                                 type="button"
                                 onClick={() => setShowPwd((v) => !v)}
                                 className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary"
-                                aria-label={showPwd ? (language === 'zh' ? '隐藏密码' : 'Hide password') : (language === 'zh' ? '显示密码' : 'Show password')}
+                                aria-label={showPwd ? (language === 'zh' ? '隐藏密码' : localizeEnglish('Hide password', language)) : (language === 'zh' ? '显示密码' : localizeEnglish('Show password', language))}
                             >
                                 {showPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                             </button>

@@ -1,3 +1,4 @@
+import {localizeEnglish} from '../locales/ja';
 import { useEffect, useState } from "react";
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import { getAllResults } from "../api";
@@ -13,7 +14,7 @@ export default function EvidencePage() {
   const [params] = useSearchParams();
   const signature = params.toString();
   const { language } = useLanguage();
-  const c = (zh: string, en: string) => (language === "zh" ? zh : en);
+  const c = (zh: string, en: string) => (language === "zh" ? zh : localizeEnglish(en,language));
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
