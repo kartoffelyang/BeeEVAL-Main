@@ -31,6 +31,6 @@ export function localize(zh, en, language = siteLanguage()) {
 }
 export function reportPath(record) {
   const language = siteLanguage();
-  if (language === 'ja') return record.englishPath.replace(/en\.html$/, 'ja.html');
+  if (language === 'ja') return record.japanesePath || record.englishPath;
   return language === 'en' ? record.englishPath : record.path;
 }

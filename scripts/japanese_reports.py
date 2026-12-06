@@ -74,6 +74,18 @@ class ReportPage(HTMLParser):
 def build_japanese_reports(root, dist):
     for english in (dist / 'reports').glob('*/en.html'):
         catalog = root / 'translations' / 'reports' / (english.parent.name + '.json')
+        if not catalog.is_file():
+            continue
         translations = json.loads(catalog.read_text())
-        page = ReportPage(english.read_text(), translations)
-        english.with_name('ja.html').write_text(page.render())
+        # The translation catalog is keyed to the exact English edition in Git.
+        original = root / 'site' / 'reports' / english.parent.name / 'en.html'
+        source = original.read_text()
+        rendered = ReportPage(source, translations).render()
+        if source != english.read_text():
+            notice = ('<aside lang="ja" style="padding:12px 4%;background:#fff7dc;color:#27241c;'
+                      'font:15px/1.6 sans-serif">日本語版は翻訳時点の評価内容を掲載しています。'
+                      ' 最新版を読む　<a href="index.html">中文</a> ／ '
+                      '<a href="en.html" lang="en">English</a></aside>')
+            rendered = re.sub(r'<body\b[^>]*>', lambda match: match.group() + notice,
+                              rendered, count=1, flags=re.IGNORECASE)
+        english.with_name('ja.html').write_text(rendered)

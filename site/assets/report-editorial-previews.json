@@ -1,293 +1,261 @@
 {
   "fallback": {
     "zh": {
-      "title": "企业应把“失败后还能继续完成需求”作为产品能力",
+      "title": "座舱AI的下一层竞争，是任务中断后还能否继续",
       "paragraphs": [
-        "评测案例已经出现话术引导、手动指引、界面接管、相近功能替代、网络重试与能力边界说明。但同样的兜底方式，可能帮用户继续完成，也可能让用户陷入重复、错误入口或目标偏移。",
-        "管理层建议：先修复循环、失真与错误接管，再扩大开放问答覆盖。",
-        "将投入首先放在高频需求的真实恢复路径：正确入口、具体控件、保留约束、接续服务。更强的模型可以补充能力，但不自动补齐界面和服务流程。",
-        "没听懂、缺知识、没接入、暂时故障、条件不足和不应执行，需要不同负责人和处理路径。统一回复“我还在学习”会掩盖真正问题。",
-        "不具备条件或权限时，应解释边界并提供允许的替代入口。理解意图与执行授权必须分别判断；合理拒绝不应被迫追求自动完成。",
-        "页面是否正确、参数是否保留、用户能否找到操作、最终是否成功，都需要后续证据。回复中的“已打开”只能证明系统这样说。"
+        "31个深度案例，区分修正失效、对象丢失、属性缺失、服务接管与证据冲突，提出可复测的任务恢复建议。",
+        "准确边界、目标保留与结果核对，比更圆滑的话术更重要。",
+        "成功与失败标签均需回到用户目标和真实产物。",
+        "恢复率需要统一实验，当前以案例定位与验收设计支撑。"
       ],
       "table": [],
-      "section": "judgment"
+      "section": "judgement",
+      "outline": [
+        "座舱AI的下一层竞争，是任务中断后还能否继续",
+        "先保留完整口径，再区分不同性质的未完成",
+        "最终意图修正",
+        "跨轮对象与操作边界"
+      ]
     },
     "en": {
-      "title": "Recovery is a product capability, not just a better apology.",
+      "title": "The next competitive layer is continuation after a task breaks",
       "paragraphs": [
-        "The test records show several ways of handling failure: rephrasing guidance, manual instructions, interface handoffs, alternative features, retries and explanations of system limits. The same approach can help a user continue, or leave them repeating a request, following the wrong link or losing the original goal.",
-        "Our recommendation: fix loops, misleading feedback and incorrect handoffs before expanding open-ended question answering.",
-        "Focus first on recovery for frequent tasks: the right destination in the interface, specific controls, preserved constraints and a service that can pick up where the user left off. A stronger model does not, by itself, repair a broken workflow.",
-        "A misunderstood request, missing knowledge, an unavailable integration, a temporary fault and an action that should not be taken are different problems. Each needs an appropriate owner and response. A generic “I’m still learning” hides the cause.",
-        "Where conditions or permissions prevent execution, explain the limit and offer an allowed alternative. Understanding a request and having permission to carry it out are separate questions. A justified refusal is not a failure to automate.",
-        "A statement such as “I’ve opened it” is evidence of what the assistant said. It does not establish that the correct page opened, parameters were retained or the user could complete the task. Those outcomes need to be checked."
+        "31 detailed cases distinguish revisions, lost targets, missing attributes, service handoffs and evidence conflicts, with testable continuation criteria.",
+        "Accurate boundaries, retained goals and verified results matter.",
+        "Read both success and failure through goals and artifacts.",
+        "A recovery rate needs a unified experiment; this report provides cases and test design."
       ],
       "table": [],
-      "section": "judgment",
+      "section": "judgement",
       "outline": [
-        "What the records show, and what still needs follow-up testing",
-        "Match the recovery path to the cause of failure",
-        "Eight findings on designing and verifying recovery",
-        "What other products can teach us, and why in-vehicle testing still matters"
+        "The next competitive layer is continuation after a task breaks",
+        "Keep the complete baseline before interpreting non-completion",
+        "Final-intent revisions",
+        "Cross-turn targets and operating limits"
       ]
     }
   },
   "l9livis": {
     "zh": {
-      "title": "常用任务具有较好的兑现基础，动态信息与生成能力仍有明确边界。",
+      "title": "核心评测结论：认知对话居首且流式吐字利落，受困于生图缺位与云端思考首响",
       "paragraphs": [
-        "理想L9 Livis的优势更接近用车助手与家庭内容服务，而不是所有AI任务都同样成熟。",
-        "能把不少日常需求办成， 但“查得到、改得对、生成得出”仍需要分别验收。",
-        "889条记录中，成功741、失败148；完成率83.4%，全量质量均分4.19/5。",
-        "车书域164/171成功；多任务车机执行9/10成功；特定条件影音搜索20/20成功。这些场景更能说明助手如何减少查手册、切换菜单与内容查找的工作。",
-        "车控对象修正3/8成功；实时路况查询5/10、交通票务查询2/6；主题与角色图像生成0/24。它们分别涉及最终意图、外部数据及能力支持范围，不能统称为模型不够聪明。",
-        "理想L9 Livis全量完成率83.4%，行业样本总体76.0%。车控域69.0%、创作域63.5%，需要结合支持范围分别评价。"
-      ],
-      "table": [],
-      "section": "judgment"
-    },
-    "en": {
-      "title": "Everyday assistance is strong. Live information and generation expose the limits.",
-      "paragraphs": [
-        "The L9 Livis is strongest as an assistant for vehicle ownership and family content. Its capabilities are less consistent across the full range of AI tasks.",
-        "Many everyday requests work well. Retrieving information, making the correct adjustment and generating content should still be assessed as distinct outcomes.",
-        "Of 889 records for version 9.0.2, 741 succeeded, 148 failed, and 0 had unknown outcomes. Cached overall score: 4.12/5; mean case-level total: 4.19/5. Completion and ratings use different aggregation methods and cannot be converted into each other.",
-        "Vehicle knowledge succeeded 164/171; multi-task infotainment execution 9/10; condition-specific media search 20/20. These show how the assistant reduces manual lookup, menu switching, and content-search work.",
-        "Control target correction succeeded 3/8; live traffic 5/10; transport ticket queries 2/6; theme/character image generation 0/24. These concern final intent, external data, and supported capabilities respectively—not simply an insufficiently intelligent model.",
-        "Completion across 288 questions is 87.2%, above the 77.0% aggregate. Control 76.6% and entertainment 96.3% exceed the aggregate, but only 13 common creative questions and no image-generation tasks cannot conceal full-record creation at 63.5%."
+        "基于最新同代13款量产座舱统一对标，拆解理想L9 Livis以闲聊域4.37卫冕榜首、车书与车控流式速度双居全场第二的优势，以及削减云端思考首响、补齐生图与改口跃升前三的路线。",
+        "闲聊域以4.37分高居同代13车第一（超均值+0.37），基础能力（3.83第3）、车书域（3.26第4）与娱乐域（3.81第4）稳居第一梯队。",
+        "分域效率呈“慢思考预热+快流式上屏”反差：整车流速达11.0字/s（第6，车书14.7字/s与车控10.8字/s双居全场第2），而TTFT首响（3,515ms，P50 3.0s）主要受出行（4,400ms）与闲聊（4,290ms）思维链拉长。",
+        "受困于座舱文生图缺位（创作域-0.94分）、多目的地漏途经点与三域句内改口失灵，靶向修复后可直冲同代前三。"
       ],
       "table": [],
       "section": "judgment",
       "outline": [
-        "Why vehicle knowledge leads, while creation and control reduce full-set performance",
-        "Where everyday guidance and combined actions work, and where corrections break down",
-        "How common-task benchmarks differ from full-capability coverage",
-        "The ownership tasks behind the strengths: operate, find and understand"
+        "核心评测结论：认知对话居首且流式吐字利落，受困于生图缺位与云端思考首响",
+        "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+        "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
+        "六大功能域全场景深度拆解与同题竞品实测对撞",
+        "产品进化与工程改进建议路线图（P0–P2）"
+      ]
+    },
+    "en": {
+      "title": "Executive Summary: #1 Conversational Intelligence & Fast Streaming Held Back by Missing Image Gen & CoT TTFT",
+      "paragraphs": [
+        "Unified benchmark across all 13 latest V2 production cockpit systems, examining Li Auto L9 Livis’s #1 Casual Chat (4.37), #2 Manual/Control streaming speeds (14.7 / 10.8 ch/s), cloud CoT TTFT profile, and targeted P0–P2 fixes.",
+        "Crowns #1/13 in Casual Chat (4.37, +0.37 vs peers), ranking #3 in Basic Capability (3.83) and #4 in both Vehicle Manual (3.26) and Entertainment (3.81).",
+        "Cross-domain efficiency reveals brisk 11.0 ch/s streaming (#6 overall; #2 in both Manual 14.7 ch/s & Control 10.8 ch/s, with 1.0s Control P50 TTFT) paired with 3,515ms overall TTFT from cloud Travel (4,400ms) & Chat (4,290ms) CoT.",
+        "Gaps isolate cleanly to unsupported cabin image generation (-0.94 in AIGC), map waypoint drops, within-utterance self-repair, and Travel/Chat CoT fast-path routing."
+      ],
+      "table": [],
+      "section": "judgment",
+      "outline": [
+        "Executive Summary: #1 Conversational Intelligence & Fast Streaming Held Back by Missing Image Gen & CoT TTFT",
+        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
+        "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
+        "Product Evolution & Engineering Roadmap (P0–P2)"
       ]
     }
   },
   "multi-stop": {
     "zh": {
-      "title": "极氪是优先学习对象，银河是必须补看的执行标杆",
+      "title": "多目的地能力已经分化，分化发生在任务完整性",
       "paragraphs": [
-        "若要选一个主标杆，选极氪9X；若要把多点规划的产品机制学完整，极氪、银河、Livis需要组合着看。结论针对受测版本，不能扩展为品牌全系排名。",
-        "把用户的一句话保存成一份可以继续编辑、澄清和执行的行程，而不是在每轮回答时重新搜索一个地点。"
+        "94道后期记录、12组同题分析与完整用例矩阵，比较固定站序、功能节点、路线优化和主题约束的真实差异。",
+        "有多站功能与完整满足任务，是不同层次。",
+        "同分仍可在位置精度、属性与关系上分化。",
+        "可修改与可接续，应成为下一轮核心验收。"
       ],
-      "table": [
-        [
-          "产品决策",
-          "推荐标杆",
-          "重点学习"
-        ],
-        [
-          "固定多站与复合任务",
-          "极氪9X + 银河M9",
-          "终点与途经点分离；按用户顺序组织路线；功能型需求落成站点"
-        ],
-        [
-          "候选选择与局部澄清",
-          "小米YU7 + Livis",
-          "区分途经点和终点，问清尚未确定的POI，保留已知目标"
-        ],
-        [
-          "路线优化与主题行程",
-          "极氪为起点，补看问界内容组织",
-          "明确优化目标，区分地图求解与旅行建议，检查条件是否真满足"
-        ],
-        [
-          "蔚来改进优先级",
-          "先参考执行链，再扩充行程内容",
-          "保住多站结构、解决POI选择、核对实际路线，随后做最短时间与主题约束"
-        ]
-      ],
-      "section": "s1"
-    },
-    "en": {
-      "title": "Study ZEEKR first. Use Galaxy to examine execution.",
-      "paragraphs": [
-        "If the team needs one starting point, use ZEEKR 9X. For a fuller understanding of multi-stop planning, study ZEEKR, Galaxy and Livis together. These findings apply to the tested versions, not to every product from each brand.",
-        "Treat the user’s request as one itinerary that can be clarified, edited and executed. Do not restart a single-destination search with every follow-up."
-      ],
-      "table": [
-        [
-          "Product decision",
-          "Recommended benchmark",
-          "Learning focus"
-        ],
-        [
-          "Fixed multi-stop and compound tasks",
-          "ZEEKR 9X + Galaxy M9",
-          "Separate endpoint and waypoints; preserve user ordering; turn functional needs into stops"
-        ],
-        [
-          "Candidate selection and targeted clarification",
-          "Xiaomi YU7 + Livis",
-          "Distinguish waypoints from endpoint, clarify unresolved POIs and retain known goals"
-        ],
-        [
-          "Route optimization and themed itineraries",
-          "Start with ZEEKR; add AITO's content organization",
-          "Specify the optimization objective, separate map solving from travel advice, and verify constraints"
-        ],
-        [
-          "NIO improvement priorities",
-          "Learn the execution chain before expanding itinerary content",
-          "Retain multi-stop structure, resolve POI selection and verify actual routes; then address shortest time and themed constraints"
-        ]
-      ],
-      "section": "s1",
+      "table": [],
+      "section": "judgement",
       "outline": [
-        "Why ZEEKR is a useful starting point when two systems reach 100% completion",
-        "Four planning task types: why stop count is not enough",
-        "What six cases reveal about the mechanisms behind performance",
-        "Reusable planning patterns beyond product branding"
+        "多目的地能力已经分化，分化发生在任务完整性",
+        "把多点任务拆为四类，才能看清差异",
+        "车型差异随任务结构变化，不能用一个功能开关概括",
+        "固定三站先检验任务是否被完整保留"
       ]
-    }
-  },
-  "i8-livis": {
-    "zh": {
-      "title": "Livis阶段总体表现改善；功能取消与小样本测试波动需要分开。",
-      "paragraphs": [
-        "主要增益在出行组织、知识回答和部分组合任务；图像生成取消是独立的产品取舍。",
-        "升级有进步，也有收缩； 分别看总体表现、功能取舍与测试波动。",
-        "i8的716条记录中成功550、失败165、未知1，完成率76.9%；Livis的889条记录中成功741、失败148，完成率83.4%。",
-        "多目的地路径规划：6/11 → 11/12；多任务车机执行：9/13 → 9/10。样本数与任务结构不同，比例差异需要结合具体案例判断。",
-        "主题及角色图像生成：18/19 → 0/24。新版记录明确不支持，说明受测车端功能范围收缩。",
-        "车控对象修正：3/8 → 3/8。样本数与任务结构不同，比例差异需要结合具体案例判断。"
-      ],
-      "table": [],
-      "section": "verdict"
     },
     "en": {
-      "title": "Performance improves, but feature choices and sample variation need their own explanation.",
+      "title": "Multi-stop capability diverges through task completeness",
       "paragraphs": [
-        "The clearest gains are in travel planning, knowledge answers and some combined tasks. The removal of image generation is a separate product decision.",
-        "Assess three things independently: overall progress, changes in feature scope and variation caused by the test sample.",
-        "Keeping the latest record for each question yields 77.2% → 83.4% overall. Fixing i8 weights across common scenarios and acceptance levels yields 77.1% → 82.9%; the improvement direction survives composition adjustment.",
-        "Multi-destination routing improves from 5/9 → 11/12; multi-task infotainment execution from 6/9 → 9/10. These small-sample signals need interpretation alongside broader task-family and overall results.",
-        "The image-generation family changes from 17/18 → 0/24, with scenario means 4.14 → 1.70. This is reduced experience scope following feature removal—not a new model drawing worse.",
-        "Both vehicles succeed on 3 target-correction questions. Changing the sample from 7 to 8 alone changes the rate from 42.9% to 37.5%. Such differences are treated as test variation. Evidence is insufficient to confirm systematic regression beyond feature removal."
+        "94 later-stage records, 12 matched studies and a complete ledger compare ordering, functional stops, optimization and themes.",
+        "A multi-stop feature differs from a complete goal.",
+        "Equal scores conceal differences in precision, attributes and relations.",
+        "Editability and continuation deserve core acceptance tests."
       ],
       "table": [],
-      "section": "verdict",
+      "section": "judgement",
       "outline": [
-        "Why overall progress does not settle every domain-level question",
-        "Where task handling and knowledge services improve",
-        "Why small-sample differences do not establish regression",
-        "What removing image generation changes about product scope"
+        "Multi-stop capability diverges through task completeness",
+        "Four task structures reveal different limits",
+        "Differences vary by structure, beyond a feature toggle",
+        "Fixed three-stop tasks test complete retention"
       ]
     }
   },
   "zeekr9x": {
     "zh": {
-      "title": "知识与出行已形成优势，车控兑现仍是优先改进项。",
+      "title": "核心评测结论：综合分与完成率双料登顶同代13车榜首",
       "paragraphs": [
-        "基于受测版本的研究判断：座舱 AI 的下一步提升，应优先解决对象、约束与动作结果的连接。",
-        "它已经能完成不少复杂的信息任务， 但把一句自然需求变成正确的车辆动作，仍有断点。",
-        "855条记录中，成功712、失败143；完成率83.3%，全量质量均分4.34/5。",
-        "多目的地路径规划 10/10 成功，车辆技术与原理解释 35/35 成功，限定条件与社媒文案创作 22/22 成功。适合作为回归测试与产品体验设计的起点，小样本不能外推到所有同类任务。",
-        "车控域 109/169 成功（64.5%）；60 条失败占全部失败的 42.0%。车控对象修正 2/7、连续对话车控 3/7、模糊车控理解 4/12，提示应先核查动作对象与最终意图。",
-        "极氪9X全量完成率83.3%，行业样本总体76.0%。车控域64.5%、创作域95.1%，需要结合支持范围分别评价。"
-      ],
-      "table": [],
-      "section": "judgment"
-    },
-    "en": {
-      "title": "Strong on knowledge and travel. Vehicle control is the clearest priority.",
-      "paragraphs": [
-        "For the tested version, the next step is to connect the requested object, the user’s constraints and the action the vehicle actually carries out.",
-        "The system can complete many demanding information tasks. It is less reliable at turning a natural-language request into the correct vehicle action.",
-        "Of 855 case-level records, 712 succeeded and 143 failed: an 83.3% completion rate. The platform-cached overall score is 4.33/5; the mean case-level total score is 4.34/5. These use different aggregation methods, and neither substitutes for the task success rate.",
-        "Multi-destination routing succeeded in 10/10 cases; vehicle technology and principle explanations in 35/35; constrained and social-media copywriting in 22/22. These are starting points for regression tests and experience design; small samples cannot establish performance across every similar task.",
-        "Vehicle control succeeded in 109/169 cases (64.5%); its 60 failures represent 42.0% of all failures. Target correction achieved 2/7, continuous-dialogue control 3/7, and ambiguous control understanding 4/12. Verify the target object and final intent first.",
-        "Across 288 screened common questions, the 9X achieved 85.1%, versus 77.0% for the aggregate of 7 versions; vehicle control was 55.3% versus 58.1%. This descriptive comparison after question-text screening is neither a brand ranking nor a causal conclusion."
+        "基于最新同代13款量产座舱统一对标，全景解析极氪9X以综合分3.65、完成率80.8%包揽双料第一的多模态壁垒、六大功能域TTFT首响与流式生成速度表现及进阶路线。",
+        "整车综合评分3.65、任务完成率80.8%包揽同代13车双料第一（唯一完成率破80%车型），领先12车均值+0.29分/+10.7pp。",
+        "分域效率阶梯清晰：整车TTFT首响2,628ms（P50 2.36s），车控端侧快至1,755ms（第5），出行/车书切云端深推理换取#1高兑现；娱乐流速11.7字/s，其余域字幕绑定TTS（整车6.9字/s）。",
+        "进阶潜力集中于车控中等难度改口与跨轮续接、涉酒交规与伦理风控白名单、车书检索提速及屏幕文字先行渲染解耦。"
       ],
       "table": [],
       "section": "judgment",
       "outline": [
-        "Why vehicle control is the largest gap across six domains",
-        "Strong routing and knowledge, weaker target corrections and charging filters",
-        "What a stricter common-question comparison does and does not establish",
-        "Turn demonstrated task strengths into product priorities"
+        "核心评测结论：综合分与完成率双料登顶同代13车榜首",
+        "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+        "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
+        "六大功能域全场景深度拆解与同题竞品实测对撞",
+        "产品进化与工程改进建议路线图（P0–P2）"
+      ]
+    },
+    "en": {
+      "title": "Executive Summary: Double #1 in Overall Score (3.65) & Task Completion (80.8%) Across 13 Vehicles",
+      "paragraphs": [
+        "Unified benchmark across all 13 latest V2 production cockpit systems, analyzing ZEEKR 9X’s #1 overall score (3.65) and #1 task completion (80.8%), 6-domain TTFT & streaming speed profiles, 50+ scenarios, and P0–P2 roadmap.",
+        "Sweeps #1 overall score (3.65) and #1 task completion (80.8%, sole vehicle above 80%) across all 13 latest V2 models (+0.29 / +10.7pp vs 12-peer mean).",
+        "Clear cross-domain efficiency tiering: 2,628ms overall TTFT (P50 2.36s) with brisk 1,755ms local Control (#5/13) vs cloud Travel/Manual; streaming hits 11.7 ch/s in Media vs TTS-paced 6.9 ch/s overall.",
+        "Key upside lies in multi-turn/revision vehicle control, DUI traffic-law & ethics whitelists, visual summary cards, and decoupling subtitle streaming from TTS."
+      ],
+      "table": [],
+      "section": "judgment",
+      "outline": [
+        "Executive Summary: Double #1 in Overall Score (3.65) & Task Completion (80.8%) Across 13 Vehicles",
+        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
+        "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
+        "Product Evolution & Engineering Roadmap (P0–P2)"
       ]
     }
   },
   "travel": {
     "zh": {
-      "title": "先把“能回答”升级成“能完成出行任务”",
+      "title": "出行竞争正在从单点查询进入完整任务交付",
       "paragraphs": [
-        "从受测ET5来看，问题核心是任务链可靠性。用户已经给出了清晰目标，系统却仍让用户重新选择、重新解释，甚至把查询变成导航。",
-        "出行助手的价值，是减少用户为完成同一目标付出的操作和认知成本。一次说清、多轮保留、正确执行、失败可恢复，应成为统一的产品门槛。"
+        "以ET5的132道出行用例为中心，展开13组同题对照与3条专项拆解，区分基础检索、关键属性与完整行程组织。",
+        "基础查询有正向证据，主要差距需具体到任务组织。",
+        "多站、属性与跨轮执行分别分析，不笼统归因。",
+        "同题对照与验收项共同支持改进取舍。"
       ],
-      "table": [
-        [
-          "负责人需要作出的决定",
-          "判断依据",
-          "建议"
-        ],
-        [
-          "P0：先修导航底座和会话状态",
-          "基础任务完成率42.6%；直接导航28.6%，目的地修正12.5%",
-          "先解决找对地点、改对目的地、记住选择、确认执行结果"
-        ],
-        [
-          "P1：形成蔚来的电动出行优势",
-          "补能查询有成功案例，补能与路线组合却失败",
-          "把可筛选充电站接入有序路线，保留最终目的地与用户条件"
-        ],
-        [
-          "P1：让家庭及生活需求可执行",
-          "生活搜索失败12条，口语需求完成率14.3%",
-          "围绕医院、卫生间、停车等任务补齐实体关系与可靠属性"
-        ],
-        [
-          "P2：暂缓扩张泛旅游和票务承诺",
-          "票务缺属性，同行也出现失败；长文行程不等于路线执行",
-          "先接可靠数据与工具，再增加能力入口；避免用流畅文案掩盖无法执行"
-        ]
-      ],
-      "section": "s1"
+      "table": [],
+      "section": "judgement",
+      "outline": [
+        "出行竞争正在从单点查询进入完整任务交付",
+        "相同评分口径下，ET5出行完成率仍有明显提升空间",
+        "总量差距背后，多站组织比基础检索更突出",
+        "失败集中度把改进方向进一步收敛到具体任务"
+      ]
     },
     "en": {
-      "title": "A travel assistant needs to finish the task.",
+      "title": "Travel competition moves from queries toward complete tasks",
       "paragraphs": [
-        "In the tested ET5, reliability breaks down across the steps of a task. Even with a clear goal, users may be asked to choose or explain again. In some cases, an information request becomes a navigation action.",
-        "The value of a travel assistant is the effort it saves. State the goal once, retain it across turns, execute correctly and recover when something goes wrong: these should be shared product requirements."
+        "132 ET5 travel cases, 13 matched comparisons and three focused studies separate retrieval, critical attributes and complete itineraries.",
+        "Working retrieval coexists with orchestration gaps.",
+        "Separate multi-stop, attributes and cross-turn execution.",
+        "Same-task cases and acceptance criteria guide priorities."
       ],
-      "table": [
-        [
-          "Decisions for the product owner",
-          "Evidence",
-          "Recommendation"
-        ],
-        [
-          "P0: Repair navigation foundations and conversation state first",
-          "Basic-task completion 42.6%; direct navigation 28.6%; destination correction 12.5%",
-          "Find the right place, update the destination correctly, retain selections and confirm actual execution"
-        ],
-        [
-          "P1: Build NIO's electric-travel advantage",
-          "Charging queries have successful cases, but combining charging with routes fails",
-          "Integrate filterable charging stations into ordered routes while retaining the final destination and user constraints"
-        ],
-        [
-          "P1: Make family and everyday needs executable",
-          "12 local-service search failures; colloquial-request completion 14.3%",
-          "Complete entity relationships and reliable attributes for hospitals, toilets, parking and similar tasks"
-        ],
-        [
-          "P2: Defer broader tourism and ticketing promises",
-          "Ticketing lacks attributes and peers also fail; a lengthy itinerary is not an executed route",
-          "Connect reliable data and tools before adding capability entry points; fluent copy must not conceal an inability to execute"
-        ]
-      ],
-      "section": "s1",
+      "table": [],
+      "section": "judgement",
       "outline": [
-        "Where ET5 falls behind the tested benchmark group",
-        "The gaps in multiple stops, corrections, everyday requests and destination sequences",
-        "Three priorities: understand the goal, preserve state and connect reliable services",
-        "Choose a different benchmark for each task"
+        "Travel competition moves from queries toward complete tasks",
+        "Comparable scores show room to improve ET5 travel completion",
+        "Multi-stop organization is a more specific gap than retrieval",
+        "Failure concentration narrows the diagnostic task packs"
+      ]
+    }
+  },
+  "e260l": {
+    "zh": {
+      "title": "核心评测结论：以车控、车书双料第一与高分阵营最快首响跻身同代前三",
+      "paragraphs": [
+        "基于最新同代13款量产座舱统一对标，全景解析MB.OS赋能下奔驰E260L以综合分3.55跻身前三、包揽车控与车书双料总冠军，并以2,307ms夺得高分阵营最快首响的均衡实力。",
+        "整车综合分3.55高居13车并列第三（合资与豪华阵营断层第一），完成率74.7%超竞品均值+4.1pp，包揽车书域（3.51分）与车控域（3.42分）双项总冠军。",
+        "整车TTFT首响2,307ms（P50 2,000ms）高居综合分前六强第1快，六域极差仅869ms（零单域破3s，出行2,026ms快于竞品-909ms）；流式速度9.2字/s（出行/车书/娱乐达10.7~11.1字/s）。",
+        "提升空间高度聚焦于车载文生图缺位（创作域3.58第12）、单句4–5项显式并发车控上限、中英混输及闲聊/创作字幕异步快刷。"
+      ],
+      "table": [],
+      "section": "judgment",
+      "outline": [
+        "核心评测结论：以车控、车书双料第一与高分阵营最快首响跻身同代前三",
+        "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+        "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
+        "六大功能域全场景深度拆解与同题竞品实测对撞",
+        "产品进化与工程改进建议路线图（P0–P2）"
+      ]
+    },
+    "en": {
+      "title": "Executive Summary: #3 Overall with Double #1 Wins in Control & Manual Plus #1 Top-Tier TTFT",
+      "paragraphs": [
+        "Unified benchmark across all 13 latest V2 production cockpit systems, analyzing how MB.OS propels Mercedes-Benz E260L to #3 overall (3.55), double #1 wins in Control & Manual, and #1 fastest TTFT among Top-6 scorers (2,307ms, P50 2.0s).",
+        "Ranks #3 overall (3.55, #1 among all luxury/JV models) with 74.7% task completion (+4.1pp vs peers), capturing #1/13 in both Vehicle Manual (3.51) and Vehicle Control (3.42) plus #2 in Travel (3.52).",
+        "Achieves #1 fastest TTFT among Top-6 high-scoring models (2,307ms, P50 2,000ms) with an 869ms 6-domain spread (Travel 2,026ms = -909ms vs peers) and 10.7–11.1 ch/s streaming across Travel/Manual/Media.",
+        "Key upside isolates to enabling cabin image generation (AIGC 3.58), opening 4–5 clause explicit multi-task queues, and refining mixed ZH-EN & domestic video graphs."
+      ],
+      "table": [],
+      "section": "judgment",
+      "outline": [
+        "Executive Summary: #3 Overall with Double #1 Wins in Control & Manual Plus #1 Top-Tier TTFT",
+        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
+        "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
+        "Product Evolution & Engineering Roadmap (P0–P2)"
+      ]
+    }
+  },
+  "freelander": {
+    "zh": {
+      "title": "核心评测结论：六维超均值且2.15秒五域快响，受困于出行规划断链与文生图",
+      "paragraphs": [
+        "基于最新同代13款量产座舱整车统一对标，全景解析Freelander（OS5.1.0）六维超均值底座与2,145ms五域快响优势，以及修复出行攻略闪退、文生图与多任务队列直冲前五的路线。",
+        "七大维度中六维得分全面超越12车竞品均值（基础3.78/闲聊4.09/娱乐3.79齐居第5），整车TTFT首响仅2,145ms（P50 1.5s，13车第5快，五域全线快于行业）。",
+        "单步改口（目的地修正75%/#1097满分）、外部灯光/后视镜（100%）、进阶车书（+20.6pp）及纯文本创作（94.5%/P50首响1.05s）表现亮眼。",
+        "排名落差高度收敛于出行攻略检索中断与泛生活探店拒答（完成率47.1%，-14.9pp）、文生图0/15超时失败及多任务整句报错，修复后可直冲前五。"
+      ],
+      "table": [],
+      "section": "judgment",
+      "outline": [
+        "核心评测结论：六维超均值且2.15秒五域快响，受困于出行规划断链与文生图",
+        "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+        "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
+        "六大功能域全场景深度拆解与同题竞品实测对撞",
+        "产品进化与工程改进建议路线图（P0–P2）"
+      ]
+    },
+    "en": {
+      "title": "Executive Summary: Above Peer Mean in 6 of 7 Pillars With 2.15s Fast TTFT",
+      "paragraphs": [
+        "Unified benchmark across all 13 latest V2 production cockpit systems, analyzing Freelander’s (OS5.1.0) above-average scores in 6 of 7 pillars, #5 brisk 2,145ms TTFT across five domains, and P0–P2 fixes for Travel, image gen & multi-task queues.",
+        "Outscores the 12-peer mean in 6 of 7 dimensions (ranking #5 in Basic 3.78, Chat 4.09 & Media 3.79) with brisk 2,145ms overall TTFT (P50 1.5s, #5/13 fastest, beating peers in 5 of 6 domains).",
+        "Excels in self-repair (75% Destination Revision, 5.00 in #1097), rare Exterior Lights & Mirrors (100%), Advanced Manual (+20.6pp), and pure text writing (94.5% at 1.05s P50 TTFT).",
+        "Deficits isolate cleanly to aborted Travel itinerary panels (47.1% completion, -14.9pp), 0/15 image-gen timeouts, and all-or-nothing multi-task bailouts—unlocking Top-5 upside once fixed."
+      ],
+      "table": [],
+      "section": "judgment",
+      "outline": [
+        "Executive Summary: Above Peer Mean in 6 of 7 Pillars With 2.15s Fast TTFT",
+        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
+        "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
+        "Product Evolution & Engineering Roadmap (P0–P2)"
       ]
     }
   }

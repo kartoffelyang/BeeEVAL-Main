@@ -1,211 +1,331 @@
 {
   "whitepaper": {
-    "title": "2026 座舱 AI 行业趋势白皮书",
+    "title": "2026座舱AI行业趋势白皮书",
     "path": "reports/whitepaper/",
     "category": "年度研究",
-    "summary": "报告正在准备中，正式上线后开放阅读。",
+    "summary": "基于10个车型版本、5,924道后期有效用例，结合跨车型交叉分析与行业动向，解释总体接近下的结构差异、场景深度与任务连续性。",
     "englishPath": "reports/whitepaper/en.html",
-    "findings": [],
-    "outline": [],
-    "scope": "数据截至2026-10-07；按各受测版本全量记录统计，专项采用对应领域或场景的全部记录。",
+    "findings": [
+      "总体分数处在相近区间，不代表各类能力已经同质化。",
+      "细分结构、场景深度与完整产物，决定真实体验差异。",
+      "下一阶段应把一次成功扩展为可修改、可接续的任务。"
+    ],
+    "outline": [
+      "共同能力底座正在形成，竞争重心走向场景与任务",
+      "总体成绩接近，应先看分布而非急于定赢家",
+      "总分相近，细分能力仍有很大结构差异",
+      "功能覆盖接近后，深度仍能形成明显差异"
+    ],
+    "scope": "数据截至2026-11-23；采用后期非MiMo评分，各车型全量可用题集；按评分规则、评分模型与感知模型分组比较。",
     "en": {
-      "title": "The 2026 Cockpit AI Outlook",
-      "summary": "In preparation. The full report and preview will be available when it is published.",
+      "title": "2026 Cockpit AI Industry Trends White Paper",
+      "summary": "5,924 later-stage cases across 10 versions connect industry direction with profiles, scenario depth and task continuity.",
       "category": "Annual research",
-      "findings": []
+      "findings": [
+        "Similar overall bands do not mean homogeneous capabilities.",
+        "Profiles, scenario depth and complete artifacts distinguish experience.",
+        "Extend one success into editable and resumable tasks."
+      ],
+      "outline": [
+        "A common baseline shifts competition toward scenarios and tasks",
+        "Read the overall distribution before declaring a winner",
+        "Similar totals conceal substantial structural differences",
+        "Scenario depth differentiates after feature coverage converges"
+      ],
+      "scope": "Snapshot: 23 November 2026. Later-stage non-MiMo scoring; full available eligible sets, compared within identical rule, scoring-model and perception-model cohorts."
     },
     "access": "admin",
     "badge": "待上线",
-    "updatedAt": "2026-10-27",
-    "revision": "20261027-case-refs"
+    "updatedAt": "2026-11-23",
+    "revision": "20261123-depth-v2",
+    "japanesePath": "reports/whitepaper/ja.html"
   },
   "fallback": {
-    "title": "当座舱 AI 帮不上忙：从失败话术到任务恢复",
+    "title": "当座舱AI帮不上忙：从失败话术到任务恢复",
     "path": "reports/fallback/",
     "category": "失败案例专题",
-    "summary": "结合5个受测版本的全量表现与30个失败案例，研究失败反馈、接管指引与任务恢复。",
+    "summary": "31个深度案例，区分修正失效、对象丢失、属性缺失、服务接管与证据冲突，提出可复测的任务恢复建议。",
     "englishPath": "reports/fallback/en.html",
     "findings": [
-      "失败反馈的价值，在于帮助用户继续推进任务，而不只是说明“暂时做不到”。",
-      "报告区分能力解释、手动指引、界面接管与恢复路径，指出不同兜底方式的体验差异。",
-      "现有记录支持行为分析；是否真正恢复并完成任务，需要后续实测验证。"
+      "准确边界、目标保留与结果核对，比更圆滑的话术更重要。",
+      "成功与失败标签均需回到用户目标和真实产物。",
+      "恢复率需要统一实验，当前以案例定位与验收设计支撑。"
     ],
     "outline": [
-      "失败后的行为分类",
-      "典型案例与恢复机制",
-      "产品设计与复测建议"
+      "座舱AI的下一层竞争，是任务中断后还能否继续",
+      "先保留完整口径，再区分不同性质的未完成",
+      "最终意图修正",
+      "跨轮对象与操作边界"
     ],
-    "scope": "数据截至2026-10-07；按各受测版本全量记录统计，专项采用对应领域或场景的全部记录。",
+    "scope": "数据截至2026-11-23；采用后期非MiMo评分，各车型全量可用题集；按评分规则、评分模型与感知模型分组比较。",
     "en": {
-      "title": "When Cockpit AI Fails: Helping the User Recover",
-      "summary": "What should a voice assistant do when it cannot finish a task? We examine 30 real test records to distinguish an explanation from a useful next step.",
+      "title": "When Cockpit AI Falls Short: From Responses to Task Continuation",
+      "summary": "31 detailed cases distinguish revisions, lost targets, missing attributes, service handoffs and evidence conflicts, with testable continuation criteria.",
       "category": "Failure analysis",
       "findings": [
-        "A good failure response helps the user move forward. Simply saying why a request failed is rarely enough.",
-        "The study separates four responses: explaining a limitation, guiding manual action, handing off to an interface and offering a recovery path.",
-        "These records show how systems respond to failure. Further testing is needed to establish whether the proposed recovery actually leads to task completion."
-      ]
+        "Accurate boundaries, retained goals and verified results matter.",
+        "Read both success and failure through goals and artifacts.",
+        "A recovery rate needs a unified experiment; this report provides cases and test design."
+      ],
+      "outline": [
+        "The next competitive layer is continuation after a task breaks",
+        "Keep the complete baseline before interpreting non-completion",
+        "Final-intent revisions",
+        "Cross-turn targets and operating limits"
+      ],
+      "scope": "Snapshot: 23 November 2026. Later-stage non-MiMo scoring; full available eligible sets, compared within identical rule, scoring-model and perception-model cohorts."
     },
     "access": "paid",
-    "updatedAt": "2026-10-27",
-    "revision": "20261027-case-refs"
+    "updatedAt": "2026-11-23",
+    "revision": "20261123-depth-v2",
+    "japanesePath": "reports/fallback/ja.html"
   },
   "zeekr9x": {
-    "title": "极氪 9X 座舱 AI 专题报告",
+    "title": "极氪9X 智能座舱AI深度评测报告",
     "path": "reports/zeekr9x/",
     "category": "单车专题",
-    "summary": "基于855条 BeeEVAL 记录，分析极氪9X六域表现、场景成绩、行业样本对标与改进优先级。",
+    "summary": "基于最新同代13款量产座舱统一对标，全景解析极氪9X以综合分3.65、完成率80.8%包揽双料第一的多模态壁垒、六大功能域TTFT首响与流式生成速度表现及进阶路线。",
     "outline": [
-      "六域画像与细分场景成绩",
-      "行业对标与真实案例",
-      "改进优先级与复杂性分析"
+      "核心评测结论：综合分与完成率双料登顶同代13车榜首",
+      "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+      "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
+      "六大功能域全场景深度拆解与同题竞品实测对撞",
+      "产品进化与工程改进建议路线图（P0–P2）"
     ],
     "englishPath": "reports/zeekr9x/en.html",
     "findings": [
-      "知识与出行形成相对优势，车控兑现仍是优先改进项。",
-      "路线规划与车书知识表现较强，车控对象修正和补能条件筛选存在差距。",
-      "结合六域画像、行业样本与真实案例，明确产品亮点和改进优先级。"
+      "整车综合评分3.65、任务完成率80.8%包揽同代13车双料第一（唯一完成率破80%车型），领先12车均值+0.29分/+10.7pp。",
+      "分域效率阶梯清晰：整车TTFT首响2,628ms（P50 2.36s），车控端侧快至1,755ms（第5），出行/车书切云端深推理换取#1高兑现；娱乐流速11.7字/s，其余域字幕绑定TTS（整车6.9字/s）。",
+      "进阶潜力集中于车控中等难度改口与跨轮续接、涉酒交规与伦理风控白名单、车书检索提速及屏幕文字先行渲染解耦。"
     ],
-    "scope": "数据截至2026-10-07；按各受测版本全量记录统计，专项采用对应领域或场景的全部记录。",
+    "scope": "横向对标基准：最新V2全量13款量产座舱系统整车及分域效率实测数据（截至2026-11-28）。",
     "en": {
-      "title": "ZEEKR 9X: A Closer Look at Cockpit AI",
-      "summary": "A review of 855 BeeEVAL records, comparing six domains, real task performance and industry benchmarks to identify where ZEEKR should focus next.",
+      "title": "ZEEKR 9X: In-Depth Cockpit AI Benchmark & Scenario Study",
+      "summary": "Unified benchmark across all 13 latest V2 production cockpit systems, analyzing ZEEKR 9X’s #1 overall score (3.65) and #1 task completion (80.8%), 6-domain TTFT & streaming speed profiles, 50+ scenarios, and P0–P2 roadmap.",
       "category": "Vehicle study",
       "findings": [
-        "Vehicle knowledge and travel assistance are relative strengths. Dependable vehicle control remains an important area for improvement.",
-        "The system performs better on route planning and vehicle questions than on corrected control requests or charging searches with specific constraints.",
-        "Domain scores, industry comparisons and individual test cases together show where the product leads and which gaps deserve attention first."
-      ]
+        "Sweeps #1 overall score (3.65) and #1 task completion (80.8%, sole vehicle above 80%) across all 13 latest V2 models (+0.29 / +10.7pp vs 12-peer mean).",
+        "Clear cross-domain efficiency tiering: 2,628ms overall TTFT (P50 2.36s) with brisk 1,755ms local Control (#5/13) vs cloud Travel/Manual; streaming hits 11.7 ch/s in Media vs TTS-paced 6.9 ch/s overall.",
+        "Key upside lies in multi-turn/revision vehicle control, DUI traffic-law & ethics whitelists, visual summary cards, and decoupling subtitle streaming from TTS."
+      ],
+      "outline": [
+        "Executive Summary: Double #1 in Overall Score (3.65) & Task Completion (80.8%) Across 13 Vehicles",
+        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
+        "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
+        "Product Evolution & Engineering Roadmap (P0–P2)"
+      ],
+      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 13 latest V2 production systems (as of 2026-11-28)."
     },
     "access": "free",
     "badge": "限时免费",
-    "updatedAt": "2026-10-27",
-    "revision": "20261027-case-refs"
+    "updatedAt": "2026-11-28",
+    "revision": "20261128-v2-13models-efficiency-domains",
+    "japanesePath": "reports/zeekr9x/ja.html"
   },
   "l9livis": {
-    "title": "理想 L9 Livis 座舱 AI 单车专题报告",
+    "title": "理想L9 Livis 智能座舱AI深度评测报告",
     "path": "reports/l9livis/",
     "category": "单车专题",
-    "summary": "基于889条 BeeEVAL 记录，分析常用任务的兑现基础、六域表现及动态信息与生成能力边界。",
+    "summary": "基于最新同代13款量产座舱统一对标，拆解理想L9 Livis以闲聊域4.37卫冕榜首、车书与车控流式速度双居全场第二的优势，以及削减云端思考首响、补齐生图与改口跃升前三的路线。",
     "outline": [
-      "六域表现与场景成绩",
-      "行业样本对标与产品亮点",
-      "改口、动态数据与能力边界"
+      "核心评测结论：认知对话居首且流式吐字利落，受困于生图缺位与云端思考首响",
+      "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+      "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
+      "六大功能域全场景深度拆解与同题竞品实测对撞",
+      "产品进化与工程改进建议路线图（P0–P2）"
     ],
     "englishPath": "reports/l9livis/en.html",
     "findings": [
-      "常用用车任务具备较好的兑现基础，动态信息与生成能力仍有明确边界。",
-      "车书知识、组合操作与使用指导是优势，改口和动态服务需要进一步完善。",
-      "总体分数之外，报告拆解六域与细分场景，区分常用任务优势和完整能力范围。"
+      "闲聊域以4.37分高居同代13车第一（超均值+0.37），基础能力（3.83第3）、车书域（3.26第4）与娱乐域（3.81第4）稳居第一梯队。",
+      "分域效率呈“慢思考预热+快流式上屏”反差：整车流速达11.0字/s（第6，车书14.7字/s与车控10.8字/s双居全场第2），而TTFT首响（3,515ms，P50 3.0s）主要受出行（4,400ms）与闲聊（4,290ms）思维链拉长。",
+      "受困于座舱文生图缺位（创作域-0.94分）、多目的地漏途经点与三域句内改口失灵，靶向修复后可直冲同代前三。"
     ],
-    "scope": "数据截至2026-10-07；按各受测版本全量记录统计，专项采用对应领域或场景的全部记录。",
+    "scope": "横向对标基准：最新V2全量13款量产座舱系统整车及分域效率实测数据（截至2026-11-28）。",
     "en": {
-      "title": "Li Auto L9 Livis: A Closer Look at Cockpit AI",
-      "summary": "How well does the L9 Livis handle everyday requests? 889 BeeEVAL records reveal its strengths across six domains, along with the limits of live information and content generation.",
+      "title": "Li Auto L9 Livis: In-Depth Cockpit AI Benchmark & Scenario Study",
+      "summary": "Unified benchmark across all 13 latest V2 production cockpit systems, examining Li Auto L9 Livis’s #1 Casual Chat (4.37), #2 Manual/Control streaming speeds (14.7 / 10.8 ch/s), cloud CoT TTFT profile, and targeted P0–P2 fixes.",
       "category": "Vehicle study",
       "findings": [
-        "The system handles many everyday tasks well. Requests involving live information or generated content expose clearer limits.",
-        "Vehicle knowledge, combined actions and usage guidance stand out. Correcting a request and completing tasks through live services remain areas to improve.",
-        "The headline score tells only part of the story. Domain and scenario results show which strengths hold up in everyday use and where they stop."
-      ]
+        "Crowns #1/13 in Casual Chat (4.37, +0.37 vs peers), ranking #3 in Basic Capability (3.83) and #4 in both Vehicle Manual (3.26) and Entertainment (3.81).",
+        "Cross-domain efficiency reveals brisk 11.0 ch/s streaming (#6 overall; #2 in both Manual 14.7 ch/s & Control 10.8 ch/s, with 1.0s Control P50 TTFT) paired with 3,515ms overall TTFT from cloud Travel (4,400ms) & Chat (4,290ms) CoT.",
+        "Gaps isolate cleanly to unsupported cabin image generation (-0.94 in AIGC), map waypoint drops, within-utterance self-repair, and Travel/Chat CoT fast-path routing."
+      ],
+      "outline": [
+        "Executive Summary: #1 Conversational Intelligence & Fast Streaming Held Back by Missing Image Gen & CoT TTFT",
+        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
+        "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
+        "Product Evolution & Engineering Roadmap (P0–P2)"
+      ],
+      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 13 latest V2 production systems (as of 2026-11-28)."
     },
     "access": "free",
     "badge": "限时免费",
-    "updatedAt": "2026-10-27",
-    "revision": "20261027-case-refs"
+    "updatedAt": "2026-11-28",
+    "revision": "20261128-v2-13models-efficiency-domains",
+    "japanesePath": "reports/l9livis/ja.html"
   },
-  "travel": {
-    "title": "蔚来出行 AI 专项对标与改进建议",
-    "path": "reports/travel/",
-    "category": "专项对标",
-    "summary": "围绕目的地、路线与补能，分析蔚来 ET5 出行任务的体验差距。",
-    "englishPath": "reports/travel/en.html",
-    "findings": [
-      "出行体验的关键，是从“回答问题”走向“完成任务”。",
-      "ET5的差距集中在多目的地、条件修正、口语需求与目的地串联。",
-      "报告按任务选择可学习的标杆，将理解、任务状态和服务连接转化为改进方向。"
-    ],
+  "e260l": {
+    "title": "奔驰E260L 智能座舱AI深度评测报告",
+    "path": "reports/e260l/",
+    "category": "单车专题",
+    "summary": "基于最新同代13款量产座舱统一对标，全景解析MB.OS赋能下奔驰E260L以综合分3.55跻身前三、包揽车控与车书双料总冠军，并以2,307ms夺得高分阵营最快首响的均衡实力。",
     "outline": [
-      "出行任务与行业差距",
-      "典型案例与任务链诊断",
-      "标杆机制与改进建议"
+      "核心评测结论：以车控、车书双料第一与高分阵营最快首响跻身同代前三",
+      "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+      "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
+      "六大功能域全场景深度拆解与同题竞品实测对撞",
+      "产品进化与工程改进建议路线图（P0–P2）"
     ],
-    "scope": "数据截至2026-10-07；按各受测版本全量记录统计，专项采用对应领域或场景的全部记录。",
+    "englishPath": "reports/e260l/en.html",
+    "findings": [
+      "整车综合分3.55高居13车并列第三（合资与豪华阵营断层第一），完成率74.7%超竞品均值+4.1pp，包揽车书域（3.51分）与车控域（3.42分）双项总冠军。",
+      "整车TTFT首响2,307ms（P50 2,000ms）高居综合分前六强第1快，六域极差仅869ms（零单域破3s，出行2,026ms快于竞品-909ms）；流式速度9.2字/s（出行/车书/娱乐达10.7~11.1字/s）。",
+      "提升空间高度聚焦于车载文生图缺位（创作域3.58第12）、单句4–5项显式并发车控上限、中英混输及闲聊/创作字幕异步快刷。"
+    ],
+    "scope": "横向对标基准：最新V2全量13款量产座舱系统整车及分域效率实测数据（截至2026-11-28）。",
     "en": {
-      "title": "NIO ET5: Where Travel Assistance Falls Short",
-      "summary": "From finding a destination to planning a route and charging along the way, we examine where the NIO ET5 travel experience breaks down and what stronger systems do differently.",
-      "category": "Benchmark study",
+      "title": "Mercedes-Benz E260L: In-Depth Cockpit AI Benchmark & Scenario Study",
+      "summary": "Unified benchmark across all 13 latest V2 production cockpit systems, analyzing how MB.OS propels Mercedes-Benz E260L to #3 overall (3.55), double #1 wins in Control & Manual, and #1 fastest TTFT among Top-6 scorers (2,307ms, P50 2.0s).",
+      "category": "Vehicle study",
       "findings": [
-        "Travel assistance must complete the journey-related task, not just answer the question.",
-        "The ET5 struggles particularly with multiple stops, changing conditions, conversational requests and the order of destinations.",
-        "Task-level benchmarks point to specific improvements in request understanding, task state and connected services."
-      ]
+        "Ranks #3 overall (3.55, #1 among all luxury/JV models) with 74.7% task completion (+4.1pp vs peers), capturing #1/13 in both Vehicle Manual (3.51) and Vehicle Control (3.42) plus #2 in Travel (3.52).",
+        "Achieves #1 fastest TTFT among Top-6 high-scoring models (2,307ms, P50 2,000ms) with an 869ms 6-domain spread (Travel 2,026ms = -909ms vs peers) and 10.7–11.1 ch/s streaming across Travel/Manual/Media.",
+        "Key upside isolates to enabling cabin image generation (AIGC 3.58), opening 4–5 clause explicit multi-task queues, and refining mixed ZH-EN & domestic video graphs."
+      ],
+      "outline": [
+        "Executive Summary: #3 Overall with Double #1 Wins in Control & Manual Plus #1 Top-Tier TTFT",
+        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
+        "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
+        "Product Evolution & Engineering Roadmap (P0–P2)"
+      ],
+      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 13 latest V2 production systems (as of 2026-11-28)."
     },
     "access": "paid",
-    "updatedAt": "2026-10-27",
-    "revision": "20261027-case-refs"
+    "updatedAt": "2026-11-28",
+    "revision": "20261128-v2-13models-efficiency-domains"
+  },
+  "freelander": {
+    "title": "Freelander 智能座舱AI深度评测报告",
+    "path": "reports/freelander/",
+    "category": "单车专题",
+    "summary": "基于最新同代13款量产座舱整车统一对标，全景解析Freelander（OS5.1.0）六维超均值底座与2,145ms五域快响优势，以及修复出行攻略闪退、文生图与多任务队列直冲前五的路线。",
+    "outline": [
+      "核心评测结论：六维超均值且2.15秒五域快响，受困于出行规划断链与文生图",
+      "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+      "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
+      "六大功能域全场景深度拆解与同题竞品实测对撞",
+      "产品进化与工程改进建议路线图（P0–P2）"
+    ],
+    "englishPath": "reports/freelander/en.html",
+    "findings": [
+      "七大维度中六维得分全面超越12车竞品均值（基础3.78/闲聊4.09/娱乐3.79齐居第5），整车TTFT首响仅2,145ms（P50 1.5s，13车第5快，五域全线快于行业）。",
+      "单步改口（目的地修正75%/#1097满分）、外部灯光/后视镜（100%）、进阶车书（+20.6pp）及纯文本创作（94.5%/P50首响1.05s）表现亮眼。",
+      "排名落差高度收敛于出行攻略检索中断与泛生活探店拒答（完成率47.1%，-14.9pp）、文生图0/15超时失败及多任务整句报错，修复后可直冲前五。"
+    ],
+    "scope": "横向对标基准：最新V2全量13款量产座舱系统整车及分域效率实测数据（截至2026-12-04）。",
+    "en": {
+      "title": "Freelander: In-Depth Cockpit AI Benchmark & Scenario Study",
+      "summary": "Unified benchmark across all 13 latest V2 production cockpit systems, analyzing Freelander’s (OS5.1.0) above-average scores in 6 of 7 pillars, #5 brisk 2,145ms TTFT across five domains, and P0–P2 fixes for Travel, image gen & multi-task queues.",
+      "category": "Vehicle study",
+      "findings": [
+        "Outscores the 12-peer mean in 6 of 7 dimensions (ranking #5 in Basic 3.78, Chat 4.09 & Media 3.79) with brisk 2,145ms overall TTFT (P50 1.5s, #5/13 fastest, beating peers in 5 of 6 domains).",
+        "Excels in self-repair (75% Destination Revision, 5.00 in #1097), rare Exterior Lights & Mirrors (100%), Advanced Manual (+20.6pp), and pure text writing (94.5% at 1.05s P50 TTFT).",
+        "Deficits isolate cleanly to aborted Travel itinerary panels (47.1% completion, -14.9pp), 0/15 image-gen timeouts, and all-or-nothing multi-task bailouts—unlocking Top-5 upside once fixed."
+      ],
+      "outline": [
+        "Executive Summary: Above Peer Mean in 6 of 7 Pillars With 2.15s Fast TTFT",
+        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
+        "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
+        "Product Evolution & Engineering Roadmap (P0–P2)"
+      ],
+      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 13 latest V2 production systems (as of 2026-12-04)."
+    },
+    "access": "paid",
+    "updatedAt": "2026-12-04",
+    "revision": "20261204-v2-13models-paid"
+  },
+  "travel": {
+    "title": "蔚来出行AI专项对标与改进建议",
+    "path": "reports/travel/",
+    "category": "专项对标",
+    "summary": "以ET5的132道出行用例为中心，展开13组同题对照与3条专项拆解，区分基础检索、关键属性与完整行程组织。",
+    "englishPath": "reports/travel/en.html",
+    "findings": [
+      "基础查询有正向证据，主要差距需具体到任务组织。",
+      "多站、属性与跨轮执行分别分析，不笼统归因。",
+      "同题对照与验收项共同支持改进取舍。"
+    ],
+    "outline": [
+      "出行竞争正在从单点查询进入完整任务交付",
+      "相同评分口径下，ET5出行完成率仍有明显提升空间",
+      "总量差距背后，多站组织比基础检索更突出",
+      "失败集中度把改进方向进一步收敛到具体任务"
+    ],
+    "scope": "数据截至2026-11-23；采用后期非MiMo评分，各车型全量可用题集；按评分规则、评分模型与感知模型分组比较。",
+    "en": {
+      "title": "NIO Travel AI: Detailed Benchmark and Product Priorities",
+      "summary": "132 ET5 travel cases, 13 matched comparisons and three focused studies separate retrieval, critical attributes and complete itineraries.",
+      "category": "Benchmark study",
+      "findings": [
+        "Working retrieval coexists with orchestration gaps.",
+        "Separate multi-stop, attributes and cross-turn execution.",
+        "Same-task cases and acceptance criteria guide priorities."
+      ],
+      "outline": [
+        "Travel competition moves from queries toward complete tasks",
+        "Comparable scores show room to improve ET5 travel completion",
+        "Multi-stop organization is a more specific gap than retrieval",
+        "Failure concentration narrows the diagnostic task packs"
+      ],
+      "scope": "Snapshot: 23 November 2026. Later-stage non-MiMo scoring; full available eligible sets, compared within identical rule, scoring-model and perception-model cohorts."
+    },
+    "access": "paid",
+    "updatedAt": "2026-11-23",
+    "revision": "20261123-depth-v2",
+    "japanesePath": "reports/travel/ja.html"
   },
   "multi-stop": {
     "title": "多点行程规划：品牌对标与产品启示",
     "path": "reports/multi-stop/",
     "category": "专项对标",
-    "summary": "比较多品牌的多点行程规划表现，结合典型案例分析任务机制、执行差距与可复制的产品改进。",
+    "summary": "94道后期记录、12组同题分析与完整用例矩阵，比较固定站序、功能节点、路线优化和主题约束的真实差异。",
     "outline": [
-      "品牌表现与标杆选择",
-      "四类规划任务与六个典型案例",
-      "可复制的任务机制与产品改进"
+      "多目的地能力已经分化，分化发生在任务完整性",
+      "把多点任务拆为四类，才能看清差异",
+      "车型差异随任务结构变化，不能用一个功能开关概括",
+      "固定三站先检验任务是否被完整保留"
     ],
     "englishPath": "reports/multi-stop/en.html",
     "findings": [
-      "极氪是优先学习对象，银河的执行表现也值得重点研究。",
-      "多点规划的难度来自顺序、约束和任务衔接，不能只用站点数量衡量。",
-      "通过典型案例提炼可复制的规划与执行机制，而不止比较品牌排名。"
+      "有多站功能与完整满足任务，是不同层次。",
+      "同分仍可在位置精度、属性与关系上分化。",
+      "可修改与可接续，应成为下一轮核心验收。"
     ],
-    "scope": "数据截至2026-10-07；按各受测版本全量记录统计，专项采用对应领域或场景的全部记录。",
+    "scope": "数据截至2026-11-23；采用后期非MiMo评分，各车型全量可用题集；按评分规则、评分模型与感知模型分组比较。",
     "en": {
-      "title": "Multi-stop Route Planning: What the Best Systems Get Right",
-      "summary": "Compare how brands plan and execute trips with multiple stops. Real cases reveal what preserves the route, respects constraints and keeps a task moving.",
+      "title": "Multi-stop Planning: Detailed Benchmark and Product Implications",
+      "summary": "94 later-stage records, 12 matched studies and a complete ledger compare ordering, functional stops, optimization and themes.",
       "category": "Benchmark study",
       "findings": [
-        "ZEEKR is a useful benchmark for deeper study. Galaxy also warrants attention for its execution performance.",
-        "The hard part is more than counting stops: a system must preserve order, respect constraints and maintain the task across a conversation.",
-        "Representative cases reveal planning and execution patterns that product teams can learn from, beyond the brand rankings."
-      ]
+        "A multi-stop feature differs from a complete goal.",
+        "Equal scores conceal differences in precision, attributes and relations.",
+        "Editability and continuation deserve core acceptance tests."
+      ],
+      "outline": [
+        "Multi-stop capability diverges through task completeness",
+        "Four task structures reveal different limits",
+        "Differences vary by structure, beyond a feature toggle",
+        "Fixed three-stop tasks test complete retention"
+      ],
+      "scope": "Snapshot: 23 November 2026. Later-stage non-MiMo scoring; full available eligible sets, compared within identical rule, scoring-model and perception-model cohorts."
     },
     "access": "paid",
-    "updatedAt": "2026-10-27",
-    "revision": "20261027-case-refs"
-  },
-  "i8-livis": {
-    "title": "理想 i8 → L9 Livis 座舱 AI 能力变化报告",
-    "path": "reports/i8-livis/",
-    "englishPath": "reports/i8-livis/en.html",
-    "category": "能力演进",
-    "summary": "比较 i8 与 L9 Livis 的跨车型、跨期测试表现，区分任务能力增强、功能取消与小样本波动，分析产品取舍和持续短板。",
-    "outline": [
-      "总体变化与同类任务比较",
-      "能力增强、功能取舍与测试波动",
-      "技术链路、用户体验与验证建议"
-    ],
-    "findings": [
-      "Livis阶段总体表现改善，但局部变化需要分别审视。",
-      "多地点与组合任务组织增强，图像生成取消属于功能范围取舍。",
-      "小样本比例波动不等于能力退化；持续短板与明确功能取消应分别验证。"
-    ],
-    "scope": "数据截至2026-10-07；按各受测版本全量记录统计，专项采用对应领域或场景的全部记录。",
-    "en": {
-      "title": "From Li Auto i8 to L9 Livis: What Changed?",
-      "summary": "A comparison across two vehicles and collection periods. We separate stronger capabilities, removed features and small-sample variation to understand the product choices behind the results.",
-      "category": "Capability evolution",
-      "findings": [
-        "Aggregate performance is stronger in the Livis sample. Individual changes still need to be examined on their own terms.",
-        "Multi-stop planning and combined task handling improve. The removal of image generation reflects a change in product scope.",
-        "A small-sample dip does not establish a regression. Persistent gaps and explicitly removed features need separate interpretation and validation."
-      ]
-    },
-    "access": "free",
-    "badge": "限时免费",
-    "updatedAt": "2026-10-27",
-    "revision": "20261027-case-refs"
+    "updatedAt": "2026-11-23",
+    "revision": "20261123-depth-v2",
+    "japanesePath": "reports/multi-stop/ja.html"
   }
 }

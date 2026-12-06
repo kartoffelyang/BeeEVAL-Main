@@ -40,3 +40,5 @@ Self-service registration/profile routes require the paired original account bac
 主站在首页榜单区和芯片榜单页向管理员提供 `/chip-eval/` 入口。该路径下的页面、静态资源和 API 共用主站服务端的管理员校验。
 
 有私有仓库读取权限的开发者可用 `git submodule update --init chip-platform` 获取主项目锁定的工作台版本。发布包需在站点文档根目录外包含该版本的 `chip-platform/`。线上用 `deploy/beeeval-chip.service` 在回环地址运行，Nginx 路由见 `deploy/unified-site.conf`。工作台的 SQLite 文件位于 `/var/lib/beeeval-chip/workbench.sqlite`，独立于代码发布。首次迁移使用 SQLite Backup API 生成一致的数据库副本。
+
+For a production build, set `BEEEVAL_REPORT_SOURCE` to the current release's protected reports directory when running `npm run build`. The release preserves those Chinese and English originals. Japanese editions use the corresponding source edition and catalog in Git, with links to the current versions if they differ. The public catalog's `japanesePath` identifies available editions. For a report awaiting translation, the Japanese interface opens the English edition.

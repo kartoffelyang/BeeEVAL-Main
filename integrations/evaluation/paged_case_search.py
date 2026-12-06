@@ -126,11 +126,21 @@ def case_search(
     direction = 'DESC' if sort_order == 'desc' else 'ASC'
     localized = tuple(f"{key}_{lang}" for key in ("user_question", "system_response", "summary") for lang in ("en", "ja"))
     columns = ','.join("'" + key + "',vr.metadata->'" + key + "'" for key in FIELDS + localized + ('task_success', 'response_quality_score'))
+    # Deduplicate per (brand_model, system_version, case_id): prefer latest split pipeline
+    # (mimo-split-v1) over legacy mimo-v2.5, then newest created_at, so old superseded
+    # scores never appear alongside newer scores for the same vehicle+case.
+    dedup_key = "vr.brand_model, COALESCE(vr.system_version, ''), COALESCE(NULLIF(vr.case_id, ''), vr.id::text)"
+    dedup_order = (
+        f"{dedup_key}, "
+        "CASE WHEN vr.metadata->>'analysis_source' = 'mimo-split-v1' THEN 0 ELSE 1 END, "
+        "vr.created_at DESC, vr.id DESC"
+    )
     # One SQL statement gives count and rows the same MVCC snapshot while evaluation
     # jobs are publishing/updating records. No fragile 70-page index rebuild.
-    sql = f"""WITH filtered AS NOT MATERIALIZED (SELECT vr.id, vr.case_id, vr.video_name,
+    sql = f"""WITH filtered AS MATERIALIZED (SELECT DISTINCT ON ({dedup_key}) vr.id, vr.case_id, vr.video_name,
         vr.brand_model, vr.system_version, vr.function_domain, vr.created_at, vr.metadata
-        FROM video_results vr{search_join} {clause}), page AS MATERIALIZED (
+        FROM video_results vr{search_join} {clause}
+        ORDER BY {dedup_order}), page AS MATERIALIZED (
         SELECT * FROM filtered vr ORDER BY vr.{field} {direction} NULLS LAST, vr.id DESC LIMIT %s OFFSET %s), cards AS (
         SELECT vr.id,vr.case_id,vr.video_name,vr.brand_model,vr.system_version,vr.function_domain,vr.created_at,
         jsonb_strip_nulls(jsonb_build_object({columns})) AS metadata, TRUE AS _index_only
@@ -141,9 +151,10 @@ def case_search(
         # Select complete case groups after all visibility and search filters. Fetch
         # only the fields the picker displays; full evidence is read on selection.
         sql = f"""WITH filtered AS MATERIALIZED (
-            SELECT vr.id, COALESCE(NULLIF(vr.case_id, ''), vr.id::text) AS group_key,
+            SELECT DISTINCT ON ({dedup_key}) vr.id, COALESCE(NULLIF(vr.case_id, ''), vr.id::text) AS group_key,
                    NULLIF(vr.case_id, '') IS NULL AS unassigned
             FROM video_results vr{search_join}{clause}
+            ORDER BY {dedup_order}
         ), groups AS MATERIALIZED (
             SELECT DISTINCT unassigned, group_key FROM filtered
         ), page AS (

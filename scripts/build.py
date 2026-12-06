@@ -8,6 +8,11 @@ subprocess.run(['npm','run','build'],cwd=root/'scenario-library',env=env,check=T
 dist=root/'dist'
 if dist.exists():shutil.rmtree(dist)
 shutil.copytree(root/'site',dist)
+# Protected report originals can be supplied from the current release.
+if os.environ.get('BEEEVAL_REPORT_SOURCE'):
+    report_source = Path(os.environ['BEEEVAL_REPORT_SOURCE']).resolve(strict=True)
+    shutil.rmtree(dist/'reports')
+    shutil.copytree(report_source, dist/'reports')
 build_japanese_reports(root,dist)
 shutil.copytree(root/'scenario-library/dist',dist/'scenes')
 images=dist/'scenes/images';images.mkdir()
