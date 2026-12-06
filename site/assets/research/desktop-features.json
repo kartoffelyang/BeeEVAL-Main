@@ -1,0 +1,62 @@
+{
+  "zeekr9x": {
+    "name": [
+      "极氪 9X",
+      "ZEEKR 9X",
+      "ZEEKR 9X"
+    ],
+    "finding": [
+      "综合评分 3.65，任务完成率 80.8%，两项均列 13 款受测车型首位。",
+      "First among 13 vehicles for both overall score (3.65) and task completion (80.8%).",
+      "総合スコア3.65、タスク完了率80.8%。いずれも評価対象13車種で首位。"
+    ],
+    "cover": "zeekr9x-wide.webp",
+    "vehicleImage": "极氪9X.webp",
+    "revision": "20261128-v2-13models-efficiency-domains"
+  },
+  "l9livis": {
+    "name": [
+      "理想 L9 Livis",
+      "Li Auto L9 Livis",
+      "理想汽車 L9 Livis"
+    ],
+    "finding": [
+      "闲聊域得分 4.37，在 13 款受测车型中排名第一。",
+      "Led the 13-vehicle field in conversational AI, scoring 4.37 out of 5.",
+      "雑談領域は5点満点中4.37で、評価対象13車種の首位。"
+    ],
+    "cover": "l9livis-wide.webp",
+    "vehicleImage": "理想L9 Livis.webp",
+    "revision": "20261128-v2-13models-efficiency-domains"
+  },
+  "e260l": {
+    "name": [
+      "奔驰 E260L",
+      "Mercedes-Benz E260L",
+      "メルセデス・ベンツ E260L"
+    ],
+    "finding": [
+      "车控域与车书域均排名第一，整车综合评分 3.55。",
+      "Led the field in vehicle controls and manual queries, with an overall score of 3.55.",
+      "車両操作と取扱説明書に関する質問で首位。総合スコアは3.55。"
+    ],
+    "cover": "e260l.webp",
+    "vehicleImage": "奔驰E260L.webp",
+    "revision": "20261128-v2-13models-efficiency-domains"
+  },
+  "freelander": {
+    "name": [
+      "神行者8",
+      "Freelander",
+      "Freelander"
+    ],
+    "finding": [
+      "七个评测维度中，六项得分超过其余 12 款车型的平均值。",
+      "Outperformed the average of its 12 peers on six of seven dimensions.",
+      "7つの評価軸のうち6つで、ほかの12車種の平均を上回った。"
+    ],
+    "cover": "freelander-wide.webp",
+    "vehicleImage": "Freelander.webp",
+    "revision": "20261204-v2-13models-paid"
+  }
+}

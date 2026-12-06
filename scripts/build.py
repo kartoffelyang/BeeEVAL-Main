@@ -1,6 +1,7 @@
 from pathlib import Path
 import shutil,subprocess,os,re,hashlib
 from urllib.parse import urlsplit
+from desktop_research import build_desktop_research
 from japanese_reports import install_reports
 root=Path(__file__).resolve().parents[1]
 env=dict(os.environ,SITE_BASE_PATH='/scenes/',VITE_API_BASE='/scenes/api/')
@@ -8,6 +9,7 @@ subprocess.run(['npm','run','build'],cwd=root/'scenario-library',env=env,check=T
 dist=root/'dist'
 if dist.exists():shutil.rmtree(dist)
 shutil.copytree(root/'site',dist)
+build_desktop_research(root,dist)
 install_reports(root,dist,os.environ.get('BEEEVAL_REPORT_SOURCE'))
 shutil.copytree(root/'scenario-library/dist',dist/'scenes')
 images=dist/'scenes/images';images.mkdir()

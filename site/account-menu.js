@@ -1,5 +1,33 @@
 let identitySignature;
 const signature=user=>JSON.stringify(user?[user.id,user.username,user.display_name,user.role,user.membership_tier,user.capabilities]:null);
+const avatarKey = 'beeeval-header-initial';
+const header = document.querySelector('.header');
+const pending = header?.querySelector('.account-pending span');
+try {
+  const initial = sessionStorage.getItem(avatarKey);
+  if (pending && initial) pending.textContent = initial;
+} catch { /* Storage is optional. */ }
+
+function rememberInitial(user) {
+  try {
+    if (user) sessionStorage.setItem(avatarKey, Array.from(user.display_name || user.username || 'U')[0].toUpperCase());
+    else sessionStorage.removeItem(avatarKey);
+  } catch { /* The server session remains authoritative. */ }
+}
+
+export const accountSession = fetch('/api/session', {
+  credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(15000)
+}).then(async response => {
+  if (response.status === 401) return {user:null};
+  if (!response.ok) throw Error('Session unavailable');
+  const data = await response.json();
+  if (!Object.hasOwn(data, 'user')) throw Error('Invalid session');
+  return data;
+});
+accountSession.then(({user}) => mountAccountMenu(user)).catch(() => {
+  // Keep the neutral account link usable when session verification is unavailable.
+});
+
 // Keep the return URL and scroll position within this tab, including hash anchors.
 document.addEventListener('click',event=>{
  const link=event.target.closest('a[href]');if(!link)return;
@@ -18,8 +46,8 @@ try{
 }catch{}
 let syncing=false;
 async function refreshIdentity(){
- if(syncing||identitySignature===undefined||document.visibilityState==='hidden'||['/login.html','/account.html'].includes(location.pathname))return;
- syncing=true;try{const response=await fetch('/api/session',{credentials:'same-origin',cache:'no-store'});if(response.ok&&signature((await response.json()).user)!==identitySignature)location.reload()}catch{}finally{syncing=false}
+ if(syncing||document.visibilityState==='hidden'||['/login.html','/account.html'].includes(location.pathname))return;
+ syncing=true;try{const response=await fetch('/api/session',{credentials:'same-origin',cache:'no-store'});if(response.ok){const {user}=await response.json();if(identitySignature===undefined)mountAccountMenu(user);else if(signature(user)!==identitySignature){rememberInitial(user);location.reload()}}}catch{}finally{syncing=false}
 }
 window.addEventListener('focus',refreshIdentity);document.addEventListener('visibilitychange',refreshIdentity);
 function mountChipWorkbench(user) {
@@ -39,6 +67,8 @@ function mountChipWorkbench(user) {
 }
 // Shared header account control for every company page.
 export function mountAccountMenu(user){
+ rememberInitial(user);
+ if (header) header.dataset.accountReady = "true";
  identitySignature=signature(user);
  mountChipWorkbench(user);
  if(!user)return;
@@ -57,7 +87,7 @@ export function mountAccountMenu(user){
    menu.addEventListener('keydown',event=>{if(event.key==='Escape'){close();toggle.focus()}});
    menu.querySelector('.account-signout').addEventListener('click',async event=>{
     const button=event.currentTarget,status=menu.querySelector('[role=status]');button.disabled=true;
-    try{const response=await fetch('/api/logout',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'});if(!response.ok)throw Error();location.reload()}
+    try{const response=await fetch('/api/logout',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'});if(!response.ok)throw Error();rememberInitial(null);location.reload()}
     catch{status.textContent='退出失败，请重试。';button.disabled=false}
    });
   }

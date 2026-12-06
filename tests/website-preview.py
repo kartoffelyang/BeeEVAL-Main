@@ -10,15 +10,15 @@ def module(name, **values):
     item=types.ModuleType(name);item.__dict__.update(values);sys.modules[name]=item;return item
 
 
-def snapshot(name,version,date):
+def snapshot(name,version,date,eval_version='V2.1'):
     return types.SimpleNamespace(brand_model=name,system_version=version,last_computed_at=date,overall_score=4.1,
-        overall_sample_count=50,scoring_version='current',
+        overall_sample_count=50,scoring_version='current',eval_version=eval_version,
         function_domain_scores=[types.SimpleNamespace(dimension_key='出行域',avg_score=4.2,sample_count=50)],
         criteria_scores=[types.SimpleNamespace(dimension_key='回答质量',avg_score=4.1,sample_count=50)],
         metadata={'path':'/volume1/private/file.mp4'},user_question='PRIVATE QUESTION')
 
 
-rows=[snapshot('极氪9X','old','2026-10-07'),snapshot('极氪9X','new','2026-11-23'),
+rows=[snapshot('极氪9X','old','2026-10-07'),snapshot('极氪9X','new','2026-11-23'),snapshot('极氪9X','excluded','2026-12-01','V1'),
       snapshot('理想L9 Livis','9.0.2','2026-11-20'),snapshot('理想i8','v8','2026-11-23'),snapshot('Private model','secret','2026-11-23')]
 async def scores(**kwargs):return rows
 async def detail(**kwargs):

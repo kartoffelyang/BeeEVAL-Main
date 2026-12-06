@@ -1,4 +1,4 @@
-import {mountAccountMenu} from './account-menu.js';
+import {mountAccountMenu,accountSession} from './account-menu.js';
 import {$,esc,call,destination,passwordField,bindPasswords,validPassword,status,busy} from './identity-common.js';
 const panel=$('#auth-content'),params=new URLSearchParams(location.search);
 let mode=params.has('register')?'register':params.has('forgot')?'recover':'login',challenge='',channel='email',timer=null,epoch=0,options={email:true,phone:false};
@@ -32,7 +32,7 @@ function bindCode(prefix,endpoint){const field=$(`#${prefix}-recipient`),button=
 }
 if(params.has('account'))location.replace('/account.html');else{
  render();call('registration-options').then(data=>{options=data;if(mode==='register'&&!document.querySelector('#signup-recipient')?.value)render()}).catch(()=>{});
- const {user}=await call('session').catch(()=>({user:null}));
+ const {user}=await accountSession.catch(()=>({user:null}));
  if(user){mountAccountMenu(user);if(mode==='recover'){}else if(params.has('return'))location.replace(destination(user));else location.replace('/account.html')}
 }
 

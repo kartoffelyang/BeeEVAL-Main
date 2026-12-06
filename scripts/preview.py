@@ -148,7 +148,7 @@ class Handler(SimpleHTTPRequestHandler):
    return self.json(200,{'scenes':[]})if allowed else self.json(403,{'error':'当前会员无场景库权限'})
   if path=='/reports'or path.startswith('/reports/'):
    match=re.match(r'^/reports/([a-z0-9-]+)(?:/|$)',path);catalog=json.loads((Path(ROOT)/'assets/report-previews.json').read_text());record=catalog.get(match[1])if match else None
-   if not(user and record and (user['capabilities']['reports']or record.get('access')=='free')):return self.redirect('/preview.html?path='+quote(self.path,safe=''))
+   if not(user and record and (user['role']=='admin' if record.get('access')=='admin' else user['capabilities']['reports'] or record.get('access')=='free')):return self.redirect('/preview.html?path='+quote(self.path,safe=''))
   if(path=='/scenes'or path.startswith('/scenes/'))and not path.startswith('/scenes/images/')and not(user and user['capabilities']['scenarios']):return self.redirect('/preview.html?product=scenes&path='+quote(self.path,safe=''))
   if path=='/data' or path.startswith('/data/'):
    # The sign-in shell needs its compiled JS, stylesheet and logo before login.
