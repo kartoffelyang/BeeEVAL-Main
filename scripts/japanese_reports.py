@@ -18,7 +18,10 @@ def install_reports(root, dist, source):
         print('Preview-only build. Set BEEEVAL_REPORT_SOURCE for protected full editions.')
         return
     for report, editions in manifest.items():
-        if set(editions) != {'index.html', 'en.html', 'ja.html'}:
+        required = {'index.html', 'en.html'}
+        if catalog[report].get('japanesePath'):
+            required.add('ja.html')
+        if set(editions) != required:
             raise ValueError(f'Incomplete editions for {report}')
         (destination / report).mkdir()
         for filename, digest in editions.items():
