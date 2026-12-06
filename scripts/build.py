@@ -1,19 +1,14 @@
 from pathlib import Path
 import shutil,subprocess,os,re,hashlib
 from urllib.parse import urlsplit
-from japanese_reports import build_japanese_reports
+from japanese_reports import install_reports
 root=Path(__file__).resolve().parents[1]
 env=dict(os.environ,SITE_BASE_PATH='/scenes/',VITE_API_BASE='/scenes/api/')
 subprocess.run(['npm','run','build'],cwd=root/'scenario-library',env=env,check=True)
 dist=root/'dist'
 if dist.exists():shutil.rmtree(dist)
 shutil.copytree(root/'site',dist)
-# Protected report originals can be supplied from the current release.
-if os.environ.get('BEEEVAL_REPORT_SOURCE'):
-    report_source = Path(os.environ['BEEEVAL_REPORT_SOURCE']).resolve(strict=True)
-    shutil.rmtree(dist/'reports')
-    shutil.copytree(report_source, dist/'reports')
-build_japanese_reports(root,dist)
+install_reports(root,dist,os.environ.get('BEEEVAL_REPORT_SOURCE'))
 shutil.copytree(root/'scenario-library/dist',dist/'scenes')
 images=dist/'scenes/images';images.mkdir()
 for i in range(1,7):shutil.copy(root/f'scenario-library/public/scenario-images/top-{i:03}-v1.webp',images)
@@ -36,6 +31,7 @@ def version_tag(match,html):
   return attr.group(1)+'='+quote+parts.path+'?v='+digest+quote
  return re.sub(r"(src|href)=([\"'])(.*?)(?:\2)",version_attribute,tag)
 for html in dist.rglob('*.html'):
+ if (dist/'reports') in html.parents:continue
  text=html.read_text();updated=re.sub(r'<(?:script|link)\b[^>]*>',lambda m:version_tag(m,html),text)
  if updated!=text:html.write_text(updated)
 # Public build assets must be readable by the web server after archive extraction.

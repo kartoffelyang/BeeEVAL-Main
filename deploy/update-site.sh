@@ -15,6 +15,10 @@ printf '%s\n' "$old_public" > "$backup/previous-public"
 # Preserve server-owned dependencies and the existing applications.
 cp -a "$old" "$release"
 tar -xzf "$archive" -C "$release"
+# Retire these report routes from inherited releases, including direct full-text links.
+for report in fallback travel multi-stop; do
+ rm -rf -- "$release/dist/reports/$report" "$release/site/reports/$report"
+done
 printf '%s\n' "$revision" > "$release/REVISION"
 find "$release/dist" -type d -exec chmod 755 {} +
 find "$release/dist" -type f -exec chmod 644 {} +

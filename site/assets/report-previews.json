@@ -38,47 +38,24 @@
     "badge": "待上线",
     "updatedAt": "2026-11-23",
     "revision": "20261123-depth-v2",
-    "japanesePath": "reports/whitepaper/ja.html"
-  },
-  "fallback": {
-    "title": "当座舱AI帮不上忙：从失败话术到任务恢复",
-    "path": "reports/fallback/",
-    "category": "失败案例专题",
-    "summary": "31个深度案例，区分修正失效、对象丢失、属性缺失、服务接管与证据冲突，提出可复测的任务恢复建议。",
-    "englishPath": "reports/fallback/en.html",
-    "findings": [
-      "准确边界、目标保留与结果核对，比更圆滑的话术更重要。",
-      "成功与失败标签均需回到用户目标和真实产物。",
-      "恢复率需要统一实验，当前以案例定位与验收设计支撑。"
-    ],
-    "outline": [
-      "座舱AI的下一层竞争，是任务中断后还能否继续",
-      "先保留完整口径，再区分不同性质的未完成",
-      "最终意图修正",
-      "跨轮对象与操作边界"
-    ],
-    "scope": "数据截至2026-11-23；采用后期非MiMo评分，各车型全量可用题集；按评分规则、评分模型与感知模型分组比较。",
-    "en": {
-      "title": "When Cockpit AI Falls Short: From Responses to Task Continuation",
-      "summary": "31 detailed cases distinguish revisions, lost targets, missing attributes, service handoffs and evidence conflicts, with testable continuation criteria.",
-      "category": "Failure analysis",
+    "japanesePath": "reports/whitepaper/ja.html",
+    "ja": {
+      "title": "2026年コックピットAI業界動向白書",
+      "summary": "10バージョンにわたる5,924件の後期ステージケースが、業界動向・プロファイル・シナリオ深度・タスク継続性を結びつける。",
+      "category": "年次リサーチ",
       "findings": [
-        "Accurate boundaries, retained goals and verified results matter.",
-        "Read both success and failure through goals and artifacts.",
-        "A recovery rate needs a unified experiment; this report provides cases and test design."
+        "類似した総合帯域は均質な能力を意味しない。",
+        "プロファイル、シナリオの深度、および完成した成果物がエクスペリエンスを差別化する。",
+        "1つの成功を編集・再開可能なタスクへ拡張する。"
       ],
       "outline": [
-        "The next competitive layer is continuation after a task breaks",
-        "Keep the complete baseline before interpreting non-completion",
-        "Final-intent revisions",
-        "Cross-turn targets and operating limits"
+        "共通ベースラインにより、競争の焦点がシナリオとタスクへ移行する",
+        "勝者を判定する前に全体分布を確認",
+        "類似した合計スコアは実質的な構造差を隠蔽する",
+        "機能カバレッジが収束した後、シナリオの深度で差異化が生じる"
       ],
-      "scope": "Snapshot: 23 November 2026. Later-stage non-MiMo scoring; full available eligible sets, compared within identical rule, scoring-model and perception-model cohorts."
-    },
-    "access": "paid",
-    "updatedAt": "2026-11-23",
-    "revision": "20261123-depth-v2",
-    "japanesePath": "reports/fallback/ja.html"
+      "scope": "スナップショット：2026年11月23日。後期段階の非MiMoスコアリング；完全な適格セットを、同一のルール・スコアリングモデル・知覚モデルコホート内で比較。"
+    }
   },
   "zeekr9x": {
     "title": "极氪9X 智能座舱AI深度评测报告",
@@ -121,7 +98,25 @@
     "badge": "限时免费",
     "updatedAt": "2026-11-28",
     "revision": "20261128-v2-13models-efficiency-domains",
-    "japanesePath": "reports/zeekr9x/ja.html"
+    "japanesePath": "reports/zeekr9x/ja.html",
+    "ja": {
+      "title": "ZEEKR 9X：コックピットAI詳細ベンチマーク＆シナリオ分析",
+      "summary": "最新V2量産コックピットシステム全13台の統合ベンチマーク。ZEEKR 9Xの総合1位（3.65）およびタスク完了率1位（80.8%）、6ドメインのTTFT・ストリーミング速度プロファイル、50超のシナリオ、P0～P2ロードマップを分析。",
+      "category": "車両研究",
+      "findings": [
+        "全13最新V2モデル中、総合スコア1位（3.65）およびタスク完了率1位（80.8%、80%超は本車両のみ）を独占（12社平均比 +0.29 / +10.7pp）。",
+        "明確なクロスドメイン効率階層：全体TTFT 2,628ms（P50 2.36s）、ローカルControl 1,755ms（第5位/13）に対しクラウドTravel/Manualは遅延大；Mediaでのストリーミングは11.7文字/秒に達する一方、全体はTTSペースの6.9文字/秒。",
+        "主な改善余地は、マルチターン／修正対応の車両制御・飲酒運転交通法規＆倫理ホワイトリスト・視覚的サマリーカード・字幕ストリーミングとTTSの分離にある。"
+      ],
+      "outline": [
+        "エグゼクティブサマリー：13車両比較で総合スコア（3.65）・タスク完了率（80.8%）の二冠第1位",
+        "業界ベンチマーク：最新V2全13システムにおける総合的ポジショニング",
+        "サブ指標ドリルダウン・複雑性段階・クロスドメイン効率（TTFT・速度）",
+        "6分野にわたる詳細シナリオの内訳と対応ケーススタディ",
+        "製品進化・エンジニアリングロードマップ（P0～P2）"
+      ],
+      "scope": "ベンチマーク基準：2026年11月28日時点の最新V2量産システム全13台を対象とした、車両レベルおよびクロスドメイン効率の統合評価。"
+    }
   },
   "l9livis": {
     "title": "理想L9 Livis 智能座舱AI深度评测报告",
@@ -164,7 +159,25 @@
     "badge": "限时免费",
     "updatedAt": "2026-11-28",
     "revision": "20261128-v2-13models-efficiency-domains",
-    "japanesePath": "reports/l9livis/ja.html"
+    "japanesePath": "reports/l9livis/ja.html",
+    "ja": {
+      "title": "理想汽車 L9 Livis：コックピットAI詳細ベンチマーク＆シナリオ分析",
+      "summary": "最新V2量産コックピットシステム全13台の統合ベンチマーク。Li Auto L9 LivisのCasual Chat 1位（4.37）、Manual/Controlストリーミング速度2位（14.7 / 10.8 ch/s）、クラウドCoT TTFTプロファイル、P0～P2改善施策を分析。",
+      "category": "車両研究",
+      "findings": [
+        "カジュアルチャット部門で1位/13位（4.37、ピア比+0.37）、基本能力で3位（3.83）、車両マニュアルおよびエンターテインメントでいずれも4位（3.26・3.81）。",
+        "クロスドメイン効率：ストリーミング11.0 ch/s（総合#6；Manual 14.7 ch/s・Control 10.8 ch/sいずれも#2、Control P50 TTFT 1.0s）を実現する一方、クラウドTravel（4,400ms）・Chat（4,290ms）CoTに起因する総合TTFT 3,515msを記録。",
+        "ギャップはAIGCにおける車内画像生成の非対応（-0.94）・地図経由地の落脱・発話内自己訂正・Travel/Chat CoT ファストパスルーティングに明確に局在する。"
+      ],
+      "outline": [
+        "エグゼクティブサマリー：会話型知性第1位・高速ストリーミング — 画像生成欠如とCoT TTFTが課題",
+        "業界ベンチマーク：最新V2全13システムにおける総合的ポジショニング",
+        "サブ指標ドリルダウン・複雑性段階・クロスドメイン効率（TTFT・速度）",
+        "6分野にわたる詳細シナリオの内訳と対応ケーススタディ",
+        "製品進化・エンジニアリングロードマップ（P0～P2）"
+      ],
+      "scope": "ベンチマーク基準：2026年11月28日時点の最新V2量産システム全13台を対象とした、車両レベルおよびクロスドメイン効率の統合評価。"
+    }
   },
   "e260l": {
     "title": "奔驰E260L 智能座舱AI深度评测报告",
@@ -205,7 +218,26 @@
     },
     "access": "paid",
     "updatedAt": "2026-11-28",
-    "revision": "20261128-v2-13models-efficiency-domains"
+    "revision": "20261128-v2-13models-efficiency-domains",
+    "japanesePath": "reports/e260l/ja.html",
+    "ja": {
+      "title": "Mercedes-Benz E260L：コックピットAIベンチマーク詳細解析＆シナリオ研究",
+      "summary": "最新13システム全V2量産コックピットの統合ベンチマーク：MB.OSがMercedes-Benz E260Lを総合第3位（3.55）へ押し上げ、ControlとManualでダブル第1位、上位6高得点者中TTFT第1位の速さ（2,307ms、P50 2.0s）を達成した経緯を分析。",
+      "category": "車両研究",
+      "findings": [
+        "総合#3位（3.55、高級/JVモデル中1位）で、タスク完了率74.7%（ピア比+4.1pp）を記録し、車両マニュアル（3.51）および車両制御（3.42）の両部門で#1/13、トラベルで#2（3.52）を獲得。",
+        "上位6モデル中でTTFT最速第1位を達成（2,307ms、P50 2,000ms）。6ドメイン間のスプレッドは869msと超安定（Travel 2,026ms＝同世代比-909ms）、Travel/Manual/Mediaのストリーミングは10.7〜11.1 ch/s。",
+        "主な改善余地は、車室画像生成（AIGC 3.58）の有効化・4〜5節の明示的マルチタスクキューの開放・中英混在および国内動画グラフの精緻化に集約される。"
+      ],
+      "outline": [
+        "エグゼクティブサマリー：総合第3位、ControlおよびManualでダブル第1位、さらに第1位のトップクラスTTFT",
+        "業界ベンチマーク：最新V2全13システムにおける総合的ポジショニング",
+        "サブ指標ドリルダウン・複雑性段階・クロスドメイン効率（TTFT・速度）",
+        "6分野にわたる詳細シナリオの内訳と対応ケーススタディ",
+        "製品進化・エンジニアリングロードマップ（P0～P2）"
+      ],
+      "scope": "ベンチマーク基準：2026年11月28日時点の最新V2量産システム全13台を対象とした、車両レベルおよびクロスドメイン効率の統合評価。"
+    }
   },
   "freelander": {
     "title": "Freelander 智能座舱AI深度评测报告",
@@ -246,86 +278,25 @@
     },
     "access": "paid",
     "updatedAt": "2026-12-04",
-    "revision": "20261204-v2-13models-paid"
-  },
-  "travel": {
-    "title": "蔚来出行AI专项对标与改进建议",
-    "path": "reports/travel/",
-    "category": "专项对标",
-    "summary": "以ET5的132道出行用例为中心，展开13组同题对照与3条专项拆解，区分基础检索、关键属性与完整行程组织。",
-    "englishPath": "reports/travel/en.html",
-    "findings": [
-      "基础查询有正向证据，主要差距需具体到任务组织。",
-      "多站、属性与跨轮执行分别分析，不笼统归因。",
-      "同题对照与验收项共同支持改进取舍。"
-    ],
-    "outline": [
-      "出行竞争正在从单点查询进入完整任务交付",
-      "相同评分口径下，ET5出行完成率仍有明显提升空间",
-      "总量差距背后，多站组织比基础检索更突出",
-      "失败集中度把改进方向进一步收敛到具体任务"
-    ],
-    "scope": "数据截至2026-11-23；采用后期非MiMo评分，各车型全量可用题集；按评分规则、评分模型与感知模型分组比较。",
-    "en": {
-      "title": "NIO Travel AI: Detailed Benchmark and Product Priorities",
-      "summary": "132 ET5 travel cases, 13 matched comparisons and three focused studies separate retrieval, critical attributes and complete itineraries.",
-      "category": "Benchmark study",
+    "revision": "20261204-v2-13models-paid",
+    "japanesePath": "reports/freelander/ja.html",
+    "ja": {
+      "title": "Freelander：コックピットAI詳細ベンチマーク＆シナリオ分析",
+      "summary": "最新V2量産コックピットシステム全13台の統合ベンチマーク。Freelander（OS5.1.0）の7指標中6指標での平均超えスコア、5ドメイン統合TTFT 2,145 ms（全体5位の速さ）、Travel・画像生成・マルチタスクキューに関するP0～P2改善施策を分析。",
+      "category": "車両研究",
       "findings": [
-        "Working retrieval coexists with orchestration gaps.",
-        "Separate multi-stop, attributes and cross-turn execution.",
-        "Same-task cases and acceptance criteria guide priorities."
+        "7指標中6指標で12競合平均を上回る（基本3.78・チャット4.09・メディア3.79で第5位）、総合TTFT 2,145ms（P50 1.5秒、13台中第5位、6ドメイン中5ドメインで競合を上回る）。",
+        "自己修正に優れる（目的地修正75%、#1097で5.00）、外部ライト＆ミラーで希少な100%達成、拡張マニュアル（+20.6pp）、純粋テスト文章生成（94.5%、P50 TTFT 1.05s）。",
+        "課題はTravel旅程パネルの中断（完了率47.1%、-14.9pp）、画像生成タイムアウト0/15件、マルチタスクの全件中断に限定されており、修正によりトップ5入りの余地あり。"
       ],
       "outline": [
-        "Travel competition moves from queries toward complete tasks",
-        "Comparable scores show room to improve ET5 travel completion",
-        "Multi-stop organization is a more specific gap than retrieval",
-        "Failure concentration narrows the diagnostic task packs"
+        "エグゼクティブサマリー：7項目中6項目でピア平均超え、TTFT 2.15秒の高速応答",
+        "業界ベンチマーク：最新V2全13システムにおける総合的ポジショニング",
+        "サブ指標ドリルダウン・複雑性段階・クロスドメイン効率（TTFT・速度）",
+        "6分野にわたる詳細シナリオの内訳と対応ケーススタディ",
+        "製品進化・エンジニアリングロードマップ（P0～P2）"
       ],
-      "scope": "Snapshot: 23 November 2026. Later-stage non-MiMo scoring; full available eligible sets, compared within identical rule, scoring-model and perception-model cohorts."
-    },
-    "access": "paid",
-    "updatedAt": "2026-11-23",
-    "revision": "20261123-depth-v2",
-    "japanesePath": "reports/travel/ja.html"
-  },
-  "multi-stop": {
-    "title": "多点行程规划：品牌对标与产品启示",
-    "path": "reports/multi-stop/",
-    "category": "专项对标",
-    "summary": "94道后期记录、12组同题分析与完整用例矩阵，比较固定站序、功能节点、路线优化和主题约束的真实差异。",
-    "outline": [
-      "多目的地能力已经分化，分化发生在任务完整性",
-      "把多点任务拆为四类，才能看清差异",
-      "车型差异随任务结构变化，不能用一个功能开关概括",
-      "固定三站先检验任务是否被完整保留"
-    ],
-    "englishPath": "reports/multi-stop/en.html",
-    "findings": [
-      "有多站功能与完整满足任务，是不同层次。",
-      "同分仍可在位置精度、属性与关系上分化。",
-      "可修改与可接续，应成为下一轮核心验收。"
-    ],
-    "scope": "数据截至2026-11-23；采用后期非MiMo评分，各车型全量可用题集；按评分规则、评分模型与感知模型分组比较。",
-    "en": {
-      "title": "Multi-stop Planning: Detailed Benchmark and Product Implications",
-      "summary": "94 later-stage records, 12 matched studies and a complete ledger compare ordering, functional stops, optimization and themes.",
-      "category": "Benchmark study",
-      "findings": [
-        "A multi-stop feature differs from a complete goal.",
-        "Equal scores conceal differences in precision, attributes and relations.",
-        "Editability and continuation deserve core acceptance tests."
-      ],
-      "outline": [
-        "Multi-stop capability diverges through task completeness",
-        "Four task structures reveal different limits",
-        "Differences vary by structure, beyond a feature toggle",
-        "Fixed three-stop tasks test complete retention"
-      ],
-      "scope": "Snapshot: 23 November 2026. Later-stage non-MiMo scoring; full available eligible sets, compared within identical rule, scoring-model and perception-model cohorts."
-    },
-    "access": "paid",
-    "updatedAt": "2026-11-23",
-    "revision": "20261123-depth-v2",
-    "japanesePath": "reports/multi-stop/ja.html"
+      "scope": "ベンチマーク基準：全13件の最新V2本番システム（2026-12-04時点）を対象とした、統合車両レベル・クロスドメイン効率評価。"
+    }
   }
 }
