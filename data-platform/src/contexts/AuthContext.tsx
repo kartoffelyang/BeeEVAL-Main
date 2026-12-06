@@ -73,13 +73,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             try { await migrateUnifiedSession(); } catch { /* Check the canonical session below. */ }
             finally { clearAuthToken(); }
         }
-        if (import.meta.env.MODE !== 'live-preview' && !usesUnifiedSession() && !token) {
-            setUser(null);
-            return;
-        }
+        // A same-origin HttpOnly session can also exist on a forwarded preview URL.
         try {
             const u = await apiMe();
-            setUser(u);
+            setUser(u?.id != null && typeof u.username === 'string' ? u : null);
         } catch (error: any) {
             // /me 失败：要么 token 已坏，要么后端 down；前者由 401 拦截器清掉，
             // 这里直接置空就好。
@@ -129,7 +126,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const login = useCallback(async (username: string, password: string) => {
         const resp = await apiLogin(username, password);
-        if (import.meta.env.MODE !== 'live-preview' && !usesUnifiedSession()) setAuthToken(resp.access_token);
+        if (resp.access_token && import.meta.env.MODE !== 'live-preview' && !usesUnifiedSession()) {
+            setAuthToken(resp.access_token);
+        } else {
+            clearAuthToken();
+        }
         setUser(resp.user);
         return resp.user;
     }, []);

@@ -1552,8 +1552,8 @@ export interface UserPublic {
 }
 
 export interface LoginResponse {
-    access_token: string;
-    token_type: 'bearer';
+    access_token?: string;
+    token_type?: 'bearer';
     user: UserPublic;
 }
 

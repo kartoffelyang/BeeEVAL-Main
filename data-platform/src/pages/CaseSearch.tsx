@@ -61,7 +61,7 @@ export default function CaseSearch() {
   const gradeLabel = (value: string) => ({ "基础验收": c("基础", "Basic"), "中等验收": c("中等", "Intermediate"), "进阶验收": c("进阶", "Advanced"), "未分类": c("未分类", "Unclassified") }[value] || value);
   const [loading, setLoading] = useState(true);
   const [searchProgress, setSearchProgress] = useState("");
-  const [searchWarning, setSearchWarning] = useState("");
+  const [searchWarning, setSearchWarning] = useState<string | Record<string, string>>("");
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
   const [ready, setReady] = useState(false);
@@ -190,7 +190,7 @@ export default function CaseSearch() {
             return;
           }
           setSearchProgress("");
-          setSearchWarning(r.warning || "");
+          setSearchWarning(r.warning_translations || r.warning || "");
           setLoading(false);
           if (!cancelled) {
             setRows(r.data);
@@ -547,7 +547,7 @@ export default function CaseSearch() {
       )}
       {searchWarning && (
         <p role="status" className="pf-note">
-          {searchWarning}
+          {typeof searchWarning === 'string' ? searchWarning : searchWarning[language]}
         </p>
       )}
       <div className="case-result-heading">

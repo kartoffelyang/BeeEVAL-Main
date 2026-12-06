@@ -4,6 +4,7 @@ from http.cookies import SimpleCookie
 from pathlib import Path
 from urllib.parse import urlsplit,quote,unquote
 import posixpath,json,secrets,time,sqlite3,hashlib,hmac,re,os,threading
+import preview_cases
 BASE=Path(__file__).resolve().parents[1];ROOT=os.environ.get('PREVIEW_ROOT',str(BASE/'dist'));PRIVATE=Path(os.environ.get('PREVIEW_STATE_DIR',str(BASE/'.local')));PRIVATE.mkdir(exist_ok=True)
 DB=PRIVATE/'preview-members.sqlite';SESSIONS={};ATTEMPTS={};LOCK=threading.Lock()
 USER={'id':'local-admin','username':'admin','display_name':'admin','role':'admin','membership_tier':'admin','capabilities':{'reports':True,'freeReports':True,'scenarios':True,'benchmark':True,'level':'admin'}}
@@ -38,11 +39,16 @@ class Handler(SimpleHTTPRequestHandler):
  def issue(self,user):
   token=secrets.token_urlsafe(32);SESSIONS[token]=(user['id'],time.time()+604800)
   return self.json(200,{'user':user},'beeeval_preview_session='+token+'; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800')
+ def complete_login(self,user):
+  if self.path=='/data/api/auth/login' and not user['capabilities']['benchmark']:
+   return self.json(403,{'detail':'membership_upgrade_required'})
+  return self.issue(user)
  def redirect(self,path):
   self.send_response(302);self.send_header('Location',path);self.send_header('Cache-Control','no-store');self.end_headers()
  def do_POST(self):
   if self.headers.get('Origin')!='http://'+self.headers.get('Host',''):return self.json(403,{'error':'请求来源不匹配'})
-  if not self.headers.get('Content-Type','').startswith('application/json'):return self.json(415,{'error':'请使用JSON请求'})
+  empty_logout=self.path in ('/api/logout','/data/api/auth/logout') and self.headers.get('Content-Length','0')=='0'
+  if not empty_logout and not self.headers.get('Content-Type','').startswith('application/json'):return self.json(415,{'error':'请使用JSON请求'})
   try:length=int(self.headers.get('Content-Length','0'))
   except ValueError:return self.json(400,{'error':'无效请求'})
   if length<0 or length>(20000 if self.path=='/api/contact' else 4096):return self.json(413,{'error':'内容过长'})
@@ -53,7 +59,7 @@ class Handler(SimpleHTTPRequestHandler):
    name=body.get('name','');email=body.get('email','');message=body.get('message','')
    if not all(isinstance(v,str)for v in(name,email,message))or not 1<=len(name.strip())<=80 or not re.fullmatch(r'[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+',email)or not 5<=len(message.strip())<=4000 or body.get('website'):return self.json(400,{'code':'invalid_message'})
    return self.json(200,{'ok':True,'preview':True})
-  if self.path=='/api/logout':
+  if self.path in ('/api/logout','/data/api/auth/logout'):
    c=SimpleCookie(self.headers.get('Cookie',''));token=c.get('beeeval_preview_session')
    if token:SESSIONS.pop(token.value,None)
    return self.json(200,{'ok':True},'beeeval_preview_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0')
@@ -106,14 +112,14 @@ class Handler(SimpleHTTPRequestHandler):
    for token,session in list(SESSIONS.items()):
     if session[0]==user['id']:SESSIONS.pop(token,None)
    return self.json(200,{'ok':True})
-  if self.path!='/api/login':return self.json(404,{'error':'接口不存在'})
+  if self.path not in ('/api/login','/data/api/auth/login'):return self.json(404,{'error':'接口不存在'})
   ip=self.client_address[0];recent=[t for t in ATTEMPTS.get(ip,[])if time.time()-t<900]
   if len(recent)>=20:return self.json(429,{'error':'尝试过于频繁，请稍后再试'})
   ATTEMPTS[ip]=recent+[time.time()];username=body.get('username');pwd=body.get('password')
-  if username=='admin'and pwd=='admin':return self.issue(USER)
+  if username=='admin'and pwd=='admin':return self.complete_login(USER)
   with conn()as d:row=d.execute('SELECT * FROM members WHERE lower(username)=lower(?)',(str(username),)).fetchone()
-  if not row or not isinstance(pwd,str)or not hmac.compare_digest(row['hash'],password_hash(pwd,row['salt'])):return self.json(401,{'error':'用户名或密码不正确'})
-  return self.issue(public(row))
+  if not row or not isinstance(pwd,str)or not hmac.compare_digest(row['hash'],password_hash(pwd,row['salt'])):return self.json(401,{'error':'用户名或密码不正确','detail':'invalid_credentials'})
+  return self.complete_login(public(row))
  def do_GET(self):
   parts=urlsplit(self.path);path=posixpath.normpath(unquote(parts.path));self.path=path+('/' if parts.path.endswith('/')and not path.endswith('/')else '')+('?'+parts.query if parts.query else '')
   user=self.user()
@@ -123,6 +129,19 @@ class Handler(SimpleHTTPRequestHandler):
   if path=='/api/session':return self.json(200,{'user':user})
   if path=='/api/profile':return self.json(200,{'user':user})if user else self.json(401,{'error':'请先登录'})
   if path=='/api/registration-options':return self.json(200,{'email':True,'phone':False,'preview':True})
+  if path.startswith('/data/api/'):
+   if not user:return self.json(401,{'detail':'unauthorized'})
+   if not user['capabilities']['benchmark']:return self.json(403,{'detail':'membership_upgrade_required'})
+   if path=='/data/api/auth/me':return self.json(200,{**user,'is_active':True,'must_reset_pwd':False})
+   if not user['capabilities']['reports']:return self.json(403,{'detail':'membership_upgrade_required'})
+   try:
+    data=preview_cases.read(path.removeprefix('/data/api/'),parts.query,ROOT)
+   except ValueError:
+    return self.json(400,{'detail':'invalid_archive_query'})
+   except FileNotFoundError:
+    return self.json(503,{'detail':'report_archive_unavailable'})
+   if data is not None:return self.json(200,data)
+   return self.json(503,{'detail':'evaluation_service_unavailable_in_preview'})
   if path.startswith('/scenes/api/'):
    allowed=user and user['capabilities']['scenarios']
    if path.endswith('/session'):return self.json(200,{'user':user if allowed else None,'generationEnabled':False})
@@ -131,7 +150,13 @@ class Handler(SimpleHTTPRequestHandler):
    match=re.match(r'^/reports/([a-z0-9-]+)(?:/|$)',path);catalog=json.loads((Path(ROOT)/'assets/report-previews.json').read_text());record=catalog.get(match[1])if match else None
    if not(user and record and (user['capabilities']['reports']or record.get('access')=='free')):return self.redirect('/preview.html?path='+quote(self.path,safe=''))
   if(path=='/scenes'or path.startswith('/scenes/'))and not path.startswith('/scenes/images/')and not(user and user['capabilities']['scenarios']):return self.redirect('/preview.html?product=scenes&path='+quote(self.path,safe=''))
-  if(path=='/data'or path.startswith('/data/'))and not(user and user['capabilities']['benchmark']):return self.redirect('/preview.html?product=platform')
+  if path=='/data' or path.startswith('/data/'):
+   # The sign-in shell needs its compiled JS, stylesheet and logo before login.
+   login_asset=path=='/data/beeeval-logo.png' or re.fullmatch(r'/data/assets/[\w.-]+\.(?:js|css)',path)
+   if path!='/data/login' and not login_asset and not(user and user['capabilities']['benchmark']):
+    return self.redirect('/preview.html?product=platform')
+   if not Path(path).suffix:
+    self.path='/data/index.html'
   return super().do_GET()
  def end_headers(self):
 

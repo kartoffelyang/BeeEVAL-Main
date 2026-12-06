@@ -35,6 +35,8 @@ try:
  assert request('/reports/whitepaper/',redirect=False)[0]==302
  assert request('/scenes/',redirect=False)[0]==302
  assert request('/scenes/api/scenes',redirect=False)[0]==403
+ assert request('/data/api/auth/login',{'username':email,'password':password})[0]==403
+ assert request('/data/api/cases/search')[0]==403
  assert request('/api/register',body)[0]==400
  assert request('/api/profile',{'username':'admin','display_name':'不能冒用'})[0]==409
  assert request('/api/profile',{'username':'member_updated','display_name':'新的昵称'})[0]==200
@@ -46,6 +48,21 @@ try:
  assert request('/api/session')[1]['user']is None
  assert request('/api/login',{'username':'member_updated','password':password})[0]==401
  assert request('/api/login',{'username':'member_updated','password':'NewPassword1234'})[0]==200
+ request('/api/logout',{})
+ assert request('/data/login?lang=ja',redirect=False)[0]==200
+ assert request('/data/api/auth/me')[0]==401
+ credentials={'username':'admin','password':'admin'}
+ assert request('/data/api/auth/login',{**credentials,'password':'incorrect'})[0]==401
+ assert request('/data/api/auth/login',credentials)[1]['user']['username']=='admin'
+ assert request('/api/session')[1]['user']['username']=='admin'
+ listing=request('/data/api/cases/search?case_id=2001&group_by_case=true')[1]
+ assert listing['total_cases']==1 and listing['data'][0]['case_definition_ja']
+ record=request('/data/api/video/all-results?result_id='+listing['data'][0]['id'])[1]['data'][0]
+ assert record['metadata']['response_quality_score']==5 and record['evaluation_scores'][0]['feedback_ja']
+ assert request('/data/test-cases',redirect=False)[0]==200
+ assert request('/data/api/auth/logout',{})[0]==200 and request('/api/session')[1]['user'] is None
+ assert request('/api/login',credentials)[0]==200 and request('/data/api/auth/me')[1]['username']=='admin'
+ assert request('/api/logout',{})[0]==200 and request('/data/api/cases/search')[0]==401
  print('PASS: verified signup, OTP secrecy/replay, privilege spoof blocked, free reports in all three languages, paid reports/scenes denied, profile edit, password rotation and session invalidation.')
 finally:
  app.terminate();app.wait(timeout=5)
