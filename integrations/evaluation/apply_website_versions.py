@@ -32,10 +32,11 @@ def patch(root):
              '        try:\n            return scope_connection(conn)\n'
              '        except Exception:\n            self._put_connection(conn, close=True)\n            raise\n\n'
              '    def _checkout_connection(self):')
-    edit('services/benchmark_snapshots.py', '            version = fingerprint()',
-         "            from api.services.website_versions import website_read\n"
-         "            if website_read.get():\n                scope['website_versions'] = 'exclude-v1'\n"
-         "            version = fingerprint()")
+    if "scope['model_visibility']" not in (root / 'services/benchmark_snapshots.py').read_text():
+        prior = "            from api.services.website_versions import website_read\n            if website_read.get():\n                scope['website_versions'] = 'exclude-v1'\n"
+        old = prior if prior in (root / 'services/benchmark_snapshots.py').read_text() else ''
+        edit('services/benchmark_snapshots.py', old + '            version = fingerprint()',
+             prior + "            from api.services.website_versions import shared_read\n            if shared_read.get():\n                scope['model_visibility'] = 'published'\n            version = fingerprint()")
     edit('services/benchmark_snapshots.py', '        def watch():', '        def watch():\n            from api.services.website_versions import website_read\n            website_read.set(True)')
     edit('services/benchmark_snapshots.py', "    ready_key = 'warm:' + version",
          "    from api.services.website_versions import website_read\n    ready_key = ('warm:website:' if website_read.get() else 'warm:') + version")
@@ -44,8 +45,12 @@ def patch(root):
     edit('routers/aggregation.py', '    _assert_brand_visible(brand_model, current_user)\n    ver_clause, ver_params = _build_version_filter("system_version", system_version)',
          '    _assert_brand_visible(brand_model, current_user)\n    from api.services.website_versions import check_vehicle_version\n'
          '    check_vehicle_version(brand_model, system_version)\n    ver_clause, ver_params = _build_version_filter("system_version", system_version)')
-    edit('services/read_performance.py', 'key = json.dumps([args, kwargs]',
-         'from api.services.website_versions import website_read\n            key = json.dumps([website_read.get(), args, kwargs]')
+    perf = root / 'services/read_performance.py'
+    if 'shared_read.get(), args, kwargs' not in perf.read_text():
+        old = 'from api.services.website_versions import website_read\n            ' if 'website_read.get(), args, kwargs' in perf.read_text() else ''
+        key = 'website_read.get(), ' if old else ''
+        edit('services/read_performance.py', old + 'key = json.dumps([' + key + 'args, kwargs]',
+             'from api.services.website_versions import shared_read, website_read\n            key = json.dumps([website_read.get(), shared_read.get(), args, kwargs]')
     edit('routers/aggregation.py', '    for planned in PLANNED_VEHICLES:',
          "    from api.services.website_versions import website_read\n"
          "    if website_read.get():\n"

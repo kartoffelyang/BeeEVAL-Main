@@ -12,8 +12,8 @@ get = lambda name, **kw: asyncio.run(getattr(aggregation, name)(current_user=adm
 inventory = lambda: aggregation.list_vehicles(current_user=admin)
 pair = lambda v: (v.brand_model, v.system_version)
 baseline = inventory()
-hidden = {pair(v) for v in baseline if v.eval_version == 'V1'}
-visible = {pair(v) for v in baseline if v.has_cache and v.eval_version != 'V1'}
+hidden = {pair(v) for v in baseline if v.eval_version == 'V1' or v.brand_model == '小米澎程N90'}
+visible = {pair(v) for v in baseline if v.has_cache and pair(v) not in hidden}
 assert hidden and visible
 sample = supabase.raw_sql("""SELECT vr.metadata->>'path' AS path FROM beeeval_benchmark_results vr
     JOIN beeeval_web.v1_versions h USING (brand_model, system_version)

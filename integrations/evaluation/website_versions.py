@@ -8,23 +8,29 @@ from starlette.concurrency import run_in_threadpool
 website_read = ContextVar('beeeval_website_read', default=False)
 
 
+shared_read = ContextVar("beeeval_shared_read", default=False)
+
+
 async def website_scope(request, call_next):
     path = request.url.path
     applies = path == '/api/public/benchmark-preview' or (
         request.headers.get('x-beeeval-website') == '1' and (
             request.method in ('GET', 'HEAD') or path in ('/api/aggregation/compare', '/api/video/stream/sign')))
     token = website_read.set(applies)
+    shared_token = shared_read.set(path.startswith(("/api/open/v1/", "/api/auth/mini-")))
     try:
         return await call_next(request)
     finally:
+        shared_read.reset(shared_token)
         website_read.reset(token)
 
 
 def scope_connection(conn):
     # SET LOCAL disappears on commit/rollback, including before pool reuse.
-    if website_read.get():
+    if website_read.get() or shared_read.get():
         with conn.cursor() as cursor:
-            cursor.execute('SET LOCAL search_path = pg_catalog, beeeval_web, public')
+            cursor.execute('SET LOCAL search_path = pg_catalog, beeeval_web, public' if website_read.get()
+                           else 'SET LOCAL search_path = pg_catalog, beeeval_shared_read, public')
     return conn
 
 
