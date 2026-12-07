@@ -33,14 +33,14 @@ def build_desktop_research(root, dist):
     intro = label('实车评测', 'Vehicle test', '実車評価')
     score = label('综合评分', 'Overall score', '総合スコア')
     completion = label('任务完成率', 'Task completion', 'タスク完了率')
-    link = label('查看评测依据', 'Explore the findings', '評価結果を読む')
+    link = label('进入 BeeEVAL 数据库', 'Open BeeEVAL Database', 'BeeEVAL データベースを開く')
     scope = label('13 款量产车型对标', '13 production vehicles compared', '量産車13車種を比較')
     title = label(*featured['name']) if featured else ''
     hero = f'''<article class="desktop-feature">
       <div class="feature-photo"><img src="/assets/research/{escape(featured['cover']) if featured else ''}" width="1200" height="480" alt="{escape(featured['name'][1]) if featured else ''}" fetchpriority="high"></div>
       <div class="feature-content"><div class="feature-heading"><div class="feature-type">{intro}</div><h2>{title}</h2></div>
       <dl class="feature-metrics"><div><dt>{score}</dt><dd>3.65 <small>/ 5</small></dd></div><div><dt>{completion}</dt><dd>80.8<small>%</small></dd></div></dl>
-      <div class="feature-foot"><span>{scope}</span><a data-report-link="zeekr9x" href="/preview.html?report=zeekr9x">{link} ↗</a></div></div></article>'''
+      <div class="feature-foot"><span>{scope}</span><a href="/data/">{link} ↗</a></div></div></article>'''
     insert(dist/'index.html', '<!-- desktop:feature -->', hero if featured else '')
 
     cards = {}

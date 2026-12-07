@@ -13,6 +13,7 @@ def check_page_width(page):
 def check_home(page):
     assert page.locator(".desktop-feature").is_visible()
     assert not page.locator(".capability-art").is_visible()
+    assert page.locator(".desktop-feature .feature-foot a").get_attribute("href") == "/data/"
     title = page.locator(".hero-copy h1")
     # Measure the text, since an inline-block alone still has one box when its words wrap.
     lines = title.locator(":scope > span").evaluate_all(
