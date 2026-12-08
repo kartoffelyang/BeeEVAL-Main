@@ -20,6 +20,11 @@ try:
     params = {"case_id": "1002"}
     for side, record in zip("ab", records):
         params.update({f"{key}_{side}": value for key, value in record.items()})
+    comparison = video.get_pk_cases(brand_models=','.join(record['brand_model'] for record in records[:2]),
+                                    limit=50, current_user=member)
+    assert comparison['total'] and comparison['data']
+    acceptance = aggregation.get_vehicle_acceptance_completion(**records[0], current_user=member)
+    assert acceptance['overall'] and acceptance['by_domain']
     pair = video.get_pk_detail(**params, current_user=member)
     for side, record in zip("ab", records):
         row = pair[side]

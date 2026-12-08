@@ -34,7 +34,7 @@ def build_desktop_research(root, dist):
     score = label('综合评分', 'Overall score', '総合スコア')
     completion = label('任务完成率', 'Task completion', 'タスク完了率')
     link = label('进入 BeeEVAL 数据库', 'Open BeeEVAL Database', 'BeeEVAL データベースを開く')
-    scope = label('13 款量产车型对标', '13 production vehicles compared', '量産車13車種を比較')
+    scope = label('12 款量产车型对标', '12 production vehicles compared', '量産車12車種を比較')
     title = label(*featured['name']) if featured else ''
     hero = f'''<article class="desktop-feature">
       <div class="feature-photo"><img src="/assets/research/{escape(featured['cover']) if featured else ''}" width="1200" height="480" alt="{escape(featured['name'][1]) if featured else ''}" fetchpriority="high"></div>

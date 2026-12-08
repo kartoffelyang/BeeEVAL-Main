@@ -1,0 +1,6 @@
+--- a/api/routers/aggregation.py
++++ b/api/routers/aggregation.py
+@@ -1160,2 +1160,3 @@
+     from api.services.acceptance_stats import build_acceptance_stats
++    from api.services.case_bank import read_effective_tags
+ 

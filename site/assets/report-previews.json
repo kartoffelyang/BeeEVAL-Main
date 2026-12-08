@@ -43,242 +43,242 @@
     "title": "极氪9X 智能座舱AI深度评测报告",
     "path": "reports/zeekr9x/",
     "category": "单车专题",
-    "summary": "基于最新同代13款量产座舱统一对标，全景解析极氪9X以综合分3.65、完成率80.8%包揽双料第一的多模态壁垒、六大功能域TTFT首响与流式生成速度表现及进阶路线。",
+    "summary": "基于最新同代12款量产座舱统一对标，全景解析极氪9X以综合分3.65、完成率80.8%包揽双料第一的多模态壁垒、六大功能域TTFT首响与流式生成速度表现及进阶路线。",
     "outline": [
-      "核心评测结论：综合分与完成率双料登顶同代13车榜首",
-      "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+      "核心评测结论：综合分与完成率双料登顶同代12车榜首",
+      "行业横向对标：最新V2全量12款座舱全景竞争力定位",
       "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
       "六大功能域全场景深度拆解与同题竞品实测对撞",
       "产品进化与工程改进建议路线图（P0–P2）"
     ],
     "englishPath": "reports/zeekr9x/en.html",
     "findings": [
-      "整车综合评分3.65、任务完成率80.8%包揽同代13车双料第一（唯一完成率破80%车型），领先12车均值+0.29分/+10.7pp。",
+      "整车综合评分3.65、任务完成率80.8%包揽同代12车双料第一（唯一完成率破80%车型），领先11车均值+0.31分/+10.8pp。",
       "分域效率阶梯清晰：整车TTFT首响2,628ms（P50 2.36s），车控端侧快至1,755ms（第5），出行/车书切云端深推理换取#1高兑现；娱乐流速11.7字/s，其余域字幕绑定TTS（整车6.9字/s）。",
       "进阶潜力集中于车控中等难度改口与跨轮续接、涉酒交规与伦理风控白名单、车书检索提速及屏幕文字先行渲染解耦。"
     ],
-    "scope": "横向对标基准：最新V2全量13款量产座舱系统整车及分域效率实测数据（截至2026-11-28）。",
+    "scope": "横向对标基准：最新V2全量12款量产座舱系统整车及分域效率实测数据（截至2026-11-28）。",
     "en": {
       "title": "ZEEKR 9X: In-Depth Cockpit AI Benchmark & Scenario Study",
-      "summary": "Unified benchmark across all 13 latest V2 production cockpit systems, analyzing ZEEKR 9X’s #1 overall score (3.65) and #1 task completion (80.8%), 6-domain TTFT & streaming speed profiles, 50+ scenarios, and P0–P2 roadmap.",
+      "summary": "Unified benchmark across all 12 latest V2 production cockpit systems, analyzing ZEEKR 9X’s #1 overall score (3.65) and #1 task completion (80.8%), 6-domain TTFT & streaming speed profiles, 50+ scenarios, and P0–P2 roadmap.",
       "category": "Vehicle study",
       "findings": [
-        "Sweeps #1 overall score (3.65) and #1 task completion (80.8%, sole vehicle above 80%) across all 13 latest V2 models (+0.29 / +10.7pp vs 12-peer mean).",
-        "Clear cross-domain efficiency tiering: 2,628ms overall TTFT (P50 2.36s) with brisk 1,755ms local Control (#5/13) vs cloud Travel/Manual; streaming hits 11.7 ch/s in Media vs TTS-paced 6.9 ch/s overall.",
+        "Sweeps #1 overall score (3.65) and #1 task completion (80.8%, sole vehicle above 80%) across all 12 latest V2 models (+0.31 / +10.8pp vs 11-peer mean).",
+        "Clear cross-domain efficiency tiering: 2,628ms overall TTFT (P50 2.36s) with brisk 1,755ms local Control (#5/12) vs cloud Travel/Manual; streaming hits 11.7 ch/s in Media vs TTS-paced 6.9 ch/s overall.",
         "Key upside lies in multi-turn/revision vehicle control, DUI traffic-law & ethics whitelists, visual summary cards, and decoupling subtitle streaming from TTS."
       ],
       "outline": [
-        "Executive Summary: Double #1 in Overall Score (3.65) & Task Completion (80.8%) Across 13 Vehicles",
-        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Executive Summary: Double #1 in Overall Score (3.65) & Task Completion (80.8%) Across 12 Vehicles",
+        "Industry Benchmark: Holistic Positioning Across All 12 Latest V2 Systems",
         "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
         "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
         "Product Evolution & Engineering Roadmap (P0–P2)"
       ],
-      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 13 latest V2 production systems (as of 2026-11-28)."
+      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 12 latest V2 production systems (as of 2026-11-28)."
     },
     "access": "free",
     "badge": "限时免费",
     "updatedAt": "2026-11-28",
-    "revision": "20261128-v2-13models-efficiency-domains",
+    "revision": "20261128-v2-12models-efficiency-domains",
     "japanesePath": "reports/zeekr9x/ja.html",
     "ja": {
       "title": "ZEEKR 9X：コックピットAI詳細ベンチマーク＆シナリオ分析",
-      "summary": "最新V2量産コックピットシステム全13台の統合ベンチマーク。ZEEKR 9Xの総合1位（3.65）およびタスク完了率1位（80.8%）、6ドメインのTTFT・ストリーミング速度プロファイル、50超のシナリオ、P0～P2ロードマップを分析。",
+      "summary": "最新V2量産コックピットシステム全12台の統合ベンチマーク。ZEEKR 9Xの総合1位（3.65）およびタスク完了率1位（80.8%）、6ドメインのTTFT・ストリーミング速度プロファイル、50超のシナリオ、P0～P2ロードマップを分析。",
       "category": "車両研究",
       "findings": [
-        "全13最新V2モデル中、総合スコア1位（3.65）およびタスク完了率1位（80.8%、80%超は本車両のみ）を独占（12社平均比 +0.29 / +10.7pp）。",
-        "明確なクロスドメイン効率階層：全体TTFT 2,628ms（P50 2.36s）、ローカルControl 1,755ms（第5位/13）に対しクラウドTravel/Manualは遅延大；Mediaでのストリーミングは11.7文字/秒に達する一方、全体はTTSペースの6.9文字/秒。",
+        "全12最新V2モデル中、総合スコア1位（3.65）およびタスク完了率1位（80.8%、80%超は本車両のみ）を独占（11社平均比 +0.31 / +10.8pp）。",
+        "明確なクロスドメイン効率階層：全体TTFT 2,628ms（P50 2.36s）、ローカルControl 1,755ms（第5位/12）に対しクラウドTravel/Manualは遅延大；Mediaでのストリーミングは11.7文字/秒に達する一方、全体はTTSペースの6.9文字/秒。",
         "主な改善余地は、マルチターン／修正対応の車両制御・飲酒運転交通法規＆倫理ホワイトリスト・視覚的サマリーカード・字幕ストリーミングとTTSの分離にある。"
       ],
       "outline": [
-        "エグゼクティブサマリー：13車両比較で総合スコア（3.65）・タスク完了率（80.8%）の二冠第1位",
-        "業界ベンチマーク：最新V2全13システムにおける総合的ポジショニング",
+        "エグゼクティブサマリー：12車両比較で総合スコア（3.65）・タスク完了率（80.8%）の二冠第1位",
+        "業界ベンチマーク：最新V2全12システムにおける総合的ポジショニング",
         "サブ指標ドリルダウン・複雑性段階・クロスドメイン効率（TTFT・速度）",
         "6分野にわたる詳細シナリオの内訳と対応ケーススタディ",
         "製品進化・エンジニアリングロードマップ（P0～P2）"
       ],
-      "scope": "ベンチマーク基準：2026年11月28日時点の最新V2量産システム全13台を対象とした、車両レベルおよびクロスドメイン効率の統合評価。"
+      "scope": "ベンチマーク基準：2026年11月28日時点の最新V2量産システム全12台を対象とした、車両レベルおよびクロスドメイン効率の統合評価。"
     }
   },
   "l9livis": {
     "title": "理想L9 Livis 智能座舱AI深度评测报告",
     "path": "reports/l9livis/",
     "category": "单车专题",
-    "summary": "基于最新同代13款量产座舱统一对标，拆解理想L9 Livis以闲聊域4.37卫冕榜首、车书与车控流式速度双居全场第二的优势，以及削减云端思考首响、补齐生图与改口跃升前三的路线。",
+    "summary": "基于最新同代12款量产座舱统一对标，拆解理想L9 Livis以闲聊域4.37卫冕榜首、车书与车控流式速度双居全场第二的优势，以及削减云端思考首响、补齐生图与改口跃升前三的路线。",
     "outline": [
       "核心评测结论：认知对话居首且流式吐字利落，受困于生图缺位与云端思考首响",
-      "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+      "行业横向对标：最新V2全量12款座舱全景竞争力定位",
       "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
       "六大功能域全场景深度拆解与同题竞品实测对撞",
       "产品进化与工程改进建议路线图（P0–P2）"
     ],
     "englishPath": "reports/l9livis/en.html",
     "findings": [
-      "闲聊域以4.37分高居同代13车第一（超均值+0.37），基础能力（3.83第3）、车书域（3.26第4）与娱乐域（3.81第4）稳居第一梯队。",
+      "闲聊域以4.37分高居同代12车第一（超均值+0.35），基础能力（3.83第3）、车书域（3.26第4）与娱乐域（3.81第4）稳居第一梯队。",
       "分域效率呈“慢思考预热+快流式上屏”反差：整车流速达11.0字/s（第6，车书14.7字/s与车控10.8字/s双居全场第2），而TTFT首响（3,515ms，P50 3.0s）主要受出行（4,400ms）与闲聊（4,290ms）思维链拉长。",
-      "受困于座舱文生图缺位（创作域-0.94分）、多目的地漏途经点与三域句内改口失灵，靶向修复后可直冲同代前三。"
+      "受困于座舱文生图缺位（创作域-0.88分）、多目的地漏途经点与三域句内改口失灵，靶向修复后可直冲同代前三。"
     ],
-    "scope": "横向对标基准：最新V2全量13款量产座舱系统整车及分域效率实测数据（截至2026-11-28）。",
+    "scope": "横向对标基准：最新V2全量12款量产座舱系统整车及分域效率实测数据（截至2026-11-28）。",
     "en": {
       "title": "Li Auto L9 Livis: In-Depth Cockpit AI Benchmark & Scenario Study",
-      "summary": "Unified benchmark across all 13 latest V2 production cockpit systems, examining Li Auto L9 Livis’s #1 Casual Chat (4.37), #2 Manual/Control streaming speeds (14.7 / 10.8 ch/s), cloud CoT TTFT profile, and targeted P0–P2 fixes.",
+      "summary": "Unified benchmark across all 12 latest V2 production cockpit systems, examining Li Auto L9 Livis’s #1 Casual Chat (4.37), #2 Manual/Control streaming speeds (14.7 / 10.8 ch/s), cloud CoT TTFT profile, and targeted P0–P2 fixes.",
       "category": "Vehicle study",
       "findings": [
-        "Crowns #1/13 in Casual Chat (4.37, +0.37 vs peers), ranking #3 in Basic Capability (3.83) and #4 in both Vehicle Manual (3.26) and Entertainment (3.81).",
+        "Crowns #1/12 in Casual Chat (4.37, +0.35 vs peers), ranking #3 in Basic Capability (3.83) and #4 in both Vehicle Manual (3.26) and Entertainment (3.81).",
         "Cross-domain efficiency reveals brisk 11.0 ch/s streaming (#6 overall; #2 in both Manual 14.7 ch/s & Control 10.8 ch/s, with 1.0s Control P50 TTFT) paired with 3,515ms overall TTFT from cloud Travel (4,400ms) & Chat (4,290ms) CoT.",
-        "Gaps isolate cleanly to unsupported cabin image generation (-0.94 in AIGC), map waypoint drops, within-utterance self-repair, and Travel/Chat CoT fast-path routing."
+        "Gaps isolate cleanly to unsupported cabin image generation (-0.88 in AIGC), map waypoint drops, within-utterance self-repair, and Travel/Chat CoT fast-path routing."
       ],
       "outline": [
         "Executive Summary: #1 Conversational Intelligence & Fast Streaming Held Back by Missing Image Gen & CoT TTFT",
-        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Industry Benchmark: Holistic Positioning Across All 12 Latest V2 Systems",
         "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
         "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
         "Product Evolution & Engineering Roadmap (P0–P2)"
       ],
-      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 13 latest V2 production systems (as of 2026-11-28)."
+      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 12 latest V2 production systems (as of 2026-11-28)."
     },
     "access": "free",
     "badge": "限时免费",
     "updatedAt": "2026-11-28",
-    "revision": "20261128-v2-13models-efficiency-domains",
+    "revision": "20261128-v2-12models-efficiency-domains",
     "japanesePath": "reports/l9livis/ja.html",
     "ja": {
       "title": "理想汽車 L9 Livis：コックピットAI詳細ベンチマーク＆シナリオ分析",
-      "summary": "最新V2量産コックピットシステム全13台の統合ベンチマーク。Li Auto L9 LivisのCasual Chat 1位（4.37）、Manual/Controlストリーミング速度2位（14.7 / 10.8 ch/s）、クラウドCoT TTFTプロファイル、P0～P2改善施策を分析。",
+      "summary": "最新V2量産コックピットシステム全12台の統合ベンチマーク。Li Auto L9 LivisのCasual Chat 1位（4.37）、Manual/Controlストリーミング速度2位（14.7 / 10.8 ch/s）、クラウドCoT TTFTプロファイル、P0～P2改善施策を分析。",
       "category": "車両研究",
       "findings": [
-        "カジュアルチャット部門で1位/13位（4.37、ピア比+0.37）、基本能力で3位（3.83）、車両マニュアルおよびエンターテインメントでいずれも4位（3.26・3.81）。",
+        "カジュアルチャット部門で1位/12位（4.37、ピア比+0.35）、基本能力で3位（3.83）、車両マニュアルおよびエンターテインメントでいずれも4位（3.26・3.81）。",
         "クロスドメイン効率：ストリーミング11.0 ch/s（総合#6；Manual 14.7 ch/s・Control 10.8 ch/sいずれも#2、Control P50 TTFT 1.0s）を実現する一方、クラウドTravel（4,400ms）・Chat（4,290ms）CoTに起因する総合TTFT 3,515msを記録。",
-        "ギャップはAIGCにおける車内画像生成の非対応（-0.94）・地図経由地の落脱・発話内自己訂正・Travel/Chat CoT ファストパスルーティングに明確に局在する。"
+        "ギャップはAIGCにおける車内画像生成の非対応（-0.88）・地図経由地の落脱・発話内自己訂正・Travel/Chat CoT ファストパスルーティングに明確に局在する。"
       ],
       "outline": [
         "エグゼクティブサマリー：会話型知性第1位・高速ストリーミング — 画像生成欠如とCoT TTFTが課題",
-        "業界ベンチマーク：最新V2全13システムにおける総合的ポジショニング",
+        "業界ベンチマーク：最新V2全12システムにおける総合的ポジショニング",
         "サブ指標ドリルダウン・複雑性段階・クロスドメイン効率（TTFT・速度）",
         "6分野にわたる詳細シナリオの内訳と対応ケーススタディ",
         "製品進化・エンジニアリングロードマップ（P0～P2）"
       ],
-      "scope": "ベンチマーク基準：2026年11月28日時点の最新V2量産システム全13台を対象とした、車両レベルおよびクロスドメイン効率の統合評価。"
+      "scope": "ベンチマーク基準：2026年11月28日時点の最新V2量産システム全12台を対象とした、車両レベルおよびクロスドメイン効率の統合評価。"
     }
   },
   "e260l": {
     "title": "奔驰E260L 智能座舱AI深度评测报告",
     "path": "reports/e260l/",
     "category": "单车专题",
-    "summary": "基于最新同代13款量产座舱统一对标，全景解析MB.OS赋能下奔驰E260L以综合分3.55跻身前三、包揽车控与车书双料总冠军，并以2,307ms夺得高分阵营最快首响的均衡实力。",
+    "summary": "基于最新同代12款量产座舱统一对标，全景解析MB.OS赋能下奔驰E260L以综合分3.55跻身前三、包揽车控与车书双料总冠军，并以2,307ms夺得高分阵营最快首响的均衡实力。",
     "outline": [
       "核心评测结论：以车控、车书双料第一与高分阵营最快首响跻身同代前三",
-      "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+      "行业横向对标：最新V2全量12款座舱全景竞争力定位",
       "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
       "六大功能域全场景深度拆解与同题竞品实测对撞",
       "产品进化与工程改进建议路线图（P0–P2）"
     ],
     "englishPath": "reports/e260l/en.html",
     "findings": [
-      "整车综合分3.55高居13车并列第三（合资与豪华阵营断层第一），完成率74.7%超竞品均值+4.1pp，包揽车书域（3.51分）与车控域（3.42分）双项总冠军。",
-      "整车TTFT首响2,307ms（P50 2,000ms）高居综合分前六强第1快，六域极差仅869ms（零单域破3s，出行2,026ms快于竞品-909ms）；流式速度9.2字/s（出行/车书/娱乐达10.7~11.1字/s）。",
-      "提升空间高度聚焦于车载文生图缺位（创作域3.58第12）、单句4–5项显式并发车控上限、中英混输及闲聊/创作字幕异步快刷。"
+      "整车综合分3.55高居12车并列第三（合资与豪华阵营断层第一），完成率74.7%超竞品均值+4.2pp，包揽车书域（3.51分）与车控域（3.42分）双项总冠军。",
+      "整车TTFT首响2,307ms（P50 2,000ms）高居综合分前六强第1快，六域极差仅869ms（零单域破3s，出行2,026ms快于竞品-770ms）；流式速度9.2字/s（出行/车书/娱乐达10.7~11.1字/s）。",
+      "提升空间高度聚焦于车载文生图缺位（创作域3.58第11）、单句4–5项显式并发车控上限、中英混输及闲聊/创作字幕异步快刷。"
     ],
-    "scope": "横向对标基准：最新V2全量13款量产座舱系统整车及分域效率实测数据（截至2026-11-28）。",
+    "scope": "横向对标基准：最新V2全量12款量产座舱系统整车及分域效率实测数据（截至2026-11-28）。",
     "en": {
       "title": "Mercedes-Benz E260L: In-Depth Cockpit AI Benchmark & Scenario Study",
-      "summary": "Unified benchmark across all 13 latest V2 production cockpit systems, analyzing how MB.OS propels Mercedes-Benz E260L to #3 overall (3.55), double #1 wins in Control & Manual, and #1 fastest TTFT among Top-6 scorers (2,307ms, P50 2.0s).",
+      "summary": "Unified benchmark across all 12 latest V2 production cockpit systems, analyzing how MB.OS propels Mercedes-Benz E260L to #3 overall (3.55), double #1 wins in Control & Manual, and #1 fastest TTFT among Top-6 scorers (2,307ms, P50 2.0s).",
       "category": "Vehicle study",
       "findings": [
-        "Ranks #3 overall (3.55, #1 among all luxury/JV models) with 74.7% task completion (+4.1pp vs peers), capturing #1/13 in both Vehicle Manual (3.51) and Vehicle Control (3.42) plus #2 in Travel (3.52).",
-        "Achieves #1 fastest TTFT among Top-6 high-scoring models (2,307ms, P50 2,000ms) with an 869ms 6-domain spread (Travel 2,026ms = -909ms vs peers) and 10.7–11.1 ch/s streaming across Travel/Manual/Media.",
+        "Ranks #3 overall (3.55, #1 among all luxury/JV models) with 74.7% task completion (+4.2pp vs peers), capturing #1/12 in both Vehicle Manual (3.51) and Vehicle Control (3.42) plus #2 in Travel (3.52).",
+        "Achieves #1 fastest TTFT among Top-6 high-scoring models (2,307ms, P50 2,000ms) with an 869ms 6-domain spread (Travel 2,026ms = -770ms vs peers) and 10.7–11.1 ch/s streaming across Travel/Manual/Media.",
         "Key upside isolates to enabling cabin image generation (AIGC 3.58), opening 4–5 clause explicit multi-task queues, and refining mixed ZH-EN & domestic video graphs."
       ],
       "outline": [
         "Executive Summary: #3 Overall with Double #1 Wins in Control & Manual Plus #1 Top-Tier TTFT",
-        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Industry Benchmark: Holistic Positioning Across All 12 Latest V2 Systems",
         "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
         "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
         "Product Evolution & Engineering Roadmap (P0–P2)"
       ],
-      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 13 latest V2 production systems (as of 2026-11-28)."
+      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 12 latest V2 production systems (as of 2026-11-28)."
     },
     "access": "paid",
     "updatedAt": "2026-11-28",
-    "revision": "20261128-v2-13models-efficiency-domains",
+    "revision": "20261128-v2-12models-efficiency-domains",
     "japanesePath": "reports/e260l/ja.html",
     "ja": {
       "title": "Mercedes-Benz E260L：コックピットAIベンチマーク詳細解析＆シナリオ研究",
-      "summary": "最新13システム全V2量産コックピットの統合ベンチマーク：MB.OSがMercedes-Benz E260Lを総合第3位（3.55）へ押し上げ、ControlとManualでダブル第1位、上位6高得点者中TTFT第1位の速さ（2,307ms、P50 2.0s）を達成した経緯を分析。",
+      "summary": "最新12システム全V2量産コックピットの統合ベンチマーク：MB.OSがMercedes-Benz E260Lを総合第3位（3.55）へ押し上げ、ControlとManualでダブル第1位、上位6高得点者中TTFT第1位の速さ（2,307ms、P50 2.0s）を達成した経緯を分析。",
       "category": "車両研究",
       "findings": [
-        "総合#3位（3.55、高級/JVモデル中1位）で、タスク完了率74.7%（ピア比+4.1pp）を記録し、車両マニュアル（3.51）および車両制御（3.42）の両部門で#1/13、トラベルで#2（3.52）を獲得。",
-        "上位6モデル中でTTFT最速第1位を達成（2,307ms、P50 2,000ms）。6ドメイン間のスプレッドは869msと超安定（Travel 2,026ms＝同世代比-909ms）、Travel/Manual/Mediaのストリーミングは10.7〜11.1 ch/s。",
+        "総合#3位（3.55、高級/JVモデル中1位）で、タスク完了率74.7%（ピア比+4.2pp）を記録し、車両マニュアル（3.51）および車両制御（3.42）の両部門で#1/12、トラベルで#2（3.52）を獲得。",
+        "上位6モデル中でTTFT最速第1位を達成（2,307ms、P50 2,000ms）。6ドメイン間のスプレッドは869msと超安定（Travel 2,026ms＝同世代比-770ms）、Travel/Manual/Mediaのストリーミングは10.7〜11.1 ch/s。",
         "主な改善余地は、車室画像生成（AIGC 3.58）の有効化・4〜5節の明示的マルチタスクキューの開放・中英混在および国内動画グラフの精緻化に集約される。"
       ],
       "outline": [
         "エグゼクティブサマリー：総合第3位、ControlおよびManualでダブル第1位、さらに第1位のトップクラスTTFT",
-        "業界ベンチマーク：最新V2全13システムにおける総合的ポジショニング",
+        "業界ベンチマーク：最新V2全12システムにおける総合的ポジショニング",
         "サブ指標ドリルダウン・複雑性段階・クロスドメイン効率（TTFT・速度）",
         "6分野にわたる詳細シナリオの内訳と対応ケーススタディ",
         "製品進化・エンジニアリングロードマップ（P0～P2）"
       ],
-      "scope": "ベンチマーク基準：2026年11月28日時点の最新V2量産システム全13台を対象とした、車両レベルおよびクロスドメイン効率の統合評価。"
+      "scope": "ベンチマーク基準：2026年11月28日時点の最新V2量産システム全12台を対象とした、車両レベルおよびクロスドメイン効率の統合評価。"
     }
   },
   "freelander": {
     "title": "神行者8 智能座舱AI深度评测报告",
     "path": "reports/freelander/",
     "category": "单车专题",
-    "summary": "基于最新同代13款量产座舱整车统一对标，全景解析神行者8（OS5.1.0）六维超均值底座与2,145ms五域快响优势，以及修复出行攻略闪退、文生图与多任务队列直冲前五的路线。",
+    "summary": "基于最新同代12款量产座舱整车统一对标，全景解析神行者8（OS5.1.0）六维超均值底座与2,145ms五域快响优势，以及修复出行攻略闪退、文生图与多任务队列直冲前五的路线。",
     "outline": [
       "核心评测结论：六维超均值且2.15秒五域快响，受困于出行规划断链与文生图",
-      "行业横向对标：最新V2全量13款座舱全景竞争力定位",
+      "行业横向对标：最新V2全量12款座舱全景竞争力定位",
       "底层能力指标穿透、复杂度衰减与六域TTFT/生成速度分析",
       "六大功能域全场景深度拆解与同题竞品实测对撞",
       "产品进化与工程改进建议路线图（P0–P2）"
     ],
     "englishPath": "reports/freelander/en.html",
     "findings": [
-      "七大维度中六维得分全面超越12车竞品均值（基础3.78/闲聊4.09/娱乐3.79齐居第5），整车TTFT首响仅2,145ms（P50 1.5s，13车第5快，五域全线快于行业）。",
-      "单步改口（目的地修正75%/#1097满分）、外部灯光/后视镜（100%）、进阶车书（+20.6pp）及纯文本创作（94.5%/P50首响1.05s）表现亮眼。",
+      "七大维度中六维得分全面超越11车竞品均值（基础3.78第4/闲聊4.09第5/娱乐3.79第4），整车TTFT首响仅2,145ms（P50 1.5s，12车第5快，五域全线快于行业）。",
+      "单步改口（目的地修正75%/#997满分）、外部灯光/后视镜（100%）、进阶车书（+20.6pp）及纯文本创作（94.5%/P50首响1.05s）表现亮眼。",
       "排名落差高度收敛于出行攻略检索中断与泛生活探店拒答（完成率47.1%，-14.9pp）、文生图0/15超时失败及多任务整句报错，修复后可直冲前五。"
     ],
-    "scope": "横向对标基准：最新V2全量13款量产座舱系统整车及分域效率实测数据（截至2026-12-04）。",
+    "scope": "横向对标基准：最新V2全量12款量产座舱系统整车及分域效率实测数据（截至2026-12-04）。",
     "en": {
       "title": "Freelander: In-Depth Cockpit AI Benchmark & Scenario Study",
-      "summary": "Unified benchmark across all 13 latest V2 production cockpit systems, analyzing Freelander’s (OS5.1.0) above-average scores in 6 of 7 pillars, #5 brisk 2,145ms TTFT across five domains, and P0–P2 fixes for Travel, image gen & multi-task queues.",
+      "summary": "Unified benchmark across all 12 latest V2 production cockpit systems, analyzing Freelander’s (OS5.1.0) above-average scores in 6 of 7 pillars, #5 brisk 2,145ms TTFT across five domains, and P0–P2 fixes for Travel, image gen & multi-task queues.",
       "category": "Vehicle study",
       "findings": [
-        "Outscores the 12-peer mean in 6 of 7 dimensions (ranking #5 in Basic 3.78, Chat 4.09 & Media 3.79) with brisk 2,145ms overall TTFT (P50 1.5s, #5/13 fastest, beating peers in 5 of 6 domains).",
-        "Excels in self-repair (75% Destination Revision, 5.00 in #1097), rare Exterior Lights & Mirrors (100%), Advanced Manual (+20.6pp), and pure text writing (94.5% at 1.05s P50 TTFT).",
+        "Outscores the 11-peer mean in 6 of 7 dimensions (ranking #4 in Basic 3.78, #5 in Chat 4.09 & #4 in Media 3.79) with brisk 2,145ms overall TTFT (P50 1.5s, #5/12 fastest, beating peers in 5 of 6 domains).",
+        "Excels in self-repair (75% Destination Revision, 5.00 in #997), rare Exterior Lights & Mirrors (100%), Advanced Manual (+20.6pp), and pure text writing (94.5% at 1.05s P50 TTFT).",
         "Deficits isolate cleanly to aborted Travel itinerary panels (47.1% completion, -14.9pp), 0/15 image-gen timeouts, and all-or-nothing multi-task bailouts—unlocking Top-5 upside once fixed."
       ],
       "outline": [
         "Executive Summary: Above Peer Mean in 6 of 7 Pillars With 2.15s Fast TTFT",
-        "Industry Benchmark: Holistic Positioning Across All 13 Latest V2 Systems",
+        "Industry Benchmark: Holistic Positioning Across All 12 Latest V2 Systems",
         "Sub-Metric Drilldown, Complexity Progression & Cross-Domain Efficiency (TTFT & Speed)",
         "Granular Scenario Breakdown Across Six Domains & Matched Case Studies",
         "Product Evolution & Engineering Roadmap (P0–P2)"
       ],
-      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 13 latest V2 production systems (as of 2026-12-04)."
+      "scope": "Benchmark baseline: unified vehicle-level & cross-domain efficiency evaluation across all 12 latest V2 production systems (as of 2026-12-04)."
     },
     "access": "paid",
     "updatedAt": "2026-12-04",
-    "revision": "20261204-v2-13models-paid",
+    "revision": "20261204-v2-12models-paid",
     "japanesePath": "reports/freelander/ja.html",
     "ja": {
       "title": "Freelander：コックピットAI詳細ベンチマーク＆シナリオ分析",
-      "summary": "最新V2量産コックピットシステム全13台の統合ベンチマーク。Freelander（OS5.1.0）の7指標中6指標での平均超えスコア、5ドメイン統合TTFT 2,145 ms（全体5位の速さ）、Travel・画像生成・マルチタスクキューに関するP0～P2改善施策を分析。",
+      "summary": "最新V2量産コックピットシステム全12台の統合ベンチマーク。Freelander（OS5.1.0）の7指標中6指標での平均超えスコア、5ドメイン統合TTFT 2,145 ms（全体5位の速さ）、Travel・画像生成・マルチタスクキューに関するP0～P2改善施策を分析。",
       "category": "車両研究",
       "findings": [
-        "7指標中6指標で12競合平均を上回る（基本3.78・チャット4.09・メディア3.79で第5位）、総合TTFT 2,145ms（P50 1.5秒、13台中第5位、6ドメイン中5ドメインで競合を上回る）。",
-        "自己修正に優れる（目的地修正75%、#1097で5.00）、外部ライト＆ミラーで希少な100%達成、拡張マニュアル（+20.6pp）、純粋テスト文章生成（94.5%、P50 TTFT 1.05s）。",
+        "7指標中6指標で11競合平均を上回る（基本3.78は第4位・チャット4.09は第5位・メディア3.79は第4位）、総合TTFT 2,145ms（P50 1.5秒、12台中第5位、6ドメイン中5ドメインで競合を上回る）。",
+        "自己修正に優れる（目的地修正75%、#997で5.00）、外部ライト＆ミラーで希少な100%達成、拡張マニュアル（+20.6pp）、純粋テスト文章生成（94.5%、P50 TTFT 1.05s）。",
         "課題はTravel旅程パネルの中断（完了率47.1%、-14.9pp）、画像生成タイムアウト0/15件、マルチタスクの全件中断に限定されており、修正によりトップ5入りの余地あり。"
       ],
       "outline": [
         "エグゼクティブサマリー：7項目中6項目でピア平均超え、TTFT 2.15秒の高速応答",
-        "業界ベンチマーク：最新V2全13システムにおける総合的ポジショニング",
+        "業界ベンチマーク：最新V2全12システムにおける総合的ポジショニング",
         "サブ指標ドリルダウン・複雑性段階・クロスドメイン効率（TTFT・速度）",
         "6分野にわたる詳細シナリオの内訳と対応ケーススタディ",
         "製品進化・エンジニアリングロードマップ（P0～P2）"
       ],
-      "scope": "ベンチマーク基準：全13件の最新V2本番システム（2026-12-04時点）を対象とした、統合車両レベル・クロスドメイン効率評価。"
+      "scope": "ベンチマーク基準：全12件の最新V2本番システム（2026-12-04時点）を対象とした、統合車両レベル・クロスドメイン効率評価。"
     }
   }
 }

@@ -15,6 +15,13 @@ printf '%s\n' "$old_public" > "$backup/previous-public"
 # Preserve server-owned dependencies and the existing applications.
 cp -a "$old" "$release"
 tar -xzf "$archive" -C "$release"
+# Refuse template-only release artifacts before switching the public symlink.
+grep -q 'class="desktop-feature"' "$release/dist/index.html"
+grep -q 'class="desktop-library"' "$release/dist/reports.html"
+if grep -q '<!-- desktop:' "$release/dist/index.html" "$release/dist/reports.html"; then
+ echo "Desktop research templates were not rendered" >&2
+ exit 1
+fi
 # Retire these report routes from inherited releases, including direct full-text links.
 for report in fallback travel multi-stop; do
  rm -rf -- "$release/dist/reports/$report" "$release/site/reports/$report"
