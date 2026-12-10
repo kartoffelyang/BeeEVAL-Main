@@ -35,7 +35,7 @@ function apply(){
  document.querySelectorAll('.header .member-entry').forEach(el=>el.textContent=localize('登录','Log in',language));
  const titles={'/rankings.html':'Chip rankings | BeeEVAL','/':'BeeEVAL | Evidence for better automotive AI','/index.html':'BeeEVAL | Evidence for better automotive AI','/reports.html':'Research & insights | BeeEVAL','/membership.html':'Plans & services | BeeEVAL','/login.html':'Your BeeEVAL account','/account.html':'My account | BeeEVAL'};
  if(!attributes.has(document))attributes.set(document,{title:document.title});
- const chineseTitles={'/rankings.html':'榜单 · BeeEVAL','/membership.html':'会员与服务 · BeeEVAL','/login.html':'登录与注册 · BeeEVAL','/account.html':'会员中心 · BeeEVAL','/reports.html':'洞察报告 · BeeEVAL'};
+ const chineseTitles={'/rankings.html':'芯片榜单 · BeeEVAL','/membership.html':'会员与服务 · BeeEVAL','/login.html':'登录与注册 · BeeEVAL','/account.html':'会员中心 · BeeEVAL','/reports.html':'洞察报告 · BeeEVAL'};
  if(titles[location.pathname])document.title=language!=='zh'?(language==='ja'?inJapanese(titles[location.pathname]):titles[location.pathname]):(chineseTitles[location.pathname]||attributes.get(document).title);
  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
 }
