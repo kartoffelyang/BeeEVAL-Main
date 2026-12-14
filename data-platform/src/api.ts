@@ -1049,8 +1049,8 @@ export interface VehicleScoreSnapshot {
 }
 
 export const listVehiclesForAggregation = async (): Promise<VehicleListItem[]> => {
-    const response = await api.get(API_ENDPOINTS.AGGREGATION_VEHICLES);
-    return response.data;
+    const response = await api.get<VehicleListItem[]>(API_ENDPOINTS.AGGREGATION_VEHICLES);
+    return response.data.filter(vehicle => vehicle.has_cache);
 };
 
 export const getVehicleAggregatedScores = async (

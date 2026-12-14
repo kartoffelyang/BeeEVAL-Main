@@ -85,7 +85,6 @@ function BenchmarkInner() {
       value ? p.set("detail", "1") : p.delete("detail");
       return p;
     });
-  const [status, setStatus] = useState("all");
   const [verFilter, setVerFilter] = useState("all");
   const [sort, setSort] = useState("date");
   const [view, setView] = useState("grid");
@@ -110,12 +109,10 @@ function BenchmarkInner() {
       vehicles
         .filter(
           (v) =>
-            (status === "all" ||
-              (status === "scored" ? v.has_cache : !v.has_cache)) &&
-            (verFilter === "all" ||
-              (verFilter === "V2"
-                ? Boolean(v.eval_version?.startsWith("V2"))
-                : v.eval_version === verFilter)),
+            verFilter === "all" ||
+            (verFilter === "V2"
+              ? Boolean(v.eval_version?.startsWith("V2"))
+              : v.eval_version === verFilter),
         )
         .sort((a, b) =>
           sort === "score"
@@ -124,7 +121,7 @@ function BenchmarkInner() {
               ? tv(a.brand_model).localeCompare(tv(b.brand_model), "zh-CN")
               : (b.capture_date || "").localeCompare(a.capture_date || ""),
         ),
-    [vehicles, status, verFilter, sort, tv],
+    [vehicles, verFilter, sort, tv],
   );
   const pick = (key: string) => {
     ctx.competitorKeys.forEach(ctx.removeCompetitor);
@@ -286,18 +283,6 @@ function BenchmarkInner() {
             <div className="pf-toolbar-left">
               <LightSelect
                 className="pf-select"
-                aria-label={c("评测状态", "Evaluation status")}
-                value={status}
-                onChange={(e) => setStatus(e.target.value)}
-              >
-                <option value="all">{c("全部版本", "All versions")}</option>
-                <option value="scored">{c("已有评分", "Scored")}</option>
-                <option value="planned">
-                  {c("待评测", "Awaiting evaluation")}
-                </option>
-              </LightSelect>
-              <LightSelect
-                className="pf-select"
                 aria-label={c("评分版本", "Scoring version")}
                 value={verFilter}
                 onChange={(e) => setVerFilter(e.target.value)}
@@ -350,12 +335,10 @@ function BenchmarkInner() {
             >
               {filtered.map((v) => {
                 const k = vehicleKey(v);
-                const pending = !v.has_cache;
                 return (
                   <article className={"bm-row " + ""} key={k}>
                     <button
                       className="bm-image"
-                      disabled={pending}
                       onClick={() => pick(k)}
                       aria-label={c("查看", "View") + " " + tv(v.brand_model)}
                     >
@@ -365,17 +348,11 @@ function BenchmarkInner() {
                       <button
                         className="bm-model-title"
                         onClick={() => pick(k)}
-                        disabled={pending}
                       >
                         {tv(v.brand_model)}
                         {v.eval_version && (
                           <span className={"eval-ver-badge" + (v.eval_version === "V1" ? " is-v1" : "")}>
                             {v.eval_version}
-                          </span>
-                        )}
-                        {pending && (
-                          <span className="pf-chip muted">
-                            {c("待评测", "Pending")}
                           </span>
                         )}
                       </button>
@@ -389,7 +366,7 @@ function BenchmarkInner() {
                         <span>{c("汇总评分", "Aggregate score")}</span>
                       </div>
                       <div className="bm-row-actions">
-                        <button onClick={() => pick(k)} disabled={pending}>
+                        <button onClick={() => pick(k)}>
                           {c("查看能力画像", "View profile")} ↗
                         </button>
                       </div>
@@ -420,7 +397,6 @@ function BenchmarkInner() {
                 <PlatformAction
                   secondary
                   onClick={() => {
-                    setStatus("all");
                     setVerFilter("all");
                   }}
                 >
