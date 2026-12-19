@@ -1805,6 +1805,7 @@ export interface SignedVideoUrl {
     /** 代理流是否已在服务端本地就绪 */
     proxy_ready?: boolean;
     subtitles?: SubtitleCue[];
+    subtitle_ticket?: string;
 }
 
 /** 自动判定 local / nas；NAS 默认 quality=auto → 1080p 代理流 */
@@ -2329,4 +2330,10 @@ export const getCaseContentSearch = async (params: Parameters<typeof getAllResul
 export const getCaseSearchFacets = async (params: Parameters<typeof getAllResults>[0], signal?: AbortSignal) => {
     const response = await api.get('/cases/search', {params: {...params, facets_only: true}, signal});
     return response.data.facets as {task_types: string[]; difficulties: string[]};
+};
+
+
+export const translateVideoSubtitles = async (ticket: string, language: 'en' | 'ja', signal: AbortSignal): Promise<string[]> => {
+    const response = await api.post('/video/subtitles/translate', { ticket, language }, { signal, timeout: 65_000 });
+    return response.data.lines;
 };

@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
+import { handleSubtitleTranslation, subtitleTicket } from "./video-subtitles";
+import type { SubtitleCue } from "../src/components/VideoSubtitles";
 import { verifyRelease } from "./verify";
 import { createCaseSearch } from "../local-server/case-search";
 import { requestAuthorization } from "../local-server/session-auth";
@@ -23,7 +25,7 @@ const search = createCaseSearch(upstream, (r) => {
     }),
   );
 });
-const subtitleCatalog = new Map<string, unknown>();
+const subtitleCatalog = new Map<string, SubtitleCue[]>();
 try {
   const subtitleFile = new URL("../private/video-subtitles.json", import.meta.url);
   const catalog = JSON.parse(readFileSync(subtitleFile, "utf8"));
@@ -39,6 +41,10 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url || "/", "http://localhost");
     const authorization = requestAuthorization(req);
+    if (url.pathname === "/api/video/subtitles/translate") {
+      await handleSubtitleTranslation(req, res, upstream, authorization);
+      return;
+    }
     if (url.pathname === "/health") {
       res.setHeader("Content-Type", "application/json");
       res.end(JSON.stringify({ service: "BeeEVAL Light", ok: true }));
@@ -139,7 +145,9 @@ const server = createServer(async (req, res) => {
       try { payload = JSON.parse(signed); } catch { res.end(signed); return; }
       const subtitles = typeof payload?.path === "string" ? subtitleCatalog.get(payload.path) : undefined;
       res.setHeader("Cache-Control", "private, no-store");
-      res.end(subtitles ? JSON.stringify({ ...payload, subtitles }) : signed);
+      res.end(subtitles ? JSON.stringify({
+        ...payload, subtitles, subtitle_ticket: subtitleTicket(payload.path, subtitles, authorization),
+      }) : signed);
     } else await pipeline(Readable.fromWeb(response.body as any), res);
   } catch {
     if (!res.headersSent) {

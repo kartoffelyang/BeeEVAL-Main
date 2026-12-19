@@ -1,5 +1,6 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
+import { translateVideoSubtitles } from '../api';
 
 type Language = 'zh' | 'en' | 'ja';
 
@@ -10,14 +11,15 @@ export interface SubtitleCue {
 }
 
 const labels = {
-    zh: { subtitles: '字幕', missing: '当前语言的字幕暂不可用' },
-    en: { subtitles: 'Subtitles', missing: 'Subtitles unavailable in this language' },
-    ja: { subtitles: '字幕', missing: 'この言語の字幕はありません' },
+    zh: { subtitles: '字幕', missing: '此视频暂时没有带时间戳的语音转写', translating: '正在翻译字幕，视频可继续播放…', failed: '字幕翻译暂未完成', retry: '重试', unavailable: '当前语言的字幕暂不可用' },
+    en: { subtitles: 'Subtitles', missing: 'This video does not have a timed transcript yet', translating: 'Translating subtitles… You can keep watching.', failed: 'Could not finish translating the subtitles', retry: 'Retry', unavailable: 'Subtitles are unavailable for this language' },
+    ja: { subtitles: '字幕', missing: 'この動画にはまだタイムコード付きの文字起こしがありません', translating: '字幕を翻訳中です。再生は続けられます。', failed: '字幕を翻訳できませんでした', retry: '再試行', unavailable: 'この言語の字幕はありません' },
 };
 
-export default function VideoSubtitles({ videoRef, cues }: {
+export default function VideoSubtitles({ videoRef, cues, ticket }: {
     videoRef: RefObject<HTMLVideoElement | null>;
-    cues: readonly SubtitleCue[];
+    cues?: readonly SubtitleCue[];
+    ticket?: string;
 }) {
     const { i18n } = useTranslation();
     const locale = i18n.language.split('-')[0];
@@ -26,6 +28,28 @@ export default function VideoSubtitles({ videoRef, cues }: {
     const [time, setTime] = useState(0);
     const language = selection ?? siteLanguage;
     const copy = labels[siteLanguage];
+    const [translations, setTranslations] = useState<Partial<Record<'en' | 'ja', string[]>>>({});
+    const [error, setError] = useState<string>();
+    const [attempt, setAttempt] = useState(0);
+    const originalAvailable = !!cues?.some(cue => cue.text.zh?.trim());
+    const available = !!cues?.length && cues.every(cue => !cue.text.zh?.trim() || Boolean(cue.text[language]));
+    const translated = language === 'zh' ? undefined : translations[language];
+    const canTranslate = !!ticket && originalAvailable && language !== 'zh' && !available && !translated;
+
+    useEffect(() => {
+        if (!canTranslate || !ticket) return;
+        const controller = new AbortController();
+        setError(undefined);
+        translateVideoSubtitles(ticket, language, controller.signal).then(lines => {
+            if (controller.signal.aborted) return;
+            if (!Array.isArray(lines) || lines.length !== cues?.length) throw new Error('Incomplete subtitles');
+            setTranslations(current => ({ ...current, [language]: lines }));
+        }).catch(() => {
+            if (!controller.signal.aborted) setError(language);
+        });
+        return () => controller.abort();
+    }, [ticket, language, canTranslate, cues?.length, attempt]);
+
 
     useEffect(() => {
         const video = videoRef.current;
@@ -37,11 +61,11 @@ export default function VideoSubtitles({ videoRef, cues }: {
         return () => events.forEach(event => video.removeEventListener(event, syncTime));
     }, [videoRef]);
 
-    const lines = cues
-        .filter(cue => cue.start <= time && time < cue.end)
-        .map(cue => cue.text[language])
+    const lines = (cues ?? [])
+        .map((cue, i) => cue.start <= time && time < cue.end ? (translated?.[i] || cue.text[language]) : undefined)
         .filter(Boolean);
-    const available = cues.some(cue => Boolean(cue.text[language]));
+    const message = !cues?.length ? copy.missing : canTranslate
+        ? (error === language ? copy.failed : copy.translating) : copy.unavailable;
 
     return (
         <section className="shrink-0 border-t border-ink/15 bg-surface-overlay px-5 py-3" aria-label={copy.subtitles}>
@@ -66,7 +90,14 @@ export default function VideoSubtitles({ videoRef, cues }: {
                 </div>
             </div>
             <div data-subtitle-text lang={language} className="min-h-12 max-h-24 overflow-y-auto whitespace-pre-line pt-2 text-center text-base leading-relaxed text-text-primary">
-                {available ? lines.join('\n') : <span className="text-sm text-text-secondary" lang={siteLanguage}>{copy.missing}</span>}
+                {available || translated ? lines.join('\n') : (
+                    <span role="status" className="text-sm text-text-secondary" lang={siteLanguage}>
+                        {message}
+                        {canTranslate && error === language && (
+                            <button type="button" className="ml-3 underline" onClick={() => setAttempt(n => n + 1)}>{copy.retry}</button>
+                        )}
+                    </span>
+                )}
             </div>
         </section>
     );
