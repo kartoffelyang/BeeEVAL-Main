@@ -27,7 +27,7 @@ export default function VideoSubtitles({ videoRef, cues, ticket }: {
     const [selection, setSelection] = useState<Language>();
     const [time, setTime] = useState(0);
     const language = selection ?? siteLanguage;
-    const copy = labels[siteLanguage];
+    const copy = labels[language];
     const [translations, setTranslations] = useState<Partial<Record<'en' | 'ja', string[]>>>({});
     const [error, setError] = useState<string>();
     const [attempt, setAttempt] = useState(0);
@@ -91,7 +91,7 @@ export default function VideoSubtitles({ videoRef, cues, ticket }: {
         ? (error === language ? copy.failed : copy.translating) : copy.unavailable;
 
     return (
-        <section className="shrink-0 border-t border-ink/15 bg-surface-overlay px-5 py-3" aria-label={copy.subtitles}>
+        <section className="shrink-0 border-t border-ink/15 bg-surface-overlay px-5 py-3" aria-label={copy.subtitles} lang={language}>
             <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-medium text-text-primary">{copy.subtitles}</span>
                 <div role="group" aria-label={copy.subtitles} className="flex flex-wrap justify-end gap-1">
@@ -101,6 +101,7 @@ export default function VideoSubtitles({ videoRef, cues, ticket }: {
                         <button
                             key={choice}
                             type="button"
+                            lang={choice}
                             aria-pressed={language === choice}
                             onClick={() => setSelection(choice === siteLanguage ? undefined : choice)}
                             className={`min-h-8 rounded-md border px-3 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${language === choice
@@ -114,7 +115,7 @@ export default function VideoSubtitles({ videoRef, cues, ticket }: {
             </div>
             <div data-subtitle-text lang={language} className="min-h-12 max-h-24 overflow-y-auto whitespace-pre-line pt-2 text-center text-base leading-relaxed text-text-primary">
                 {available || translated ? lines.join('\n') : (
-                    <span role="status" className="text-sm text-text-secondary" lang={siteLanguage}>
+                    <span role="status" className="text-sm text-text-secondary">
                         {message}
                         {canTranslate && error === language && (
                             <button type="button" className="ml-3 underline" onClick={() => setAttempt(n => n + 1)}>{copy.retry}</button>
