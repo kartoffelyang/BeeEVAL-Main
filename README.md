@@ -2,6 +2,8 @@
 
 Unified company website, scenario library and evaluation database.
 
+[更新日志](CHANGELOG.md) covers player releases and related evaluation backend changes.
+
 - `/`: company homepage, HTML reports, membership and contact.
 - `/scenes/`: protected scenario library, with the same account in the bottom-left menu.
 - `/data/`: protected BeeEVAL data platform, case/video search and benchmarks.
