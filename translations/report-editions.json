@@ -9,14 +9,54 @@
     "en.html": "78eae10de5f7f6133b6d907c8e212215a41de92ed773b73a07e038fed0e6110f",
     "index.html": "1e1ef42142756f9d1d4786ac8b793eec9f3277338e7f3c07bd57129eabb6fefc"
   },
+  "fulwin-t9l": {
+    "ja.html": "c19dd8b87764c4b7cdb399f411b244bd51b2147d1204392da890ec1258ac2f15",
+    "en.html": "1e4428c0ffb1c7a238560577f3971aedb3dd6828d4fd3640a4db3ab3122ed7a8",
+    "index.html": "c3f76696c3b865246bd35541009f5030e25dc0024639382e401095560a45e1a3"
+  },
   "l9livis": {
     "ja.html": "2f9e91582101796fd63a2fd082f175bf3f24337f54c844e58413cda798b7e6f9",
     "en.html": "03defc459a824ba84848d70151d0d09cd831b8660efa375e420ec62de31150aa",
     "index.html": "e3b4b26d5c0ff39bcc3b3f7737376d976ab3b939ac209d842a597356221e2baf"
   },
+  "lanshan": {
+    "ja.html": "e88e04c8e866522a1dfbb6a944388905e11eefba86565d592b9116ea85fb08c8",
+    "en.html": "f8c31affc4e19e1590f7ef26f5d82add426fc4b08ff5b905c6e654565e1fbd63",
+    "index.html": "7e58b54e9f86362134eb4137445f749e03e583e298d1103f7ab93ad38e2376a0"
+  },
+  "lynkco-900": {
+    "ja.html": "e26dbb0cc6eafac962c2993ae0b2af56cb53578ac977f087bb9189814b7d1441",
+    "en.html": "c4d336628a10151b39e64cea6839ed007a7404264eaca419858df232132a1571",
+    "index.html": "4e7d2a8f9e65f4d3def24f6a91049edfccd7dac12d9d3cce32a18d1ba6606ea3"
+  },
+  "nio-et5": {
+    "ja.html": "a93d2034c2209e5f65dfe0fbf7f7c757140a58593acf4055795b1a1656ddd2e4",
+    "en.html": "98ad53ea68a1c17ab47b70ecfa48751744333ec5e04e6cc6e148d2b972cce800",
+    "index.html": "378f8cca1b4a708aa9093ab6a7cd1735e92012a56d446fbb6c8ddca2936dfc8c"
+  },
+  "qiyuan-q06": {
+    "ja.html": "4c97e5c80d29ce07cd4e7407801aaef1ced88749871e2c02736da174a5fee4a2",
+    "en.html": "31048a0f99613455efc394780392d0576561bd2bd9d21e29d9818febc24fd07f",
+    "index.html": "48d25b7960992184c15a9152bc98b8b86d397ead79eb06caeb08ff939ef88ef4"
+  },
+  "vw-idera9x": {
+    "ja.html": "62fd8940d1b40469eab313677d7ddce2bb684661c02a7ea6b0f89932af0594d2",
+    "en.html": "bccf2dd32a39b5043a71fc21211cba20fadc9ee85ef62398d39e780a207b5d7a",
+    "index.html": "93845453b89932ebb186999daf8d5719e51fc139dd2293ba570d178d47c0cf2d"
+  },
+  "vw-unyx08": {
+    "ja.html": "8019ead1f5e18dc18720a7d6a5f5f9b7cebcf23043b92d912c19d50960a52427",
+    "en.html": "aa67520acea6d345d6ca32ab64d0b032c7dc18f3c0a6b3f5cadef0f2da5e54fc",
+    "index.html": "5a6379f5f09224576c24d28fc9ad4571857db9fab21a9ddf25d07fc482fae544"
+  },
   "whitepaper": {
     "index.html": "52b07320d10d3bcef8845247f04e7c4fa7a04ecccfde0668839fe9ef9dcdd3c4",
     "en.html": "685a995f80629fcaeed0fb967a8d36c8cbb599d714201a69ff73a3172b9f6fec"
+  },
+  "xpeng-gx": {
+    "ja.html": "9b3cdfdfa31d3c6e8466e9248d05b0e37d0a603349345f5f7742fe973949ff15",
+    "en.html": "e3116d8daa4f4e12417640e52941be4aa64cba6a4a2a94947107f4eccf7a8ca4",
+    "index.html": "1007d09dd48561c4ce28644911bd02854e88ea4c08613894950c6f0338d8f420"
   },
   "zeekr9x": {
     "ja.html": "35a4a71d39ce4eb186de6755b75ec70bf21617286cd1ee3e0ca474d64d8bbb52",

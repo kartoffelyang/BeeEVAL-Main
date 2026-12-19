@@ -63,5 +63,9 @@ def build_desktop_research(root, dist):
     heading = label('已发布的车型研究','Published vehicle studies','公開中の車種別調査')
     library = f'<section class="desktop-library"><h2 class="library-heading">{heading}<small>{len(cards):02d}</small></h2><div class="library-cards">{"".join(cards.values())}</div>{"".join(drafts)}</section>'
     insert(dist/'reports.html', '<!-- desktop:library -->', library)
-    related = ''.join(card for key, card in cards.items() if not featured or key != 'zeekr9x')
+    home_keys = ['l9livis', 'lanshan', 'e260l', 'xpeng-gx', 'vw-idera9x', 'nio-et5']
+    related_keys = [k for k in home_keys if k in cards]
+    if len(related_keys) < 6:
+        related_keys += [k for k in cards if k != 'zeekr9x' and k not in related_keys][:6 - len(related_keys)]
+    related = ''.join(cards[k] for k in related_keys)
     insert(dist/'index.html', '<!-- desktop:related -->', f'<div class="desktop-related">{related}</div>' if related else '')
