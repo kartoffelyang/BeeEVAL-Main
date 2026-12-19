@@ -54,12 +54,35 @@ export default function VideoSubtitles({ videoRef, cues, ticket }: {
     useEffect(() => {
         const video = videoRef.current;
         if (!video) return;
-        const syncTime = () => setTime(video.currentTime);
-        const events = ['loadedmetadata', 'timeupdate', 'seeking', 'seeked', 'emptied'];
+        let lastCues: string | undefined;
+        function syncAt(mediaTime: number) {
+            const active = (cues ?? []).flatMap((cue, i) => cue.start <= mediaTime && mediaTime < cue.end ? [i] : []).join(',');
+            if (active === lastCues) return;
+            lastCues = active;
+            setTime(mediaTime);
+        }
+        const syncTime = () => syncAt(video.seeking ? -1 : video.currentTime);
+        const clearTime = () => syncAt(-1);
+        const supportsFrameTime = typeof video.requestVideoFrameCallback === 'function';
+        let frame = 0;
+        if (supportsFrameTime) {
+            const onFrame: VideoFrameRequestCallback = (_now, metadata) => {
+                if (!video.seeking) syncAt(metadata.mediaTime);
+                frame = video.requestVideoFrameCallback(onFrame);
+            };
+            frame = video.requestVideoFrameCallback(onFrame);
+        }
+        const syncEvents = supportsFrameTime ? ['loadedmetadata', 'seeked', 'pause'] : ['loadedmetadata', 'seeked', 'pause', 'timeupdate'];
+        const clearEvents = ['seeking', 'emptied', 'ended'];
         syncTime();
-        events.forEach(event => video.addEventListener(event, syncTime));
-        return () => events.forEach(event => video.removeEventListener(event, syncTime));
-    }, [videoRef]);
+        syncEvents.forEach(event => video.addEventListener(event, syncTime));
+        clearEvents.forEach(event => video.addEventListener(event, clearTime));
+        return () => {
+            if (supportsFrameTime) video.cancelVideoFrameCallback(frame);
+            syncEvents.forEach(event => video.removeEventListener(event, syncTime));
+            clearEvents.forEach(event => video.removeEventListener(event, clearTime));
+        };
+    }, [videoRef, cues]);
 
     const lines = (cues ?? [])
         .map((cue, i) => cue.start <= time && time < cue.end ? (translated?.[i] || cue.text[language]) : undefined)

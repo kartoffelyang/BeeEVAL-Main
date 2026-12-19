@@ -66,6 +66,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
     const [loadAttempt, setLoadAttempt] = useState(0);
     const stallRetriedRef = useRef(false);
     const resumeOnLoadRef = useRef(false);
+    const qualitySeekRef = useRef<{ path: string; seconds: number } | null>(null);
     const playbackRef = useRef(playback);
     playbackRef.current = playback;
     const phaseRef = useRef(phase);
@@ -88,6 +89,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
             resignOnceRef.current = false;
             stallRetriedRef.current = false;
             resumeOnLoadRef.current = false;
+            qualitySeekRef.current = null;
         }
     }, [open, videoPath]);
 
@@ -253,7 +255,12 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
                                 </span>
                                 <button
                                     type="button"
-                                    onClick={() => setQuality((q) => (q === 'proxy' ? 'original' : 'proxy'))}
+                                    onClick={() => {
+                                        if (videoPath && videoRef.current && Number.isFinite(videoRef.current.currentTime)) {
+                                            qualitySeekRef.current = { path: videoPath, seconds: videoRef.current.currentTime };
+                                        }
+                                        setQuality((q) => (q === 'proxy' ? 'original' : 'proxy'));
+                                    }}
                                     className="text-xs px-2.5 py-1 rounded-md border border-ink/15 text-slate-700 hover:bg-surface-overlay transition-colors"
                                 >
                                     {quality === 'proxy' ? t('switch_to_original') : t('switch_to_proxy')}
@@ -278,7 +285,17 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
                         src={signedUrl || undefined}
                         className={signedUrl ? "max-h-[62vh] w-full object-contain" : "max-h-[80vh] max-w-full"}
                         onLoadStart={() => setPhase('requesting')}
-                        onLoadedMetadata={() => setPhase('metadata')}
+                        onLoadedMetadata={event => {
+                            const position = qualitySeekRef.current;
+                            if (position?.path === videoPath) {
+                                const media = event.currentTarget;
+                                if (Number.isFinite(media.duration)) {
+                                    media.currentTime = Math.min(position.seconds, media.duration);
+                                }
+                                qualitySeekRef.current = null;
+                            }
+                            setPhase('metadata');
+                        }}
                         onWaiting={() => setPhase('buffering')}
                         onCanPlay={() => {
                             setPhase('ready');
