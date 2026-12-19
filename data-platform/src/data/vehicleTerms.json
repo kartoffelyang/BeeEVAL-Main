@@ -1,0 +1,213 @@
+{
+  "极氪9X": {
+    "names": {
+      "zh": "极氪 9X",
+      "en": "ZEEKR 9X",
+      "ja": "ZEEKR 9X"
+    },
+    "wakeWords": [
+      "Hi, EVA",
+      "Hi, 超级EVA"
+    ]
+  },
+  "魏牌二代蓝山": {
+    "names": {
+      "zh": "魏牌二代蓝山",
+      "en": "WEY Lanshan (2nd Gen)",
+      "ja": "WEY 藍山（第2世代）"
+    },
+    "wakeWords": [
+      "小魏同学"
+    ],
+    "aliases": [
+      "WEY Lanshan II"
+    ]
+  },
+  "奔驰E260L": {
+    "names": {
+      "zh": "奔驰 E260L",
+      "en": "Mercedes-Benz E260L",
+      "ja": "メルセデス・ベンツ E260L"
+    },
+    "wakeWords": [
+      "你好奔驰"
+    ]
+  },
+  "小鹏GX": {
+    "names": {
+      "zh": "小鹏 GX",
+      "en": "XPENG GX",
+      "ja": "XPENG GX"
+    },
+    "wakeWords": [
+      "你好小P"
+    ],
+    "aliases": [
+      "小鹏 GX"
+    ]
+  },
+  "大众ID.ERA 9X": {
+    "names": {
+      "zh": "大众 ID.ERA 9X",
+      "en": "Volkswagen ID. ERA 9X",
+      "ja": "フォルクスワーゲン ID. ERA 9X"
+    },
+    "wakeWords": [
+      "你好大众"
+    ]
+  },
+  "蔚来ET5": {
+    "names": {
+      "zh": "蔚来 ET5",
+      "en": "NIO ET5",
+      "ja": "NIO ET5"
+    },
+    "wakeWords": [
+      "嗨，NOMI"
+    ]
+  },
+  "长安启源Q06": {
+    "names": {
+      "zh": "长安启源 Q06",
+      "en": "Changan Qiyuan Q06",
+      "ja": "長安啓源 Q06"
+    },
+    "wakeWords": [
+      "你好小安"
+    ]
+  },
+  "理想L9 Livis": {
+    "names": {
+      "zh": "理想 L9 Livis",
+      "en": "Li Auto L9 Livis",
+      "ja": "理想汽車 L9 Livis"
+    },
+    "wakeWords": [
+      "理想同学"
+    ]
+  },
+  "Freelander": {
+    "names": {
+      "zh": "神行者8",
+      "en": "Freelander",
+      "ja": "Freelander"
+    },
+    "wakeWords": [
+      "你好神行者"
+    ],
+    "aliases": [
+      "Freelander 8",
+      "神行者 8"
+    ]
+  },
+  "领克900": {
+    "names": {
+      "zh": "领克 900",
+      "en": "Lynk & Co 900",
+      "ja": "Lynk & Co 900"
+    },
+    "wakeWords": [
+      "嗨，领克"
+    ]
+  },
+  "大众与众08": {
+    "names": {
+      "zh": "大众与众 08",
+      "en": "Volkswagen ID. UNYX 08",
+      "ja": "フォルクスワーゲン ID. UNYX 08"
+    },
+    "wakeWords": [
+      "你好大众"
+    ]
+  },
+  "奇瑞风云T9L-灵犀智舱2.0": {
+    "names": {
+      "zh": "风云T9L",
+      "en": "Chery Fulwin T9L",
+      "ja": "奇瑞 Fulwin T9L"
+    },
+    "wakeWords": [
+      "嗨，小奇"
+    ],
+    "aliases": [
+      "奇瑞风云T9L",
+      "Fulwin T9L",
+      "奇瑞风云T9L–灵犀智舱2.0"
+    ]
+  },
+  "家越07": {
+    "names": {
+      "zh": "荣威家越 07",
+      "en": "Roewe Jiayue 07",
+      "ja": "Roewe Jiayue 07"
+    },
+    "wakeWords": [
+      "豆包豆包"
+    ],
+    "aliases": [
+      "Jiayue 07",
+      "荣威家越07"
+    ]
+  },
+  "小米Yu7": {
+    "names": {
+      "zh": "小米 YU7",
+      "en": "Xiaomi YU7",
+      "ja": "Xiaomi YU7"
+    },
+    "wakeWords": [
+      "小爱同学"
+    ]
+  },
+  "小米澎程N90": {
+    "names": {
+      "zh": "小米澎程 N90",
+      "en": "Xiaomi N90",
+      "ja": "Xiaomi N90"
+    },
+    "wakeWords": [
+      "小爱同学"
+    ]
+  },
+  "理想i8": {
+    "names": {
+      "zh": "理想 i8",
+      "en": "Li Auto i8",
+      "ja": "理想汽車 i8"
+    },
+    "wakeWords": [
+      "理想同学"
+    ]
+  },
+  "问界M9": {
+    "names": {
+      "zh": "问界 M9",
+      "en": "AITO M9",
+      "ja": "AITO M9"
+    },
+    "wakeWords": [
+      "小艺小艺"
+    ]
+  },
+  "吉利银河M9": {
+    "names": {
+      "zh": "吉利银河 M9",
+      "en": "Geely Galaxy M9",
+      "ja": "Geely Galaxy M9"
+    },
+    "wakeWords": [
+      "你好银河",
+      "Hi, EVA"
+    ]
+  },
+  "萤火虫": {
+    "names": {
+      "zh": "萤火虫",
+      "en": "firefly",
+      "ja": "firefly"
+    },
+    "wakeWords": [
+      "嘿，lumo"
+    ]
+  }
+}

@@ -1,10 +1,5 @@
 {
   "zeekr9x": {
-    "name": [
-      "极氪 9X",
-      "ZEEKR 9X",
-      "ZEEKR 9X"
-    ],
     "finding": [
       "综合评分 3.65，任务完成率 80.8%，两项均列 12 款受测车型首位。",
       "First among 12 vehicles for both overall score (3.65) and task completion (80.8%).",
@@ -12,14 +7,10 @@
     ],
     "cover": "zeekr9x-wide.webp",
     "vehicleImage": "极氪9X.webp",
-    "revision": "20261128-v2-12models-efficiency-domains"
+    "revision": "20261128-v2-12models-efficiency-domains",
+    "vehicleModel": "极氪9X"
   },
   "lanshan": {
-    "name": [
-      "魏牌二代蓝山",
-      "WEY Lanshan (2nd Gen)",
-      "WEY 藍山（第2世代）"
-    ],
     "finding": [
       "综合3.58夺12车亚军，基础能力与创作双第一，首响与车控待提速",
       "#2 overall (3.58), #1 Basic & AIGC; TTFT and basic control are key levers",
@@ -27,14 +18,10 @@
     ],
     "cover": "lanshan.webp",
     "vehicleImage": "魏牌二代蓝山.webp",
-    "revision": "20261219-v2-12models-paid"
+    "revision": "20261219-v2-12models-paid",
+    "vehicleModel": "魏牌二代蓝山"
   },
   "e260l": {
-    "name": [
-      "奔驰 E260L",
-      "Mercedes-Benz E260L",
-      "メルセデス・ベンツ E260L"
-    ],
     "finding": [
       "车控域与车书域均排名第一，整车综合评分 3.55。",
       "Led the field in vehicle controls and manual queries, with an overall score of 3.55.",
@@ -42,14 +29,10 @@
     ],
     "cover": "e260l.webp",
     "vehicleImage": "奔驰E260L.webp",
-    "revision": "20261128-v2-12models-efficiency-domains"
+    "revision": "20261128-v2-12models-efficiency-domains",
+    "vehicleModel": "奔驰E260L"
   },
   "xpeng-gx": {
-    "name": [
-      "小鹏 GX",
-      "XPeng GX",
-      "XPeng GX"
-    ],
     "finding": [
       "车控车书双#2且创作完成率96.7%夺冠，修复闲聊风控即冲前三",
       "#2 Control/Manual & #1 Creation (96.7%); fix Chat guardrails for Top 3",
@@ -57,14 +40,10 @@
     ],
     "cover": "xpeng-gx.webp",
     "vehicleImage": "小鹏GX.webp",
-    "revision": "20261219-v2-12models-paid"
+    "revision": "20261219-v2-12models-paid",
+    "vehicleModel": "小鹏GX"
   },
   "vw-idera9x": {
-    "name": [
-      "大众 ID.ERA 9X",
-      "Volkswagen ID. ERA 9X",
-      "フォルクスワーゲン ID. ERA 9X"
-    ],
     "finding": [
       "综合#5/完成率#4且生成速度第1，创作4.35居#2，破局在出行首响与跨域记忆。",
       "#5 overall, #4 completion & #1 speed (12.9 ch/s); #2 AIGC (4.35); fix Travel TTFT & cross-domain memory.",
@@ -72,14 +51,10 @@
     ],
     "cover": "vw-idera9x.webp",
     "vehicleImage": "大众ID.ERA 9X.webp",
-    "revision": "20261219-v2-12models-paid"
+    "revision": "20261219-v2-12models-paid",
+    "vehicleModel": "大众ID.ERA 9X"
   },
   "nio-et5": {
-    "name": [
-      "蔚来 ET5",
-      "NIO ET5",
-      "NIO ET5"
-    ],
     "finding": [
       "任务完成率 76.5% 居 12 车第 3，车控域完成率第一，车书域短板制约冲顶。",
       "Ranked #3/12 in task completion (76.5%) and #1 in Vehicle Control completion; Vehicle Manual gaps cap overall rank.",
@@ -87,14 +62,10 @@
     ],
     "cover": "nio-et5.webp",
     "vehicleImage": "蔚来ET5.webp",
-    "revision": "20261219-v2-12models-paid"
+    "revision": "20261219-v2-12models-paid",
+    "vehicleModel": "蔚来ET5"
   },
   "qiyuan-q06": {
-    "name": [
-      "长安启源 Q06",
-      "Changan Qiyuan Q06",
-      "長安啓源 Q06"
-    ],
     "finding": [
       "出行域3.50跻身前三，跨域抢答与文生图缺口成提分核心",
       "#3 Travel (3.50) & fast streaming; routing & image-gen fixes unlock top tier",
@@ -102,14 +73,10 @@
     ],
     "cover": "qiyuan-q06.webp",
     "vehicleImage": "长安启源Q06.webp",
-    "revision": "20261219-v2-12models-paid"
+    "revision": "20261219-v2-12models-paid",
+    "vehicleModel": "长安启源Q06"
   },
   "l9livis": {
-    "name": [
-      "理想 L9 Livis",
-      "Li Auto L9 Livis",
-      "理想汽車 L9 Livis"
-    ],
     "finding": [
       "闲聊域得分 4.37，在 12 款受测车型中排名第一。",
       "Led the 12-vehicle field in conversational AI, scoring 4.37 out of 5.",
@@ -117,14 +84,10 @@
     ],
     "cover": "l9livis-wide.webp",
     "vehicleImage": "理想L9 Livis.webp",
-    "revision": "20261128-v2-12models-efficiency-domains"
+    "revision": "20261128-v2-12models-efficiency-domains",
+    "vehicleModel": "理想L9 Livis"
   },
   "freelander": {
-    "name": [
-      "神行者8",
-      "Freelander",
-      "Freelander"
-    ],
     "finding": [
       "七个评测维度中，六项得分超过其余 11 款车型的平均值。",
       "Outperformed the average of its 11 peers on six of seven dimensions.",
@@ -132,14 +95,10 @@
     ],
     "cover": "freelander-wide.webp",
     "vehicleImage": "Freelander.webp",
-    "revision": "20261204-v2-12models-paid"
+    "revision": "20261204-v2-12models-paid",
+    "vehicleModel": "Freelander"
   },
   "lynkco-900": {
-    "name": [
-      "领克 900",
-      "Lynk & Co 900",
-      "Lynk & Co 900"
-    ],
     "finding": [
       "流速12.9字/秒全场#1且闲聊/车控双#3，综合3.28（#10/12）亟待修复前端路由与出行完成率",
       "#1/12 speed (12.9 ch/s) & #3 in Chat/Control; 3.28 overall (#10/12) held back by front-end routing & Travel",
@@ -147,14 +106,10 @@
     ],
     "cover": "lynkco-900.webp",
     "vehicleImage": "领克900.webp",
-    "revision": "20261219-v2-12models-paid"
+    "revision": "20261219-v2-12models-paid",
+    "vehicleModel": "领克900"
   },
   "vw-unyx08": {
-    "name": [
-      "大众与众 08",
-      "Volkswagen ID. UNYX 08",
-      "フォルクスワーゲン ID. UNYX 08"
-    ],
     "finding": [
       "首响1,425ms全场#1且生图4.53领跑，综合3.04（#11/12）亟待补齐出行与深度路由",
       "#1/12 TTFT (1,425ms) & standout 4.53 AI imaging; 3.04 overall (#11/12) needs Travel & routing fixes",
@@ -162,14 +117,10 @@
     ],
     "cover": "vw-unyx08.webp",
     "vehicleImage": "大众与众08.webp",
-    "revision": "20261219-v2-12models-paid"
+    "revision": "20261219-v2-12models-paid",
+    "vehicleModel": "大众与众08"
   },
   "fulwin-t9l": {
-    "name": [
-      "风云 T9L",
-      "Chery Fulwin T9L",
-      "奇瑞 Fulwin T9L"
-    ],
     "finding": [
       "首响#2/12、创作4.30分进前三，车书8.6%断层拖累总分至2.84",
       "#2/12 TTFT & #3/12 Creation (4.30), held to 2.84 by 8.6% Manual collapse",
@@ -177,6 +128,7 @@
     ],
     "cover": "fulwin-t9l.webp",
     "vehicleImage": "奇瑞风云T9L-灵犀智舱2.0.webp",
-    "revision": "20261219-v2-12models-paid"
+    "revision": "20261219-v2-12models-paid",
+    "vehicleModel": "奇瑞风云T9L-灵犀智舱2.0"
   }
 }

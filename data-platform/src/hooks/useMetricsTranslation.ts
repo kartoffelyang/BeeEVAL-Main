@@ -3,20 +3,17 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { getMetricsMap, getDomainsMap, getTaskDetailMap, getBrandMap } from '../api';
 import japanese from '../locales/ja/evaluationLabels.json';
 import bundled from '../locales/en/evaluationLabels.json';
+import { vehicleDisplayName } from '../data/vehicleTerms';
 import { getSubCategoryEnName, lookupMetric } from '../pages/vehicle-scores/metricsHierarchy';
 
-const modelNames: Record<string, string> = {
-  '蔚来': 'NIO', '理想': 'Li Auto', '极氪': 'ZEEKR',
-  '小鹏': 'XPENG', '魏牌': 'WEY', '红旗': 'HONGQI', '领克': 'Lynk & Co', '小鹏GX': 'XPENG GX',
-  '小米Yu7': 'Xiaomi YU7', '小米YU7': 'Xiaomi YU7', '小米澎程N90': 'Xiaomi N90',
-  '大众与众08': 'Volkswagen ID. UNYX 08', '魏牌二代蓝山': 'WEY Lanshan II',
-  '魏牌 V9X': 'WEY V9X', '理想L9 Livis': 'Li Auto L9 Livis', '理想i8': 'Li Auto i8',
-  '长安启源Q06': 'Changan Qiyuan Q06', '大众ID.ERA 9X': 'Volkswagen ID. ERA 9X',
+const brandNames: Record<string, string> = {
+  '蔚来': 'NIO', '理想': 'Li Auto', '极氪': 'ZEEKR', '小鹏': 'XPENG',
+  '魏牌': 'WEY', '红旗': 'HONGQI', '领克': 'Lynk & Co',
 };
 let metricsCache: Record<string, string> = bundled.metrics;
 let domainsCache: Record<string, string> = bundled.domains;
 let tasksCache: Record<string, string> = bundled.tasks;
-let brandsCache: Record<string, string> = { ...bundled.brands, ...modelNames };
+let brandsCache: Record<string, string> = { ...bundled.brands, ...brandNames };
 let loaded = false;
 let fetchPromise: Promise<void> | null = null;
 
@@ -28,7 +25,7 @@ function ensureLoaded(): Promise<void> {
       metricsCache = { ...metricsCache, ...m };
       domainsCache = { ...domainsCache, ...d };
       tasksCache = { ...tasksCache, ...tk };
-      brandsCache = { ...brandsCache, ...b, ...modelNames };
+      brandsCache = { ...brandsCache, ...b, ...brandNames };
       loaded = true;
     })
     .catch(() => {
@@ -97,12 +94,11 @@ export function useMetricsTranslation() {
     return tasksCache[name] || name;
   }, [language, ready]);
 
-  // 车型名(brand_model) 中→英（前缀匹配 + 保留型号后缀）
+  // 已登记车型读取三语显示名，其他车型使用品牌映射。
   const tv = useCallback((brandModel: string): string => {
-    if (language === 'zh' && brandModel === 'Freelander') return '神行者8';
-    if (brandModel === '奇瑞风云T9L-灵犀智舱2.0') {
-      return language === 'zh' ? '风云T9L' : 'Fulwin T9L';
-    }
+    if (!brandModel) return brandModel;
+    const canonicalName = vehicleDisplayName(brandModel, language);
+    if (canonicalName) return canonicalName;
     if (language === 'zh' || !brandsCache) return brandModel;
     return translateBrandModel(brandModel, brandsCache);
   }, [language, ready]);

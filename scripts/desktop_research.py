@@ -20,10 +20,13 @@ def insert(path, marker, markup):
 def build_desktop_research(root, dist):
     reports = json.loads((dist / 'assets/report-previews.json').read_text())
     features = json.loads((root / 'site/assets/research/desktop-features.json').read_text())
+    vehicle_terms = json.loads((root / 'data-platform/src/data/vehicleTerms.json').read_text())
     # Curated claims apply only to the report edition that supplied them.
     features = {key: item for key, item in features.items()
                 if key in reports and item['revision'] == reports[key].get('revision')}
     for item in features.values():
+        names = vehicle_terms[item['vehicleModel']]['names']
+        item['name'] = [names[language] for language in ('zh', 'en', 'ja')]
         src = root / 'data-platform/public/vehicles' / item['vehicleImage']
         dest = dist / 'assets/research' / item['cover']
         if not dest.exists():
