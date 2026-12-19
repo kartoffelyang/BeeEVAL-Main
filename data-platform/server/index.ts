@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -22,6 +23,17 @@ const search = createCaseSearch(upstream, (r) => {
     }),
   );
 });
+const subtitleCatalog = new Map<string, unknown>();
+try {
+  const subtitleFile = new URL("../private/video-subtitles.json", import.meta.url);
+  const catalog = JSON.parse(readFileSync(subtitleFile, "utf8"));
+  for (const [path, cues] of Object.entries(catalog)) {
+    if (Array.isArray(cues) && cues.length) subtitleCatalog.set(path, cues);
+  }
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== "ENOENT") console.error("Could not load the video subtitle catalog");
+}
+
 let verified = false;
 const server = createServer(async (req, res) => {
   try {
@@ -120,7 +132,15 @@ const server = createServer(async (req, res) => {
     const cookies = response.headers.getSetCookie();
     if (cookies.length) res.setHeader("set-cookie", cookies);
     if (method === "HEAD" || !response.body) res.end();
-    else await pipeline(Readable.fromWeb(response.body as any), res);
+    else if (method === "POST" && url.pathname === "/api/video/stream/sign" && response.ok && subtitleCatalog.size) {
+      // The upstream must authorize the exact video before any captions are returned.
+      const signed = await response.text();
+      let payload;
+      try { payload = JSON.parse(signed); } catch { res.end(signed); return; }
+      const subtitles = typeof payload?.path === "string" ? subtitleCatalog.get(payload.path) : undefined;
+      res.setHeader("Cache-Control", "private, no-store");
+      res.end(subtitles ? JSON.stringify({ ...payload, subtitles }) : signed);
+    } else await pipeline(Readable.fromWeb(response.body as any), res);
   } catch {
     if (!res.headersSent) {
       res.writeHead(502, { "Content-Type": "application/json" });

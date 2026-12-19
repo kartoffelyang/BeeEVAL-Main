@@ -4,6 +4,7 @@ import { signVideo, type VideoQuality } from '../api';
 import { SERVER_URL } from '../config';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
+import VideoSubtitles, { type SubtitleCue } from './VideoSubtitles';
 import { useBufferedPlayback } from '../hooks/useBufferedPlayback';
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
     onClose: () => void;
     /** Legacy viewer sample whitelist. Membership video access is authorized by the signing API. */
     allowTrial?: boolean;
+    subtitles?: readonly SubtitleCue[];
 }
 
 type LoadPhase = 'idle' | 'signing' | 'requesting' | 'metadata' | 'buffering' | 'ready' | 'error';
@@ -38,7 +40,7 @@ const PHASE_KEYS: Record<LoadPhase, string> = {
  * - preload="auto" 提前缓冲；只有用户点击才开始播放
  * - 分阶段加载提示（请求/元数据/缓冲/就绪），让用户感知到进度
  */
-const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, allowTrial = false }) => {
+const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, allowTrial = false, subtitles }) => {
     const { t, i18n } = useTranslation();
     const { user } = useAuth();
     const videoRef = useRef<HTMLVideoElement>(null);
@@ -50,6 +52,9 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
 
     // 签名 URL：每次打开都重新签，避免拿到过期 token
     const [signedUrl, setSignedUrl] = useState<string | null>(null);
+    const [signedSubtitles, setSignedSubtitles] = useState<{ path: string; cues: readonly SubtitleCue[] }>();
+    const displayedSubtitles = subtitles ?? (signedSubtitles?.path === videoPath ? signedSubtitles.cues : undefined);
+
     const playback = useBufferedPlayback(videoRef, open ? signedUrl : null);
     const requestGeneration = useRef(0);
     // NAS：默认代理流；用户可切换原片
@@ -112,6 +117,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
                         ? res.url
                         : `${SERVER_URL}${res.url}`;
                     setSignedUrl(absolute);
+                    setSignedSubtitles({ path: videoPath, cues: res.subtitles ?? [] });
                     setResolvedQuality(res.quality || (source === 'nas' ? quality : 'original'));
                     setProxyReady(Boolean(res.proxy_ready));
                     setPhase('requesting');
@@ -270,7 +276,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
                         preload="auto"
                         playsInline
                         src={signedUrl || undefined}
-                        className="max-h-[80vh] max-w-full"
+                        className={displayedSubtitles?.length ? "max-h-[62vh] w-full object-contain" : "max-h-[80vh] max-w-full"}
                         onLoadStart={() => setPhase('requesting')}
                         onLoadedMetadata={() => setPhase('metadata')}
                         onWaiting={() => setPhase('buffering')}
@@ -306,6 +312,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
                                             ? res.url
                                             : `${SERVER_URL}${res.url}`;
                                         setSignedUrl(absolute);
+                                        setSignedSubtitles({ path: videoPath, cues: res.subtitles ?? [] });
                                         setResolvedQuality(res.quality || (source === 'nas' ? quality : 'original'));
                                         setProxyReady(Boolean(res.proxy_ready));
                                         setPhase('requesting');
@@ -367,6 +374,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
                         </div>
                     )}
                 </div>
+                {!!displayedSubtitles?.length && <VideoSubtitles key={videoPath} videoRef={videoRef} cues={displayedSubtitles} />}
             </div>
         </div>
     );

@@ -1,5 +1,6 @@
 import { visibleVehicleData } from './utils/vehicleVisibility';
 import axios from 'axios';
+import type { SubtitleCue } from './components/VideoSubtitles';
 import { Video, AnalysisTask, TaskResults } from './types';
 import { BASE_URL, API_ENDPOINTS, getVideoStreamUrl, getNasStreamUrl } from './config';
 
@@ -1803,6 +1804,7 @@ export interface SignedVideoUrl {
     quality?: 'proxy' | 'original' | string;
     /** 代理流是否已在服务端本地就绪 */
     proxy_ready?: boolean;
+    subtitles?: SubtitleCue[];
 }
 
 /** 自动判定 local / nas；NAS 默认 quality=auto → 1080p 代理流 */
