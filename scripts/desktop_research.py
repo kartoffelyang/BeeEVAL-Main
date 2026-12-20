@@ -48,6 +48,7 @@ def build_desktop_research(root, dist):
 
     cards = {}
     drafts = []
+    limited_free = []
     for key, report in reports.items():
         href = '/preview.html?report=' + key
         if report['access'] == 'admin':
@@ -63,16 +64,18 @@ def build_desktop_research(root, dist):
             cover = f'/assets/research/{escape(item["cover"])}'
             scale = item.get('coverScale', 1)
             image = f'<div class="library-cover" style="--cover: url(\'{cover}\'); --cover-scale: {scale}"><img src="{cover}" alt=""></div>'
-        badge = label('限时免费','Limited-time free','期間限定無料') if report.get('badge')=='限时免费' else label('会员报告','Member report','会員向け')
+        badge = label('会员报告','Member report','会員向け')
+        if report['access'] == 'free' and report.get('badge') == '限时免费':
+            limited_free.append(key)
+            badge = '<span class="library-free-badge">' + label('限时免费','Limited-time free','期間限定無料') + '</span>'
         cards[key] = f'''<a class="library-card" data-report-link="{key}" href="{href}"><div class="library-image">{image}</div>
             <div class="library-copy"><div class="library-meta">{badge}<span>中 / EN / 日</span></div>
             <h2>{title}</h2><p>{finding}</p><span class="library-read">{label('查看报告','View report','レポートを見る')} →</span></div></a>'''
     heading = label('已发布的车型研究','Published vehicle studies','公開中の車種別調査')
     library = f'<section class="desktop-library"><h2 class="library-heading">{heading}<small>{len(cards):02d}</small></h2><div class="library-cards">{"".join(cards.values())}</div>{"".join(drafts)}</section>'
     insert(dist/'reports.html', '<!-- desktop:library -->', library)
-    home_keys = ['l9livis', 'lanshan', 'e260l', 'xpeng-gx', 'vw-idera9x', 'nio-et5']
-    related_keys = [k for k in home_keys if k in cards]
-    if len(related_keys) < 6:
-        related_keys += [k for k in cards if k != 'zeekr9x' and k not in related_keys][:6 - len(related_keys)]
+    home_keys = ['lanshan', 'e260l', 'xpeng-gx', 'vw-idera9x', 'nio-et5']
+    ordered_keys = dict.fromkeys([*limited_free, *home_keys, *cards])
+    related_keys = [key for key in ordered_keys if key in cards][:max(6, len(limited_free))]
     related = ''.join(cards[k] for k in related_keys)
     insert(dist/'index.html', '<!-- desktop:related -->', f'<div class="desktop-related">{related}</div>' if related else '')

@@ -34,6 +34,13 @@
   ::-webkit-scrollbar-thumb { background: #c8ccc1; border-radius: 8px; }
 }
 
+.video-subtitles :lang(zh-CN), .video-subtitles:lang(zh-CN) {
+  font-family: Geist, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+}
+.video-subtitles :lang(ja), .video-subtitles:lang(ja) {
+  font-family: Geist, "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+}
+
 @layer components {
   /* Retain shared component names for compatibility with existing pages. */
   .card-dark, .card-dark-hover {

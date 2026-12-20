@@ -25,6 +25,9 @@ def check_home(page):
     )
     assert len(lines) == 2 and all(len(set(tops)) == 1 for tops in lines), lines
     assert lines[0][0] < lines[1][0], lines
+    cards = page.locator(".desktop-related > .library-card")
+    assert [cards.nth(i).get_attribute("data-report-link") for i in range(2)] == ["zeekr9x", "l9livis"]
+    assert all(cards.nth(i).locator(".library-free-badge").is_visible() for i in range(2))
 
 
 def check_covers(page):

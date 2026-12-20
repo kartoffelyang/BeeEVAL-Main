@@ -7,7 +7,7 @@ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
  b.onLoad({filter:/useMetricsTranslation\.ts$/},()=>({loader:'ts',contents:`export const useMetricsTranslation=()=>({tm:x=>x,td:x=>x,tv:x=>x});`}));
  b.onLoad({filter:/TranslatedText\.tsx$/},()=>({loader:'tsx',contents:`export default ({text})=>text;`}));
  b.onLoad({filter:/\/config\.ts$/},()=>({loader:'ts',contents:`export const SERVER_URL='';export const getScreenshotUrl=()=>'';export const getVideoPosterUrl=()=>'';`}));
- b.onLoad({filter:/\/api\.ts$/},()=>({loader:'ts',contents:`export const preloadNasVideo=()=>{};export const signVideo=async()=>({url:'/stream'});`}));
+ b.onLoad({filter:/\/api\.ts$/},()=>({loader:'ts',contents:`export const preloadNasVideo=()=>{};export const signVideo=async()=>({url:'/stream'});export const translateVideoSubtitles=async()=>{throw new Error('Trial cannot request translations')};`}));
  b.onResolve({filter:/^react-i18next$/},()=>({path:'i18n',namespace:'fixture'}));
  b.onLoad({filter:/.*/,namespace:'fixture'},()=>({loader:'ts',contents:`export const useTranslation=()=>({t:k=>k,i18n:{language:'zh'}});`}));
  }}]});

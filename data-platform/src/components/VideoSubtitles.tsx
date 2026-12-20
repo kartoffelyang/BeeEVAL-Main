@@ -1,8 +1,12 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Converter } from 'opencc-js/t2cn';
 import { translateVideoSubtitles } from '../api';
+import { correctVerifiedWakeWord } from '../data/vehicleTerms';
 
 type Language = 'zh' | 'en' | 'ja';
+const simplify = Converter({ from: 't', to: 'cn' });
+const htmlLanguages = { zh: 'zh-CN', en: 'en', ja: 'ja' };
 
 export interface SubtitleCue {
     start: number;
@@ -16,10 +20,11 @@ const labels = {
     ja: { subtitles: '字幕', missing: 'この動画にはまだタイムコード付きの文字起こしがありません', translating: '字幕を翻訳中です。再生は続けられます。', failed: '字幕を翻訳できませんでした', retry: '再試行', unavailable: 'この言語の字幕はありません' },
 };
 
-export default function VideoSubtitles({ videoRef, cues, ticket }: {
+export default function VideoSubtitles({ videoRef, cues, ticket, videoPath }: {
     videoRef: RefObject<HTMLVideoElement | null>;
     cues?: readonly SubtitleCue[];
     ticket?: string;
+    videoPath?: string;
 }) {
     const { i18n } = useTranslation();
     const locale = i18n.language.split('-')[0];
@@ -86,12 +91,15 @@ export default function VideoSubtitles({ videoRef, cues, ticket }: {
 
     const lines = (cues ?? [])
         .map((cue, i) => cue.start <= time && time < cue.end ? (translated?.[i] || cue.text[language]) : undefined)
-        .filter(Boolean);
+        .filter((line): line is string => Boolean(line));
+    const subtitleText = language === 'zh'
+        ? lines.map(line => correctVerifiedWakeWord(simplify(line), videoPath)).join('\n')
+        : lines.join('\n');
     const message = !cues?.length ? copy.missing : canTranslate
         ? (error === language ? copy.failed : copy.translating) : copy.unavailable;
 
     return (
-        <section className="shrink-0 border-t border-ink/15 bg-surface-overlay px-5 py-3" aria-label={copy.subtitles} lang={language}>
+        <section className="video-subtitles shrink-0 border-t border-ink/15 bg-surface-overlay px-5 py-3" aria-label={copy.subtitles} lang={htmlLanguages[language]}>
             <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-medium text-text-primary">{copy.subtitles}</span>
                 <div role="group" aria-label={copy.subtitles} className="flex flex-wrap justify-end gap-1">
@@ -101,7 +109,7 @@ export default function VideoSubtitles({ videoRef, cues, ticket }: {
                         <button
                             key={choice}
                             type="button"
-                            lang={choice}
+                            lang={htmlLanguages[choice]}
                             aria-pressed={language === choice}
                             onClick={() => setSelection(choice === siteLanguage ? undefined : choice)}
                             className={`min-h-8 rounded-md border px-3 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${language === choice
@@ -113,8 +121,8 @@ export default function VideoSubtitles({ videoRef, cues, ticket }: {
                     ))}
                 </div>
             </div>
-            <div data-subtitle-text lang={language} className="min-h-12 max-h-24 overflow-y-auto whitespace-pre-line pt-2 text-center text-base leading-relaxed text-text-primary">
-                {available || translated ? lines.join('\n') : (
+            <div data-subtitle-text className="min-h-12 max-h-24 overflow-y-auto whitespace-pre-line pt-2 text-center text-base leading-relaxed text-text-primary">
+                {available || translated ? subtitleText : (
                     <span role="status" className="text-sm text-text-secondary">
                         {message}
                         {canTranslate && error === language && (

@@ -72,11 +72,11 @@ export const ResultDetailContent: React.FC<{
         };
     };
 
-    const getTestCaseName = (name: string) => {
-        return (name || '').replace(/\.(mp4|mov|avi|mkv)$/i, '');
-    };
-
     const meta = parseMeta(result.video_name);
+    const caseNumber = String(meta.id).match(/^\d+$/)?.[0];
+    const caseLabel = caseNumber ? `${t('video_evidence')} · ${caseNumber}` : t('video_evidence');
+    const videoTitle = [caseLabel, tv(meta.brandModel), meta.systemVersion, td(meta.domain)]
+        .filter(value => value && !/^(?:null|undefined)$/i.test(value)).join(' · ');
 
     // 综合评分：优先用后端已算好的 response_quality_score；缺失时（如问答 fallback 用
     // source 数据构造的卡片）从各维度 evaluation_scores 的数字型 score 求均分兜底，
@@ -116,8 +116,8 @@ export const ResultDetailContent: React.FC<{
                                 </span>
                             )}
                         </div>
-                        <h2 className="evidence-title text-base font-semibold text-text-primary" title={getTestCaseName(result.video_name)}>
-                            <TranslatedText text={result.metadata?.user_question || result.user_question || getTestCaseName(result.video_name) || `CASE ${meta.id}`} preTranslated={result.metadata?.user_question_en} preTranslatedJa={result.metadata?.user_question_ja} />
+                        <h2 className="evidence-title text-base font-semibold text-text-primary">
+                            <TranslatedText text={result.metadata?.user_question || result.user_question || caseLabel} preTranslated={result.metadata?.user_question_en} preTranslatedJa={result.metadata?.user_question_ja} />
                         </h2>
                     </div>
                     {onClose && (
@@ -136,10 +136,10 @@ export const ResultDetailContent: React.FC<{
                         {/* Left Column */}
                         <div className="evidence-media md:col-span-1 bg-surface p-4 border-r border-ink/[0.08] space-y-4 overflow-y-auto h-full">
                             <div
-                                className="evidence-preview rounded-xl overflow-hidden bg-black aspect-video relative group cursor-pointer" role="button" tabIndex={result.metadata?.path ? 0 : -1} aria-label={t('click_to_play')} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && result.metadata?.path) { e.preventDefault(); onPlayVideo(result.metadata.path, result.video_name); } }}
+                                className="evidence-preview rounded-xl overflow-hidden bg-black aspect-video relative group cursor-pointer" role="button" tabIndex={result.metadata?.path ? 0 : -1} aria-label={t('click_to_play')} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && result.metadata?.path) { e.preventDefault(); onPlayVideo(result.metadata.path, videoTitle); } }}
                                 onClick={() => {
                                     const path = result.metadata?.path;
-                                    if (path) onPlayVideo(path, result.video_name || path);
+                                    if (path) onPlayVideo(path, videoTitle);
                                 }}
                             >
                                 {/* 首帧预览：优先已存的 screenshot_path，否则用 video_name 现场抽帧（后端 ffmpeg + 缓存）。

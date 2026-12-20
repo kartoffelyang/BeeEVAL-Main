@@ -3,12 +3,27 @@ import { readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { SubtitleCue } from '../src/components/VideoSubtitles';
+import { canAccessVideoSubtitles } from '../src/utils/subtitleAccess';
 
 type TranslationLanguage = 'en' | 'ja';
 const lifetime = 15 * 60_000;
 const tickets = new Map<string, { cues: SubtitleCue[]; session: string; expires: number; path: string }>();
 const jobs = new Map<string, Promise<string[]>>();
 const cacheDir = process.env.STATE_DIRECTORY;
+
+export async function sessionHasSubtitleAccess(upstream: string, session?: string) {
+    if (!session) return false;
+    try {
+        const response = await fetch(upstream + '/api/auth/me', {
+            headers: { Authorization: session, 'X-BeeEVAL-Website': '1' },
+            redirect: 'error',
+            signal: AbortSignal.timeout(3000),
+        });
+        return response.ok && canAccessVideoSubtitles(await response.json());
+    } catch {
+        return false;
+    }
+}
 
 function hash(value: string) {
     return createHash('sha256').update(value).digest('hex');
@@ -51,6 +66,7 @@ export async function handleSubtitleTranslation(
     if (lang !== 'en' && lang !== 'ja') return respond(400, {});
     const ticket = typeof body.ticket === 'string' ? tickets.get(body.ticket) : undefined;
     if (!ticket || ticket.expires <= Date.now() || ticket.session !== hash(session)) return respond(403, {});
+    if (!await sessionHasSubtitleAccess(upstream, session)) return respond(403, {});
     const { cues } = ticket;
     if (cues.length > 120 || !cacheDir) return respond(422, {});
     const key = hash(JSON.stringify([ticket.path, lang, cues]));

@@ -13,7 +13,9 @@ HTMLMediaElement.prototype.play=function(){plays++;this._paused=false;this.dispa
 HTMLMediaElement.prototype.pause=function(){if(!this._paused){pauses++;this._paused=true;this.dispatchEvent(new Event('pause'))}};
 Object.defineProperty(HTMLMediaElement.prototype,'paused',{get(){return this._paused!==false}});
 global.__lang='en';
+global.__mediaUser={role:'viewer',membership_tier:'trial'};
 global.__mediaApi={signVideo:async()=>({url:'/signed-video?attempt='+(++signs),quality:'proxy',proxy_ready:true}),
+  translateVideoSubtitles:async()=>assert.fail('Cached tracks must not request translation'),
   getMetricsMap:async()=>({}),getDomainsMap:async()=>({}),getTaskDetailMap:async()=>({}),getBrandMap:async()=>({}),
   translateText:(text,language,english)=>new Promise(resolve=>translations.push({text,language,english,resolve}))};
 (async()=>{
@@ -29,7 +31,7 @@ global.__mediaApi={signVideo:async()=>({url:'/signed-video?attempt='+(++signs),q
  export const Labels=()=>{const {tm,tv,td}=useMetricsTranslation();return <div>{tv('小鹏GX')} / {tv('小米澎程N90')} / {tv('魏牌二代蓝山')} / {tv('大众与众08')} / {tv('红旗EH7')} / {tv('领克900')} / {tm('C2-知识推理')} / {tm('A1-执行质量')} / {td('出行域')} / {formatMetricValue('speed',24.6,globalThis.__lang)}</div>};`},
   outfile:output,bundle:true,platform:'node',format:'cjs',external:['react','react-dom','react-dom/client'],plugins:[{name:'fixtures',setup(b){
    b.onLoad({filter:/\/api\.ts$/},()=>({loader:'ts',contents:Object.keys(global.__mediaApi).map(k=>`export const ${k}=(...a)=>globalThis.__mediaApi.${k}(...a);`).join('\n')}));
-   b.onLoad({filter:/AuthContext\.tsx$/},()=>({loader:'ts',contents:`export const useAuth=()=>({user:{role:'viewer',membership_tier:'trial'}});`}));
+   b.onLoad({filter:/AuthContext\.tsx$/},()=>({loader:'ts',contents:`export const useAuth=()=>({user:globalThis.__mediaUser});`}));
    b.onLoad({filter:/LanguageContext\.tsx$/},()=>({loader:'ts',contents:`export const useLanguage=()=>({language:globalThis.__lang,t:globalThis.__mediaT});`}));
    b.onLoad({filter:/\/config\.ts$/},()=>({loader:'ts',contents:`export const SERVER_URL='';`}));
    b.onResolve({filter:/^react-i18next$/},()=>({path:'i18n',namespace:'fixture'}));
@@ -57,6 +59,8 @@ global.__mediaApi={signVideo:async()=>({url:'/signed-video?attempt='+(++signs),q
  assert.equal(plays,0,'Opening or canplay must never autoplay');
  assert.equal(video.autoplay,false);
  assert.ok(!document.body.textContent.includes('/volume1'));
+ assert.equal(document.querySelector('[data-video-preview-title]').textContent,'Test video · 1001');
+ assert.equal(document.querySelector('[data-subtitle-text]'),null,'Trial playback has no subtitle UI');
  assert.ok(!/[一-鿿]/.test(document.body.textContent));
  assert.ok([...document.querySelectorAll('[title]')].every(n=>!n.title.includes('/volume1')));
  const playButton=()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='Play video');
@@ -128,6 +132,25 @@ global.__mediaApi={signVideo:async()=>({url:'/signed-video?attempt='+(++signs),q
  assert.equal(document.body.textContent,'交通','Shared kanji can be a valid Japanese translation');
  await render(React.createElement(Content,{text:'N/A'}));
  assert.equal(document.body.textContent,'N/A');
+ global.__mediaUser={role:'viewer',membership_tier:'plus'};
+ const weyPath='/video/1027-魏牌二代蓝山-V4.3.0-车控域-NULL.mp4';
+ const cue={start:0,end:2,text:{zh:'小微同學！',en:'Xiao Wei!',ja:'シャオウェイ！'}};
+ await render(React.createElement(Video,{open:true,videoPath:weyPath,title:weyPath,onClose:()=>{},subtitles:[cue]}));
+ const subtitle=()=>document.querySelector('[data-subtitle-text]').textContent;
+ assert.equal(document.querySelector('[data-video-preview-title]').textContent,'検証動画 · 1027');
+ assert.equal(subtitle(),'シャオウェイ！');
+ await act(async()=>document.querySelector('button[lang="zh-CN"]').click());
+ assert.equal(subtitle(),'小魏同学！');
+ await act(async()=>document.querySelector('button[lang="en"]').click());
+ assert.equal(subtitle(),'Xiao Wei!');
+ const otherPath=weyPath.replace('1027','1028');
+ await render(React.createElement(Video,{open:true,videoPath:otherPath,onClose:()=>{},subtitles:[cue]}));
+ await act(async()=>document.querySelector('button[lang="zh-CN"]').click());
+ assert.equal(subtitle(),'小微同学！','A different case only gets script conversion');
+ assert.equal(cue.text.zh,'小微同學！');
+ global.__mediaUser={role:'viewer',membership_tier:'trial'};
+ await render(React.createElement(Video,{open:true,videoPath:otherPath,onClose:()=>{},subtitles:[cue]}));
+ assert.equal(document.querySelector('[data-subtitle-text]'),null);
  await act(async()=>root.unmount());
  Date.now=systemNow;
  console.log('PASS: no autoplay or visible NAS path; zero-buffer startup never paused; bounded stall hold; one fresh-URL retry, explicit retry after timeout; manual pause/close; English and Japanese labels, saved translations and locale races');

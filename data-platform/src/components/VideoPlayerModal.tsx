@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
 import VideoSubtitles, { type SubtitleCue } from './VideoSubtitles';
 import { useBufferedPlayback } from '../hooks/useBufferedPlayback';
+import { canAccessVideoSubtitles } from '../utils/subtitleAccess';
 
 interface Props {
     open: boolean;
@@ -28,6 +29,22 @@ const PHASE_KEYS: Record<LoadPhase, string> = {
     ready: '',
     error: 'load_failed',
 };
+
+function safeDecode(value: string) {
+    try { return decodeURIComponent(value); } catch { return value; }
+}
+
+function readableVideoTitle(title: string | null | undefined, videoPath: string, label: string, language: string) {
+    const caption = safeDecode(title ?? '').trim();
+    const storageName = /[\\/]|\.(?:mp4|mov|avi|mkv|webm|m4v|wmv|flv|m3u8)(?=$|[?#\s])|\b(?:null|undefined)\b/i;
+    if (caption && !storageName.test(caption) && (language !== 'en' || !/\p{Script=Han}/u.test(caption))) {
+        return caption;
+    }
+
+    const filename = safeDecode(videoPath).split(/[?#]/)[0].split(/[\\/]/).pop() ?? '';
+    const caseId = filename.match(/^(\d+)(?=[\s_\-\u2010-\u2015.]|$)/)?.[1];
+    return caseId ? `${label} · ${caseId}` : label;
+}
 
 /**
  * 通用视频弹窗。点击 markdown 链接 (.mp4) 时弹出，不离开当前页。
@@ -105,8 +122,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
 
             // LLM 生成的 markdown 链接可能含 URL 编码的中文路径，解码后再签名，
             // 避免 sign 端点对已编码路径再次 quote() 导致双重编码 → NAS 404。
-            let decodedPath = videoPath;
-            try { decodedPath = decodeURIComponent(videoPath); } catch { /* 非法编码保持原值 */ }
+            const decodedPath = safeDecode(videoPath);
 
             // 启发式：以 / 开头视为 NAS 路径；其余按 local 处理
             const source = decodedPath.startsWith('/') ? 'nas' : 'local';
@@ -221,13 +237,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
     const elapsedSec = phase === 'ready' || phase === 'idle' ? 0 : Math.floor((Date.now() - openAt) / 1000);
     const awaitingClick = Boolean(signedUrl && !playback.requested && phase !== 'error');
     const showOverlay = (phase !== 'ready' && phase !== 'idle') || playback.waiting;
-    let displayTitle = title || videoPath;
-    try { displayTitle = decodeURIComponent(displayTitle); } catch { /* Keep readable filename. */ }
-    displayTitle = displayTitle.replace(/\\/g, '/').split('/').pop()?.split(/[?#]/)[0] || t('video_evidence');
-    if (!i18n.language.startsWith('zh') && /[一-鿿]/.test(displayTitle)) {
-        const caseId = displayTitle.match(/^\d+/)?.[0];
-        displayTitle = t('video_evidence') + (caseId ? ` · ${caseId}` : '');
-    }
+    const displayTitle = readableVideoTitle(title, videoPath, t('video_evidence'), i18n.language.split('-')[0]);
     const isNas = Boolean(videoPath && (videoPath.startsWith('/') || videoPath.startsWith('%2F') || videoPath.startsWith('%2f')));
 
     return (
@@ -240,7 +250,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex items-center justify-between px-5 py-3 border-b border-ink/15 bg-surface-overlay gap-3">
-                    <div className="text-text-primary font-medium truncate pr-2 min-w-0">
+                    <div className="text-text-primary font-medium truncate pr-2 min-w-0" data-video-preview-title>
                         {displayTitle}
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -318,8 +328,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
                                 const generation = requestGeneration.current;
                                 setPhase('signing');
                                 setErrorMsg(null);
-                                let decodedPath = videoPath;
-                                try { decodedPath = decodeURIComponent(videoPath); } catch { /* ignore */ }
+                                const decodedPath = safeDecode(videoPath);
                                 const source = decodedPath.startsWith('/') ? 'nas' : 'local';
                                 const signQuality: VideoQuality = source === 'nas' ? quality : 'auto';
                                 signVideo(decodedPath, source, signQuality)
@@ -391,7 +400,7 @@ const VideoPlayerModal: React.FC<Props> = ({ open, videoPath, title, onClose, al
                         </div>
                     )}
                 </div>
-                {signedUrl && <VideoSubtitles key={videoPath} videoRef={videoRef} cues={displayedSubtitles} ticket={signedSubtitles?.path === videoPath ? signedSubtitles.ticket : undefined} />}
+                {signedUrl && canAccessVideoSubtitles(user) && <VideoSubtitles key={videoPath} videoRef={videoRef} videoPath={safeDecode(videoPath)} cues={displayedSubtitles} ticket={signedSubtitles?.path === videoPath ? signedSubtitles.ticket : undefined} />}
             </div>
         </div>
     );

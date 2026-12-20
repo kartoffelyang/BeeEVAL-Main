@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { handleSubtitleTranslation, subtitleTicket } from "./video-subtitles";
+import { handleSubtitleTranslation, sessionHasSubtitleAccess, subtitleTicket } from "./video-subtitles";
 import type { SubtitleCue } from "../src/components/VideoSubtitles";
 import { verifyRelease } from "./verify";
 import { createCaseSearch } from "../local-server/case-search";
@@ -138,16 +138,22 @@ const server = createServer(async (req, res) => {
     const cookies = response.headers.getSetCookie();
     if (cookies.length) res.setHeader("set-cookie", cookies);
     if (method === "HEAD" || !response.body) res.end();
-    else if (method === "POST" && url.pathname === "/api/video/stream/sign" && response.ok && subtitleCatalog.size) {
+    else if (method === "POST" && url.pathname === "/api/video/stream/sign" && response.ok) {
       // The upstream must authorize the exact video before any captions are returned.
       const signed = await response.text();
       let payload;
       try { payload = JSON.parse(signed); } catch { res.end(signed); return; }
-      const subtitles = typeof payload?.path === "string" ? subtitleCatalog.get(payload.path) : undefined;
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+        res.end(signed);
+        return;
+      }
+      delete payload.subtitles;
+      delete payload.subtitle_ticket;
+      const subtitles = typeof payload.path === "string" ? subtitleCatalog.get(payload.path) : undefined;
       res.setHeader("Cache-Control", "private, no-store");
-      res.end(subtitles ? JSON.stringify({
+      res.end(JSON.stringify(subtitles && await sessionHasSubtitleAccess(upstream, authorization) ? {
         ...payload, subtitles, subtitle_ticket: subtitleTicket(payload.path, subtitles, authorization),
-      }) : signed);
+      } : payload));
     } else await pipeline(Readable.fromWeb(response.body as any), res);
   } catch {
     if (!res.headersSent) {
