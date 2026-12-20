@@ -59,10 +59,34 @@ function mountChipWorkbench(user) {
   link.href = '/chip-eval/';
   link.dataset.chipWorkbench = '';
   link.className = target.closest('#rankings-preview') ? 'text-link rankings-teaser-link' : 'button solid';
-  link.dataset.zh = '进入芯片评测 →';
+  link.dataset.zh = '进入芯片评测中台 →';
   link.dataset.en = 'Open chip workbench →';
   link.textContent = document.documentElement.lang === 'en' ? link.dataset.en : link.dataset.zh;
   target.append(link);
+ }
+ const teaserLink = document.querySelector('#rankings-preview a.rankings-teaser-link[href="/rankings.html"] span[data-zh]');
+ if (teaserLink) {
+  if (user?.role === 'admin') {
+   teaserLink.dataset.zh = '查看芯片跑分榜（管理员）';
+   teaserLink.dataset.en = 'Open chip rankings (Admin)';
+   teaserLink.textContent = document.documentElement.lang === 'en' ? teaserLink.dataset.en : teaserLink.dataset.zh;
+  }
+ }
+ if (user?.role === 'admin' && document.body?.classList.contains('rankings-page')) {
+  const mainEl = document.querySelector('main.rankings-main');
+  if (mainEl && !mainEl.dataset.cbLoading) {
+   mainEl.dataset.cbLoading = 'true';
+   if (!document.querySelector('link[data-chip-rankings-css]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/chip-eval/rankings-board.css';
+    css.dataset.chipRankingsCss = '';
+    document.head.append(css);
+   }
+   import('/chip-eval/rankings-board.js')
+    .then((mod) => mod.mountAdminChipRankings?.({ mainEl, user }))
+    .catch(() => { delete mainEl.dataset.cbLoading; });
+  }
  }
 }
 // Shared header account control for every company page.

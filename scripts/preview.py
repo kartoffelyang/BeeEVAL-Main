@@ -3,9 +3,10 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from http.cookies import SimpleCookie
 from pathlib import Path
 from urllib.parse import urlsplit,quote,unquote
-import posixpath,json,secrets,time,sqlite3,hashlib,hmac,re,os,threading
+import posixpath,json,secrets,time,sqlite3,hashlib,hmac,re,os,threading,urllib.request,urllib.error
 import preview_cases
 BASE=Path(__file__).resolve().parents[1];ROOT=os.environ.get('PREVIEW_ROOT',str(BASE/'dist'));PRIVATE=Path(os.environ.get('PREVIEW_STATE_DIR',str(BASE/'.local')));PRIVATE.mkdir(exist_ok=True)
+CHIP_ORIGIN=os.environ.get('PREVIEW_CHIP_ORIGIN','http://127.0.0.1:8788').rstrip('/')
 DB=PRIVATE/'preview-members.sqlite';SESSIONS={};ATTEMPTS={};LOCK=threading.Lock()
 USER={'id':'local-admin','username':'admin','display_name':'admin','role':'admin','membership_tier':'admin','capabilities':{'reports':True,'freeReports':True,'scenarios':True,'benchmark':True,'level':'admin'}}
 def conn():
@@ -120,8 +121,45 @@ class Handler(SimpleHTTPRequestHandler):
   with conn()as d:row=d.execute('SELECT * FROM members WHERE lower(username)=lower(?)',(str(username),)).fetchone()
   if not row or not isinstance(pwd,str)or not hmac.compare_digest(row['hash'],password_hash(pwd,row['salt'])):return self.json(401,{'error':'用户名或密码不正确','detail':'invalid_credentials'})
   return self.complete_login(public(row))
+ def proxy_chip(self, method='GET'):
+  user=self.user()
+  if not user or user.get('role')!='admin':
+   self.send_response(404);self.send_header('Cache-Control','private, no-store');self.end_headers();return
+  parts=urlsplit(self.path)
+  if parts.path=='/chip-eval':
+   self.send_response(308);self.send_header('Location','/chip-eval/'+('?'+parts.query if parts.query else ''));self.end_headers();return
+  rel=parts.path.removeprefix('/chip-eval') or '/'
+  target=CHIP_ORIGIN+rel+('?'+parts.query if parts.query else '')
+  body=None
+  if method in ('POST','PUT','DELETE'):
+   length=int(self.headers.get('Content-Length','0') or 0)
+   body=self.rfile.read(length) if length>0 else b''
+  headers={'X-BeeEVAL-Chip-Access':'admin'}
+  if self.headers.get('Content-Type'):headers['Content-Type']=self.headers['Content-Type']
+  req=urllib.request.Request(target,data=body,headers=headers,method=method)
+  try:
+   with urllib.request.urlopen(req,timeout=30) as resp:
+    data=resp.read()
+    self.send_response(resp.status)
+    self.send_header('Content-Type',resp.headers.get('Content-Type','application/octet-stream'))
+    self.send_header('Cache-Control','private, no-store')
+    self.send_header('Content-Length',str(len(data)))
+    self.end_headers()
+    if method!='HEAD':self.wfile.write(data)
+  except urllib.error.HTTPError as e:
+   data=e.read()
+   self.send_response(e.code)
+   self.send_header('Content-Type',e.headers.get('Content-Type','application/json'))
+   self.send_header('Cache-Control','private, no-store')
+   self.send_header('Content-Length',str(len(data)))
+   self.end_headers()
+   if method!='HEAD':self.wfile.write(data)
+  except Exception:
+   self.json(503,{'error':'chip_workbench_unavailable_in_preview'})
  def do_GET(self):
   parts=urlsplit(self.path);path=posixpath.normpath(unquote(parts.path));self.path=path+('/' if parts.path.endswith('/')and not path.endswith('/')else '')+('?'+parts.query if parts.query else '')
+  if path=='/chip-eval' or path.startswith('/chip-eval/'):
+   return self.proxy_chip('GET')
   user=self.user()
   if path=='/main' or path.startswith('/main/'):
    return self.redirect(self.path.removeprefix('/main').replace('/scenes/library/','/scenes/'))
