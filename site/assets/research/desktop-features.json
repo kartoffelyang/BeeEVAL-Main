@@ -17,6 +17,7 @@
       "総合3.58で12車種2位、基礎能力・AIGC首位。TTFTと基本制御が鍵"
     ],
     "cover": "lanshan.webp",
+    "coverScale": 1.25,
     "vehicleImage": "魏牌二代蓝山.webp",
     "revision": "20261219-v2-12models-paid",
     "vehicleModel": "魏牌二代蓝山"
@@ -39,6 +40,7 @@
       "制御・マニュアル同時2位＆生成完了率96.7%首位、会話改修でTop3圏"
     ],
     "cover": "xpeng-gx.webp",
+    "coverScale": 1.08,
     "vehicleImage": "小鹏GX.webp",
     "revision": "20261219-v2-12models-paid",
     "vehicleModel": "小鹏GX"
@@ -50,6 +52,7 @@
       "総合#5・完了率#4・生成速度首位、AIGC 4.35で2位。旅行初動と領域横断記憶が鍵。"
     ],
     "cover": "vw-idera9x.webp",
+    "coverScale": 1.25,
     "vehicleImage": "大众ID.ERA 9X.webp",
     "revision": "20261219-v2-12models-paid",
     "vehicleModel": "大众ID.ERA 9X"
@@ -61,6 +64,7 @@
       "タスク完了率 76.5% で 12 車種中 3 位、車両制御完了率首位。車両マニュアルの強化が課題。"
     ],
     "cover": "nio-et5.webp",
+    "coverScale": 1.25,
     "vehicleImage": "蔚来ET5.webp",
     "revision": "20261219-v2-12models-paid",
     "vehicleModel": "蔚来ET5"
@@ -72,6 +76,7 @@
       "旅行3.50でトップ3入り、誤乗っ取り解消と画像生成補完が鍵"
     ],
     "cover": "qiyuan-q06.webp",
+    "coverScale": 1.22,
     "vehicleImage": "长安启源Q06.webp",
     "revision": "20261219-v2-12models-paid",
     "vehicleModel": "长安启源Q06"
@@ -116,6 +121,7 @@
       "TTFT 1,425ms全車種#1・画像生成4.53が秀逸、総合3.04（#11/12）の鍵は旅行連携と誤ルーティング改修"
     ],
     "cover": "vw-unyx08.webp",
+    "coverScale": 1.25,
     "vehicleImage": "大众与众08.webp",
     "revision": "20261219-v2-12models-paid",
     "vehicleModel": "大众与众08"
@@ -127,6 +133,7 @@
       "TTFT 2位・生成3位（4.30）の高速基盤、マニュアル8.6%断絶が総合2.84の主因"
     ],
     "cover": "fulwin-t9l.webp",
+    "coverScale": 1.12,
     "vehicleImage": "奇瑞风云T9L-灵犀智舱2.0.webp",
     "revision": "20261219-v2-12models-paid",
     "vehicleModel": "奇瑞风云T9L-灵犀智舱2.0"

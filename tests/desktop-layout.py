@@ -27,6 +27,25 @@ def check_home(page):
     assert lines[0][0] < lines[1][0], lines
 
 
+def check_covers(page):
+    covers = page.locator(".library-cover:visible")
+    assert covers.count() > 0
+    issues = covers.evaluate_all("""covers => covers.flatMap(cover => {
+        const img = cover.querySelector('img');
+        const frame = cover.parentElement.getBoundingClientRect();
+        const photo = img.getBoundingClientRect();
+        const left = getComputedStyle(cover, '::before');
+        const right = getComputedStyle(cover, '::after');
+        const filledWidth = photo.width + parseFloat(left.width) + parseFloat(right.width);
+        const fillsFrame = Math.abs(filledWidth - frame.width) <= 1 && photo.height >= frame.height - 1;
+        const extendsSides = photo.width >= frame.width - 1 ||
+            (left.borderImageSource.includes(img.getAttribute('src')) &&
+             right.borderImageSource.includes(img.getAttribute('src')));
+        return fillsFrame && extendsSides && img.naturalWidth ? [] : [img.src];
+    })""")
+    assert not issues, f"Report covers do not fill their frames at {page.viewport_size}: {issues}"
+
+
 def run(url):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome")
@@ -37,13 +56,17 @@ def run(url):
                 locale = "zh-CN" if lang == "zh" else lang
                 page.wait_for_function("lang => document.documentElement.lang === lang", arg=locale)
                 page.evaluate("document.fonts.ready")
-                for width in (660, 768, 840, 900, 1024, 1440):
+                page.locator(".library-cover img").evaluate_all(
+                    "images => Promise.all(images.map(image => image.decode()))"
+                )
+                for width in (660, 768, 840, 900, 1024, 1440, 1920):
                     page.set_viewport_size({"width": width, "height": 800})
                     check_page_width(page)
                     if path == "/":
                         check_home(page)
                     else:
                         assert page.locator(".desktop-library .library-card:visible").count() > 0
+                    check_covers(page)
         browser.close()
 
 

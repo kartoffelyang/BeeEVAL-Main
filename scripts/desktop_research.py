@@ -58,7 +58,11 @@ def build_desktop_research(root, dist):
         item = features.get(key)
         title = label(*item['name']) if item else label(report['title'],report['en']['title'],report.get('ja',report['en'])['title'])
         finding = label(*item['finding']) if item else label(report['summary'],report['en']['summary'],report.get('ja',report['en'])['summary'])
-        image = f'<img src="/assets/research/{escape(item["cover"])}" alt="" width="1200" height="480">' if item else ''
+        image = ''
+        if item:
+            cover = f'/assets/research/{escape(item["cover"])}'
+            scale = item.get('coverScale', 1)
+            image = f'<div class="library-cover" style="--cover: url(\'{cover}\'); --cover-scale: {scale}"><img src="{cover}" alt=""></div>'
         badge = label('限时免费','Limited-time free','期間限定無料') if report.get('badge')=='限时免费' else label('会员报告','Member report','会員向け')
         cards[key] = f'''<a class="library-card" data-report-link="{key}" href="{href}"><div class="library-image">{image}</div>
             <div class="library-copy"><div class="library-meta">{badge}<span>中 / EN / 日</span></div>
