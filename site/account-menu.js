@@ -67,8 +67,8 @@ function mountChipWorkbench(user) {
  const teaserLink = document.querySelector('#rankings-preview a.rankings-teaser-link[href="/rankings.html"] span[data-zh]');
  if (teaserLink) {
   if (user?.role === 'admin') {
-   teaserLink.dataset.zh = '查看芯片跑分榜（管理员）';
-   teaserLink.dataset.en = 'Open chip rankings (Admin)';
+   teaserLink.dataset.zh = '查看芯片榜单';
+   teaserLink.dataset.en = 'View chip rankings';
    teaserLink.textContent = document.documentElement.lang === 'en' ? teaserLink.dataset.en : teaserLink.dataset.zh;
   }
  }
