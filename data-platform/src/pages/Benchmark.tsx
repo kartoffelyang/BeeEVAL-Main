@@ -1,12 +1,13 @@
 import {localizeEnglish} from '../locales/ja';
 import LightSelect from "../components/LightSelect";
 import { useSearchParams } from "react-router-dom";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, LayoutGrid, List } from "lucide-react";
 import { listVehiclesForAggregation, type VehicleListItem } from "../api";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useComparison, vehicleKey } from "./vehicle-scores/ComparisonContext";
 import { useMetricsTranslation } from "../hooks/useMetricsTranslation";
+import vehiclePhotoBounds from "../data/vehiclePhotoBounds.json";
 import OverviewTab from "./vehicle-scores/OverviewTab";
 import IndustryBaselineTab from "./vehicle-scores/IndustryBaselineTab";
 import RankingTab from "./vehicle-scores/RankingTab";
@@ -33,17 +34,35 @@ const vehiclePhotoRevisions: Record<string, string> = {
   "奇瑞风云T9L-灵犀智舱2.0": "qinhu-blue-1",
 };
 
-function ModelImage({ name }: { name: string }) {
+function ModelImage({ name, frameBody = false }: { name: string; frameBody?: boolean }) {
   const { tv } = useMetricsTranslation();
   const [ext, setExt] = useState(0);
   const extensions = ["webp", "png", "jpg", "jpeg"];
   const photoRevision = vehiclePhotoRevisions[name];
   const revision = ext === 0 && photoRevision ? `?v=${photoRevision}` : "";
+  const bounds = frameBody && ext === 0
+    ? vehiclePhotoBounds[name as keyof typeof vehiclePhotoBounds]
+    : undefined;
+  let framing: CSSProperties | undefined;
+  if (bounds) {
+    const [left, top, right, bottom, sourceRatio] = bounds;
+    const bodyWidth = right - left;
+    const bodyHeight = bottom - top;
+    // Fit the whole vehicle to 80% of the card width, with room above steep views.
+    const width = Math.min(0.8 / bodyWidth, (0.70 * sourceRatio) / (1.6 * bodyHeight));
+    framing = {
+      "--vehicle-frame-width": `${width * 100}%`,
+      "--vehicle-frame-x": `${(left + right) * 50}%`,
+      "--vehicle-frame-y": `${bottom * 100}%`,
+    } as CSSProperties;
+  }
   useEffect(() => setExt(0), [name]);
   return ext < extensions.length ? (
     <img
       src={`${import.meta.env.BASE_URL}vehicles/${encodeURIComponent(name)}.${extensions[ext]}${revision}`}
       alt={tv(name)}
+      className={framing ? "bm-image-framed" : undefined}
+      style={framing}
       onError={() => setExt((i) => i + 1)}
       loading="lazy"
     />
@@ -343,7 +362,7 @@ function BenchmarkInner() {
                       onClick={() => pick(k)}
                       aria-label={c("查看", "View") + " " + tv(v.brand_model)}
                     >
-                      <ModelImage name={v.brand_model} />
+                      <ModelImage name={v.brand_model} frameBody />
                     </button>
                     <div>
                       <button

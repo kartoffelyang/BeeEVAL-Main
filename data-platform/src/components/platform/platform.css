@@ -2084,6 +2084,18 @@
 .bm-inventory.is-grid .bm-image {
   height: auto;
   aspect-ratio: 16/10;
+  position: relative;
+}
+.bm-inventory.is-grid .bm-image-framed {
+  position: absolute;
+  width: var(--vehicle-frame-width);
+  max-width: none;
+  height: auto;
+  padding: 0;
+  left: 50%;
+  top: 78%;
+  translate: calc(-1 * var(--vehicle-frame-x)) calc(-1 * var(--vehicle-frame-y));
+  transform-origin: var(--vehicle-frame-x) var(--vehicle-frame-y);
 }
 .bm-inventory.is-grid .bm-model-title {
   font-size: 17px;
