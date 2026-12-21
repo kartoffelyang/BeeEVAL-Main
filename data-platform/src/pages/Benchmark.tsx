@@ -23,6 +23,7 @@ import {
 } from "../components/platform/PlatformUI";
 
 const vehiclePhotoRevisions: Record<string, string> = {
+  "家越07": "roewe-front45-1",
   "问界M9": "b7c9f90c92b1",
   "魏牌二代蓝山": "7b18eb417fe5",
   "Freelander": "19b1f65d38d5",
