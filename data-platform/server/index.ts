@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { openSync, readFileSync, readSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -26,14 +26,63 @@ const search = createCaseSearch(upstream, (r) => {
   );
 });
 const subtitleCatalog = new Map<string, SubtitleCue[]>();
+const subtitleIndex = new Map<string, [number, number]>();
+let subtitleFd: number | null = null;
 try {
   const subtitleFile = new URL("../private/video-subtitles.json", import.meta.url);
-  const catalog = JSON.parse(readFileSync(subtitleFile, "utf8"));
-  for (const [path, cues] of Object.entries(catalog)) {
-    if (Array.isArray(cues) && cues.length) subtitleCatalog.set(path, cues);
+  const idxFile = new URL("../private/video-subtitles.idx", import.meta.url);
+  const datFile = new URL("../private/video-subtitles.dat", import.meta.url);
+  let loadedIndexed = false;
+  try {
+    const idxStat = statSync(idxFile);
+    const datStat = statSync(datFile);
+    let jsonMtime = 0;
+    try { jsonMtime = statSync(subtitleFile).mtimeMs; } catch { /* optional */ }
+    if (idxStat.size > 0 && datStat.size > 0 && idxStat.mtimeMs + 1000 >= jsonMtime) {
+      const lines = readFileSync(idxFile, "utf8").split("\n");
+      for (const line of lines) {
+        if (!line) continue;
+        const t2 = line.lastIndexOf("\t");
+        if (t2 <= 0) continue;
+        const t1 = line.lastIndexOf("\t", t2 - 1);
+        if (t1 <= 0) continue;
+        const offset = Number(line.slice(t1 + 1, t2));
+        const length = Number(line.slice(t2 + 1));
+        if (Number.isFinite(offset) && Number.isFinite(length) && length > 2) {
+          subtitleIndex.set(line.slice(0, t1), [offset, length]);
+        }
+      }
+      subtitleFd = openSync(datFile, "r");
+      loadedIndexed = subtitleIndex.size > 0;
+    }
+  } catch { /* fall back to JSON */ }
+  if (!loadedIndexed) {
+    const catalog = JSON.parse(readFileSync(subtitleFile, "utf8"));
+    for (const [path, cues] of Object.entries(catalog)) {
+      if (Array.isArray(cues) && cues.length) subtitleCatalog.set(path, cues);
+    }
   }
+  console.log(JSON.stringify({ event: "subtitles_ready", mode: subtitleFd !== null ? "indexed" : "json", tracks: subtitleFd !== null ? subtitleIndex.size : subtitleCatalog.size }));
 } catch (error) {
   if ((error as NodeJS.ErrnoException).code !== "ENOENT") console.error("Could not load the video subtitle catalog");
+}
+
+function getSubtitles(path: string): SubtitleCue[] | undefined {
+  if (subtitleFd !== null) {
+    const entry = subtitleIndex.get(path);
+    if (!entry) return undefined;
+    try {
+      const [offset, length] = entry;
+      const buf = Buffer.allocUnsafe(length);
+      const n = readSync(subtitleFd, buf, 0, length, offset);
+      if (n !== length) return undefined;
+      const parsed = JSON.parse(buf.toString("utf8"));
+      return Array.isArray(parsed) && parsed.length ? parsed : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+  return subtitleCatalog.get(path);
 }
 
 let verified = false;
@@ -149,7 +198,7 @@ const server = createServer(async (req, res) => {
       }
       delete payload.subtitles;
       delete payload.subtitle_ticket;
-      const subtitles = typeof payload.path === "string" ? subtitleCatalog.get(payload.path) : undefined;
+      const subtitles = typeof payload.path === "string" ? getSubtitles(payload.path) : undefined;
       res.setHeader("Cache-Control", "private, no-store");
       res.end(JSON.stringify(subtitles && await sessionHasSubtitleAccess(upstream, authorization) ? {
         ...payload, subtitles, subtitle_ticket: subtitleTicket(payload.path, subtitles, authorization),
